@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Test · T7 y T8 · Historia de España</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;--bg:#F5F3EE;--surface:#fff;--surface2:#EFEFEA;--border:#DDDBD4;
+--text:#1A1915;--muted:#7A7870;--hint:#AEACA6;--accent:#6B1E2F;--ok:#1E6B3A;--su:#B03030;
+--warn-bg:#FFF8E6;--warn-bd:#FADC94;--warn:#9A6200;--radius:12px;--radius-sm:8px}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16161A;--surface:#1F1F24;
+--surface2:#27272E;--border:#35353D;--text:#ECEBE6;--muted:#9B998F;--hint:#6E6C66;
+--accent:#D98FA0;--ok:#63C88A;--su:#E88A80;--warn-bg:#332A14;--warn-bd:#5C4A1E;--warn:#E5BC65}}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);
+min-height:100vh;padding:0 1rem calc(4rem + env(safe-area-inset-bottom,0px));
+display:flex;flex-direction:column;align-items:center;line-height:1.5}
+.wrap{max-width:760px;width:100%}
+header{text-align:center;padding:2rem 0 1.25rem}
+.logo{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.12em;
+color:var(--muted);text-transform:uppercase;margin-bottom:.75rem}
+h1{font-size:26px;font-weight:500;line-height:1.25}
+h1 span{color:var(--muted);font-weight:300}
+.subtitle{font-size:14px;color:var(--muted);margin-top:.5rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+padding:1.5rem;margin-bottom:12px}
+.btn{font-family:'DM Sans',system-ui,sans-serif;font-size:14px;font-weight:500;padding:10px 20px;
+border-radius:var(--radius-sm);cursor:pointer;transition:all .15s;border:1px solid var(--border);
+background:var(--surface);color:var(--text)}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+input[type=text],input[type=password]{font-family:'DM Sans',system-ui,sans-serif;font-size:15px;
+width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);
+background:var(--bg);color:var(--text);outline:none}
+input:focus{border-color:var(--accent);background:var(--surface)}
+label.f{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+color:var(--muted);margin-bottom:6px}
+.oculto{display:none!important}
+.bar{position:sticky;top:0;z-index:20;background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:10px 14px;margin:0 0 12px;display:flex;align-items:center;
+gap:14px;flex-wrap:wrap}
+.crono{font-family:'DM Mono',ui-monospace,monospace;font-size:20px;font-weight:500}
+.crono.poco{color:var(--su)}
+.barlbl{font-size:12px;color:var(--muted)}
+.track{flex:1 1 120px;height:5px;background:var(--border);border-radius:99px;overflow:hidden;min-width:80px}
+.fill{height:100%;background:var(--accent);border-radius:99px;transition:width .2s}
+.blo{font-size:12px;font-weight:500;color:#fff;padding:7px 12px;border-radius:var(--radius-sm);
+margin:22px 0 10px}
+.q{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+padding:14px 16px;margin-bottom:10px}
+.q.sinresp{border-left:3px solid var(--warn-bd)}
+.qtxt{font-size:15px;margin-bottom:10px}
+.qnum{font-family:'DM Mono',ui-monospace,monospace;color:var(--accent);font-weight:500;margin-right:6px}
+.op{display:flex;align-items:flex-start;gap:9px;padding:7px 9px;border-radius:var(--radius-sm);
+cursor:pointer;font-size:14px;transition:background .12s}
+.op:hover{background:var(--surface2)}
+.op input{margin-top:3px;flex:none;accent-color:var(--accent)}
+.op.bien{background:rgba(30,107,58,.12)}
+.op.mal{background:rgba(176,48,48,.12)}
+.letra{font-family:'DM Mono',ui-monospace,monospace;color:var(--muted);flex:none}
+.expl{font-size:13px;color:var(--muted);border-top:1px solid var(--border);margin-top:10px;
+padding-top:9px}
+.expl b{color:var(--ok);font-weight:500}
+.aviso{font-size:13px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-bd);
+border-radius:var(--radius-sm);padding:9px 12px;margin-top:10px}
+.nota-sec{display:flex;justify-content:space-between;align-items:center;gap:12px;
+background:var(--surface2);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-top:12px}
+.nota-num{font-family:'DM Mono',ui-monospace,monospace;font-size:52px;font-weight:500;line-height:1}
+.c-ss{color:#2E7D4F}.c-nt{color:#4A3BAA}.c-ap{color:#1B6BB5}.c-su{color:var(--su)}
+.fila{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.fila:last-child{border-bottom:none}
+.fila .v{font-family:'DM Mono',ui-monospace,monospace;font-weight:500}
+.diag{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border)}
+.diag:last-child{border-bottom:none}
+.diag .l{font-size:12px;color:var(--muted);flex:1 1 auto}
+.diag .t{width:90px;height:5px;background:var(--border);border-radius:99px;overflow:hidden;flex:none}
+.diag .f{height:100%;border-radius:99px}
+.diag .v{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;width:36px;text-align:right;flex:none}
+textarea{width:100%;font-family:'DM Mono',ui-monospace,monospace;font-size:12px;padding:10px;
+border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);
+resize:vertical;outline:none}
+.codigo{font-family:'DM Mono',ui-monospace,monospace;font-size:13px;word-break:break-all;
+background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);
+padding:12px;margin:10px 0;line-height:1.6}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.minigrid{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.mg{width:26px;height:26px;border-radius:5px;border:1px solid var(--border);background:var(--bg);
+font-family:'DM Mono',ui-monospace,monospace;font-size:11px;cursor:pointer;color:var(--muted);padding:0}
+.mg.ok{background:var(--accent);border-color:var(--accent);color:#fff}
+footer{margin:2.5rem 0 0;font-size:12px;color:var(--hint);text-align:center;
+font-family:'DM Mono',ui-monospace,monospace;line-height:1.6}
+</style></head><body><div class="wrap">
+
+<header>
+  <div class="logo">Historia de España · 2.º de Bachillerato</div>
+  <h1>Test · T7 y T8 <span>Sexenio y Restauración</span></h1>
+  <p class="subtitle">El Sexenio Revolucionario y la Constitución de 1869 · El sistema canovista y la de 1876</p>
+</header>
+
+<div id="p-inicio">
+  <div class="card">
+    <div class="fila"><span>Preguntas</span><span class="v">40</span></div>
+    <div class="fila"><span>Tiempo</span><span class="v">35 minutos</span></div>
+    <div class="fila"><span>Cada acierto</span><span class="v">+0,25</span></div>
+    <div class="fila"><span>Cada error</span><span class="v">−0,08</span></div>
+    <div class="fila"><span>En blanco</span><span class="v">0,00</span></div>
+    <div class="aviso">Responder al azar no mejora la nota. Si no sabes una pregunta y no puedes
+      descartar ninguna opción, te sale mejor dejarla en blanco.</div>
+  </div>
+  <div class="card">
+    <div style="margin-bottom:12px"><label class="f" for="i-nombre">Apellidos y nombre</label>
+      <input type="text" id="i-nombre" autocomplete="off" placeholder="García Pérez, Lucía"></div>
+    <div style="margin-bottom:14px"><label class="f" for="i-grupo">Grupo</label>
+      <input type="text" id="i-grupo" autocomplete="off" placeholder="2.º A"></div>
+    <div id="e-datos" style="color:var(--su);font-size:13px;margin-bottom:10px" class="oculto"></div>
+    <div class="aviso oculto" id="a-local" style="margin-bottom:12px"></div>
+    <div class="acciones">
+      <button class="btn pri" id="b-empezar">Comenzar el test</button>
+      <button class="btn" id="b-ir-repaso">Ya lo hice · ver mi corrección</button>
+    </div>
+  </div>
+</div>
+
+<div id="p-repaso" class="oculto">
+  <div class="card">
+    <h2 style="font-size:19px;font-weight:500;margin-bottom:6px">Ver mi corrección</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:12px">
+      Pega el código que generaste al terminar el test y escribe la contraseña que te ha dado
+      el profesor.</p>
+    <label class="f" for="i-cod">Tu código</label>
+    <textarea id="i-cod" rows="3" placeholder="HE3..." style="margin-bottom:12px"></textarea>
+    <label class="f" for="i-pass2">Contraseña</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input type="password" id="i-pass2" style="flex:1 1 180px" autocomplete="off">
+      <button class="btn pri" id="b-abrir2">Ver mi corrección</button>
+      <button class="btn" id="b-volver">Volver</button>
+    </div>
+    <div id="e-rep" style="color:var(--su);font-size:13px;margin-top:10px" class="oculto"></div>
+  </div>
+</div>
+
+<div id="p-test" class="oculto">
+  <div class="bar">
+    <span class="crono" id="crono">35:00</span>
+    <span class="barlbl" id="cuenta">0 de 40</span>
+    <span class="track"><span class="fill" id="fill" style="width:0%"></span></span>
+    <button class="btn pri" id="b-fin">Finalizar</button>
+  </div>
+  <div id="preguntas"></div>
+  <div class="card">
+    <div style="font-size:13px;color:var(--muted);margin-bottom:4px">Sin responder — pulsa para ir a la pregunta</div>
+    <div class="minigrid" id="pendientes"></div>
+    <div class="acciones"><button class="btn pri" id="b-fin2">Finalizar el test</button></div>
+  </div>
+</div>
+
+<div id="p-entrega" class="oculto">
+  <div class="card">
+    <h2 style="font-size:19px;font-weight:500;margin-bottom:6px">Test entregado</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:4px">
+      Copia este código y envíaselo al profesor <b>antes</b> de que dicte la contraseña.</p>
+    <div class="codigo" id="codigo"></div>
+    <div class="acciones">
+      <button class="btn pri" id="b-copiar">Copiar el código</button>
+      <button class="btn" id="b-descargar">Descargar archivo</button>
+    </div>
+    <div id="m-copia" style="font-size:13px;color:var(--ok);margin-top:10px" class="oculto"></div>
+  </div>
+  <div class="card oculto" id="c-sinpass">
+    <div style="font-size:15px;font-weight:500;margin-bottom:6px">Tu nota te la dará el profesor</div>
+    <div style="font-size:14px;color:var(--muted)">Este navegador no puede abrir la corrección porque
+      has abierto el test como archivo descargado. Tu código es válido y contiene todas tus respuestas:
+      envíaselo al profesor y él te dará la nota. Para ver la corrección al momento, la próxima vez
+      abre el test desde el enlace, no desde el archivo.</div>
+  </div>
+  <div class="card" id="c-pass">
+    <label class="f" for="i-pass">Contraseña de corrección</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <input type="password" id="i-pass" style="flex:1 1 180px" autocomplete="off"
+             placeholder="la dicta el profesor">
+      <button class="btn pri" id="b-abrir">Ver mi resultado</button>
+    </div>
+    <div id="e-pass" style="color:var(--su);font-size:13px;margin-top:10px" class="oculto"></div>
+  </div>
+</div>
+
+<div id="p-result" class="oculto">
+  <div class="card">
+    <div style="font-size:15px;font-weight:500;margin-bottom:8px" id="r-quien"></div>
+    <div class="fila"><span>Aciertos</span><span class="v" id="r-a"></span></div>
+    <div class="fila"><span>Errores</span><span class="v" id="r-e"></span></div>
+    <div class="fila"><span>En blanco</span><span class="v" id="r-b"></span></div>
+    <div class="fila"><span>Puntos por aciertos</span><span class="v" id="r-pa"></span></div>
+    <div class="fila"><span>Descuento por errores</span><span class="v" id="r-pe"></span></div>
+    <div class="nota-sec">
+      <div><div style="font-size:13px;color:var(--muted)">Nota sobre 10</div>
+        <div style="font-size:16px;font-weight:500" id="r-cal"></div></div>
+      <div class="nota-num" id="r-nota"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="font-size:15px;font-weight:500;margin-bottom:8px">Por bloques</div>
+    <div id="r-diag"></div>
+  </div>
+  <div class="card">
+    <div style="font-size:15px;font-weight:500;margin-bottom:4px">Revisión</div>
+    <div style="font-size:13px;color:var(--muted)">Debajo tienes el test corregido: en verde la
+      respuesta correcta, en rojo la tuya si fallaste, y la explicación de cada una.</div>
+  </div>
+  <div id="revision"></div>
+</div>
+
+<footer>Nota = aciertos × 0,25 − errores × 0,08, con mínimo 0<br>
+Colegio El Valle · Departamento de Ciencias Sociales y Humanidades</footer>
+
+</div>
+<script>
+const ITEMS=[{"q":"La Gloriosa de septiembre de 1868 se explica por la suma de tres crisis:","o":["el asesinato de Prim, la abdicación de Amadeo y la proclamación de la Primera República","la Tercera Guerra Carlista, la insurrección cantonal y la quiebra de la Hacienda pública","la escasa rentabilidad del ferrocarril, el paro por el fin de la inversión y el Pacto de Ostende","la pérdida de las colonias antillanas, el déficit de la deuda y la abolición de los fueros"]},{"q":"El Gobierno Provisional provocó la escisión del Partido Demócrata porque:","o":["proclamó la república federal antes de que las Cortes hubieran llegado a pronunciarse","excluyó a los demócratas de todos los cargos y les prohibió concurrir a las elecciones","impuso el sufragio censitario en la convocatoria de las Cortes Constituyentes de 1869","atendió gran parte de lo que pedían las juntas para disolverlas, y no todos lo aceptaron"]},{"q":"Las elecciones a Cortes Constituyentes de 1869 dieron este resultado:","o":["mayoría gubernamental en el Mediterráneo y republicana en Castilla y en Andalucía","mayoría republicana en todo el país, con los carlistas y alfonsinos fuera de las Cortes","mayoría carlista en el norte y en Cataluña, y gubernamental en el resto del territorio","mayoría gubernamental en el interior, republicana en el Mediterráneo y carlista en el norte"]},{"q":"Los objetivos del gobierno de Prim tras aprobarse la Constitución de 1869 fueron:","o":["proclamar la república federal, abolir las quintas y suprimir el impuesto de consumos","unir a los partidos, desarrollar la Constitución por ley y buscar un rey en Europa","restaurar a los Borbones, disolver las juntas y devolver los fueros a las Vascongadas","pactar con los carlistas, reformar la Hacienda y recuperar el control de la isla de Cuba"]},{"q":"Señala la medida que NO corresponde a la liberalización económica del Sexenio:","o":["la Ley de Minas de 1868, conocida también como la desamortización del subsuelo","la reforma fiscal que amplió la base tributaria y permitió reducir la deuda","el arancel Figuerola de 1869, que rebajó los derechos aduaneros de importación","la instauración de la peseta como nueva unidad monetaria del sistema español"]},{"q":"La posición de Amadeo de Saboya se debilitó desde el primer día porque:","o":["la Iglesia le negó el reconocimiento por haber proclamado la libertad de cultos","las Cortes que lo habían elegido rey se disolvieron antes de que tomara posesión","Prim, su principal valedor, fue asesinado justo cuando el rey llegaba a España","el general Serrano se negó a entregarle el poder y mantuvo la regencia dos años"]},{"q":"De los cuatro presidentes de la Primera República, Salmerón dimitió porque:","o":["se negó a firmar las penas de muerte dictadas contra los sublevados cantonales","no logró frenar las sublevaciones cantonales de Valencia, Murcia y Andalucía","su giro a la derecha para frenar a los carlistas le costó el apoyo de las Cortes","las elecciones de mayo arrojaron una abstención superior al sesenta por ciento"]},{"q":"Ordena correctamente el final del Sexenio:","o":["dictadura de Serrano, pronunciamiento de Sagunto, golpe de Pavía, Manifiesto de Sandhurst","Manifiesto de Sandhurst, golpe de Pavía, pronunciamiento de Sagunto, dictadura de Serrano","pronunciamiento de Sagunto, golpe de Pavía, dictadura de Serrano, Manifiesto de Sandhurst","golpe de Pavía, dictadura de Serrano, Manifiesto de Sandhurst, pronunciamiento de Sagunto"]},{"q":"Reconoce la soberanía nacional y establece unas Cortes bicamerales en las que el cuerpo electoral elige las dos cámaras:","o":["la Constitución de 1869","la Constitución de 1837","la Constitución de 1876","la Constitución de 1845"]},{"q":"Proclama por primera vez la libertad de cultos religiosos en España:","o":["la Constitución de 1876","la Constitución de 1869","la Constitución de 1837","la Constitución de 1812"]},{"q":"Reconoce por primera vez los derechos de reunión y de asociación:","o":["la Constitución de 1845","la Constitución de 1876","la Constitución de 1869","el Estatuto Real de 1834"]},{"q":"No fija el tipo de sufragio, que queda remitido a las leyes electorales ordinarias:","o":["la Constitución de 1869","la Constitución de 1876","la Constitución de 1845","la Constitución de 1837"]},{"q":"Concede al rey el veto absoluto y lo convierte en árbitro político del sistema:","o":["la Constitución de 1837","la Constitución de 1869","la Constitución de 1876","la Constitución de 1812"]},{"q":"Declara el Estado confesional católico pero permite la práctica privada de otros cultos:","o":["la Constitución de 1876","la Constitución de 1845","la Constitución de 1869","la Constitución de 1837"]},{"q":"Reconoce una amplia declaración de derechos que las leyes ordinarias pueden limitar:","o":["la Constitución de 1869","la Constitución de 1876","la Constitución de 1812","la Constitución de 1837"]},{"q":"No regula la soberanía, porque no es una constitución sino una concesión del trono:","o":["el Estatuto Real de 1834","la Constitución de 1845","la Constitución de 1876","la Constitución de 1837"]},{"q":"En materia religiosa, la Constitución de 1876 se sitúa:","o":["en la misma posición que la de 1869, que ya permitía solo el culto privado","entre la libertad de cultos de 1869 y el exclusivismo católico de 1845","más cerca de 1812 que de 1845, porque prohíbe el ejercicio de otros cultos","fuera de la cuestión, porque fue el primer texto español no confesional"]},{"q":"La Constitución de 1845 y la de 1876 comparten la soberanía compartida, pero se separan en que:","o":["el Senado del 45 es vitalicio de designación real y el del 76 tiene tres orígenes","el del 45 reconoce la libertad de cultos y el del 76 declara la confesionalidad","el del 45 fija el sufragio censitario y el del 76 impone el sufragio universal","el del 45 da al rey el veto absoluto y el del 76 se lo retira por completo"]},{"q":"El sufragio universal masculino llega a la Restauración:","o":["por la Ley Electoral de 1878, que sustituyó al sufragio censitario anterior","por la propia Constitución de 1876, que lo estableció desde su promulgación","por la Ley Electoral de 1890, no por la Constitución de 1876, que no lo regulaba","por el Pacto del Pardo de 1885, que lo incluyó entre sus compromisos"]},{"q":"Compara el Senado en los cuatro textos. La correspondencia correcta es:","o":["1837 de tres procedencias; 1845 elegido; 1869 designación real; 1876 vitalicio regio","1837 elegido; 1845 designación real; 1869 vitalicio regio; 1876 de tres procedencias","1837 vitalicio regio; 1845 elegido; 1869 de tres procedencias; 1876 designación real","1837 designación real; 1845 vitalicio regio; 1869 elegido; 1876 de tres procedencias"]},{"q":"La Constitución de 1869 se considera la más radicalmente liberal del siglo XIX porque:","o":["fue la única que llegó a aplicarse sin interrupción durante todo un reinado","suprime la monarquía y establece por primera vez un régimen de tipo republicano","reconoce la soberanía compartida y amplía los poderes legislativos de las Cortes","suma soberanía nacional, sufragio universal, libertad de cultos y Senado electivo"]},{"q":"La «constitución histórica» en que Cánovas funda su sistema consiste en:","o":["el Manifiesto de Sandhurst entendido como pacto fundacional de la Restauración","el conjunto de las constituciones del siglo XIX tomadas como precedente obligado","la Constitución de 1845 restaurada sin cambios como norma básica del régimen","la Corona y las Cortes como instituciones tradicionales, por encima del texto escrito"]},{"q":"Sobre la elección de los alcaldes, la Constitución de 1876 estableció que:","o":["los vecinos los elegían en todos los municipios, recuperando el modelo de 1812","el gobierno los nombraba en las ciudades de más de treinta mil habitantes","los nombraban las diputaciones provinciales a propuesta del gobernador civil","los elegía el Senado entre los mayores contribuyentes de cada localidad"]},{"q":"La abolición de los fueros vascos en 1876 enlaza con el Convenio de Vergara porque:","o":["en 1839 el Estado se comprometió a estudiarlos y en 1876 quedan suprimidos","en 1839 quedaron abolidos y en 1876 Cánovas los restableció como Conciertos","en 1839 se ampliaron a Navarra y en 1876 se extendieron a toda la Corona","en 1839 se cambiaron por los Conciertos y en 1876 estos quedaron derogados"]},{"q":"Los dos partidos dinásticos de la Restauración proceden, respectivamente, de:","o":["la Unión Liberal, y los republicanos federales del Sexenio Democrático","el Partido Moderado, y los progresistas y demócratas de la Revolución de 1868","el Partido Progresista, y los antiguos moderados de la Década Moderada","el Partido Demócrata, y los carlistas que renunciaron a la vía de las armas"]},{"q":"Antes de fundar el Partido Liberal Conservador, Cánovas del Castillo había sido:","o":["ministro de Gobernación durante el Bienio Progresista","presidente del Gobierno Provisional y regente del Reino","jefe del Partido Progresista tras el asesinato de Prim","ministro de la Unión Liberal y líder del Partido Alfonsino"]},{"q":"El Partido Liberal Fusionista de Sagasta se define como:","o":["continuador directo del moderantismo de la Década Moderada","heredero de las ideas de 1869 adaptadas al sistema canovista","sucesor del Partido Republicano Democrático Federal de 1868","resultado de la fusión del carlismo con el alfonsinismo"]},{"q":"La escisión del Partido Demócrata tras la Gloriosa dio lugar a:","o":["los cimbrios, partidarios de la monarquía popular, y los republicanos federales","los cimbrios, partidarios de la república unitaria, y los alfonsinos de Cánovas","los republicanos federales y los unionistas que apoyaban al general Serrano","los radicales de Ruiz Zorrilla y los progresistas que seguían al general Prim"]},{"q":"Los cimbrios terminaron integrándose en:","o":["el Partido Liberal Conservador de Cánovas","el Partido Republicano Democrático Federal","el Partido Radical de Manuel Ruiz Zorrilla","la Unión Liberal que había fundado O'Donnell"]},{"q":"La base social del Partido Liberal Conservador estaba en:","o":["el pequeño campesinado y el clero rural del norte peninsular","las clases medias urbanas y los profesionales liberales","la alta burguesía terrateniente y la nobleza del sur de España","los obreros industriales catalanes y los jornaleros andaluces"]},{"q":"En 1870, Antonio Cánovas del Castillo consiguió que:","o":["el general Martínez Campos aplazara su pronunciamiento en Sagunto","las Cortes eligieran como rey a Amadeo de Saboya, hijo de Víctor Manuel II","el general Serrano le entregara el gobierno y se marchara al exilio","Isabel II renunciara a sus derechos al trono en favor de su hijo Alfonso"]},{"q":"Durante la Primera República, los republicanos estaban divididos entre:","o":["los federalistas, partidarios de la república federal, y los unitarios","los cimbrios, partidarios de la monarquía popular, y los radicales de Zorrilla","los progresistas, partidarios de Prim, y los antiguos unionistas de Serrano","los alfonsinos, partidarios de don Alfonso, y los carlistas de Carlos VII"]},{"q":"La idea clave del funcionamiento electoral de la Restauración es que:","o":["el turno se sorteaba entre los dos partidos al comienzo de cada legislatura","las elecciones decidían el gobierno y el rey se limitaba a sancionar el resultado","no decidían las elecciones quién gobernaba, sino que se elegía tras decidirlo","gobernaba siempre el partido conservador y el liberal ejercía de oposición"]},{"q":"Ordena correctamente los pasos del turno pacífico:","o":["actúan los caciques, se disuelven las Cortes, el rey nombra gobierno, se hace el encasillado","se convocan elecciones, actúan los caciques, se hace el encasillado, el rey nombra gobierno","se hace el encasillado, el rey nombra gobierno, actúan los caciques, se disuelven las Cortes","el rey nombra gobierno, se disuelven las Cortes, se hace el encasillado, actúan los caciques"]},{"q":"El encasillado consistía en:","o":["la lista de los candidatos que el ministro de Gobernación quería ver elegidos","el fraude consistente en comprar votos o alterar el recuento en las mesas","el reparto de los distritos entre los caciques de cada provincia del país","el acuerdo por el que los dos partidos dinásticos se alternaban en el poder"]},{"q":"Los caciques se caracterizaban por:","o":["proceder de la oligarquía terrateniente y mediar entre la población y el Estado","ser funcionarios nombrados por el ministro de Gobernación para cada distrito","actuar sobre todo en las grandes ciudades industriales del norte peninsular","pertenecer a los partidos republicanos y oponerse al turno de los dinásticos"]},{"q":"Respecto al Ejército, el sistema canovista logró que:","o":["asumiera el arbitraje político que antes había ejercido la Corona","perdiera su autonomía interna y viera reducido su presupuesto anual","quedara subordinado al poder civil y desaparecieran los pronunciamientos","se disolviera la Guardia Civil creada durante la Década Moderada"]},{"q":"El Pacto del Pardo de 1885 se firmó para:","o":["restaurar a los Borbones en la persona de Alfonso XII tras el golpe de Pavía","poner fin a la Tercera Guerra Carlista y abolir los fueros de las Vascongadas","sostener la regencia de María Cristina y garantizar la continuidad del turno","implantar el sufragio universal masculino y aprobar la Ley de Asociaciones"]},{"q":"La Ley Electoral de 1878 y la Ley de Imprenta de 1879 sirvieron para:","o":["abolir los fueros vascos y establecer los Conciertos Económicos","implantar el sufragio universal y garantizar la libertad de prensa","reforzar el papel del rey como árbitro y limitar el del Ejército","instaurar el sufragio censitario y castigar los ataques al sistema"]},{"q":"El sistema canovista se fue debilitando por:","o":["el regreso de los pronunciamientos militares a partir de la muerte de Alfonso XII","el excesivo poder de los caciques y la dependencia de los partidos de sus líderes","la negativa de la Corona a seguir ejerciendo el arbitraje entre los dos partidos","la ruptura del turno pacífico por parte del Partido Liberal Fusionista"]}];
+const BLO=[{"n":"I · El Sexenio: de Serrano a Sagunto","col":"#6B1E2F"},{"n":"II · Los seis textos: identificar","col":"#1B6BB5"},{"n":"III · Comparar: 1869 y 1876","col":"#2E7D4F"},{"n":"IV · Partidos: la genealogía continúa","col":"#9A6200"},{"n":"V · El turno pacífico y el caciquismo","col":"#4A3BAA"}];
+const SECRETO={"s":"kw5oVxs6JMQxvmNehk9C9A==","i":"RsUinpWAHYKMlhX1","d":"Vz2VzwXtr6bh1437HMgntxpWlWck/t0xpvlK1D4neirqOEXJQ+Vsd8GYfhddWUR7TRTC1Hn2sXKldF/EzvY5SZ0YUvrq+rf4Eokikp0tQ7vE58ezjWHNsrr2IooXykj/gzt96CXCJYyqUQAl+IKCEf9e+zf63v48rPuWQ9ev4aVfaV3RcYCZyfeZ1yzW6tbZ+yWNZhh5dDKrTw9H3DoB08po/uz6xgScTZ16f5lzDzAvPgmG15wmlxVx+GzlVJJHPhkilOEGdyxY6NbDF8rnI6vvpP4mFdRiufsf61Qte4iVDvX9mYC4Q5cewoM1UJR0pgqyEO0YJwvbKYfAtsrebYuT2O8xQAcfrxuFlijCMT6RovXAIQWKJ3XVU6U6YWMjDSbTIDuh9TJXjfhv916VM2gBYNvEnFoiZWAo5eHn0laPabvbXkI4aY9vMo9NOP9f8fDKfQhGAYG4kVobv8UqunXzGKMRiwLFimvhBg/AXqjYKKe+flPpcKQfmvnAqHG6y6OF72skEhO6OYOR0oGyipRctYh4lwPG3lnnbNg+vDdUDpvxToqexjFr/0EQpkdapRXkx2afPv4WH9LXvBu6muURebstmYC1pRM/xvbU96MAIHDN/Go3mliVSTUMsaKQV9yQ98OCdQ8daUdr7jt8ztLWXa3lVrp8YljNxrn5MDDah8oEi0nKvud7Zu4qteYfgRPWWIbjLLNjZu0wXGXbCJT2G0Hpaxd5wNlsBjxvl/hY2v/QTHE4wrfK3BbVTwn0X3Lb5DGwav+Jv+JF2fYPXNevT17HOMWhr7PjmeBvaw/WnMF9rEkjn2pik7VeSvlfuVlzQCgf9SHmXgZ/oWztu87a4vJY408qH+8nS8Q4jQQTQ859Wg7O7kgGNaHnybp35uKoyj2yZjiId1/qfpvFnKzmfnIxTdF0+SqyKTZbEHOxIS+jT7w73sU3cavi4RFCdMFLad4NJit6H4kAMYLy4h43Lz5bFnm9dEw6VtPO+qI2dE5An4vDDeaL0EIQLs/Q1ixMM56NC9Tf20TY13ObfMzAJySvS/PjcCJzuVrxQ5twxA46mv3pRT77fYdHVRShxX66RW8/KR05GPmMoQC5vdRpt7Ez/0ZCEzisD+AVvYzB2Sy7Ii7PYbV2v4nWSAVJq7fACzhupTW49c3+opF8mID117KW20/UQKvM3rHm8Ezh0JgbnVDeXadTkSNe8419VCDR281OSunrQBwq8B9p2+3l9/hkj+e+By7SPxIlKo1CokvPUt+IiV+GtvlTZdwYpHuMhXytuyZ5bh+y3TBTAglM1C6p6kiUF/ofUCZXmcguRfAIjapGVDAtf6BhACmXe7ddAhvmUKe3I+sc0NQAXDB6za/iiuXwqELZGqxVoBsNte2PfSzgX7Z4Ekxb4VPFSwHV1vmfzu8I9nxh65c9Ho+UQ5g9rJbdJ+1cQCm4PO9b07+U+1Za4yXgFW/x1vvb/pnmXwQtLllFGWfXAQcM2mge4CSbUmaOVO2SsLhdyqn4Aw2ELfdu89ts0Q6n5PI0r7hxHfJetyExMgu/evplaqIMLuhR/x0Q206RlW/ogkoaVr/UZnkDNVHz2+jVmsa/tVCNjc9SUnKhRo8sAGRLPFma9TxgwGBBk6QWLB2/RQrg1mRyiidCjic15oCH0IaGIS0XqEI5vyVFUoxSPFegYvWkKitF3iU3zEZhmbPz5H3a7LqrnybRn993Oe3qiXn9eVAIP7Eutq/9gVhVddk7Tad5FSKXJVc4zfP4JDdMEBAplVzGczZFBddHuJsmjH4qJjrgaW2E/Csaq7YP1nONxvrpBaMoMSTxvZHIfTp5nckKml7EqvG4ld/v1rdCfeegT1rsxtT+TGW5OjBAhsgQZ9NwBlldUxybD4w9wBs4p0iSmTkzMV0oBolSienCLLzXWK+i0W41Yf9lqbFiODiUR4ccrPsDtWJw1m2OJoLwTT057nwLaZ7Zv7EgEMGCpNnOXzlp6Mpo5vx+xS+KlFG1opcQLs2CO6BBTqNJ52dZUCe0g9BvfsGIocZUCW9TAtCUTY6anFDv83JHoQArcUTNQd3E/VkbxXsyCU3AkhpEOEWdKe9q+ezAOVBtfbm3vM/rSVLA2LIKvcrAPrb55ZGNh4626MwgZKMp5/81Q4k9395DmvW/CRyF5srpcAe0eajxycs4fQ7u+kjyDlvYJ+sXOuhWGRos5sOrgKmk3raR0S8vgnAo30zGNX05+dpFDYjD89kqPFeiVlaz5CFOb3VsAtvgGhPeJFXs1zyvNiPC18+qmyjACsYdxSZA5YQPhqcZiySLoAy8c1DFSkMVbTFWWPNJepQQcftXjXj6IqZD0EDl+OjybR9XnGeZdg4FFryEgRFnbokGdtD06Wkm5LgOydkYmpAWUmJIPeB4VCL3Dt5vqDtLZ5ynSA7dB0AUBsgrbhnEvNhnC4oOVmLwzsoBbMF/ucmE12e6Pbc1k0jyVrFc6KHkAXzsMIAJPuiZWViZ3EE+4zQeCbPzDzdjk95wMTTA9Z9p6dDeSbfAfGUwbI+fCez0WfIRR5t+zBQq7Wc3WoV8GyXVnhkp4rO3MP72R2YDXflBJWNo3BCFL8bX4959qFs1SNyS0qTuKzO9bRdQkEFM3SrLf6oJsLVe92ciidcphfvnjUrrYEGO/wsPff2qXf+7vbKofINqK9K+tV5SJhzfeZWrHF5P60pceGAYDKj2Q6DyRJGuJBfylskbC7WpYOFoN8RdFCM2oa+9WwMeXWOb4fGRZuSFr0eJztMgtg+9XDyvKtUaO0yQTTiM5XufIrOqQkLj0Y/dsaq9LyBDtqjnzGBSwFBC5mlsENJdLuumRFZX/Mq+J43Q8M//W6RsVRL3hp9WrnRutrt8IFMog8yHX3OuM/nkLSCqn5/yK4zPYmY4y/5qgUDDy7jPxM/69LWkCQ5Rs4+RBeD7a4dSNkjsusFfcP9KXP3kd+iosAjqwKXFQdGpLZrxlCTXuQNfqYKQ0i1xyT2B952CcU2RKw59daI03PA5STQ14Ca9pJ53lyfena7KMZ25vwSoU8MKbMny912haQj/JNQlEteka0R1+7JyTnIgozK2Qz7ifDbeOieR3QAWOzMpgf0JT4Y2EMBD8d+Ig2zjBid0B4K/AytKOpj1yCkog9AFL2/jsDnU3mtjf+bT4yBY8XMe1PYc/RSUDqzCbfOiUITokut7SXPW/s4dWwk2dMbWDVBlUgTC8MjwONk4CAhlobv0ha25cd/pQogfD8x92FEOgj/JekgfB6j/mLazXyhHLVMYQz4IYpHw2SPIpPkC41/VsnJGeGqIEHxHyXUWkeiorCMgfUVyUZdBgXatCJfKFSXiJdPw64lh6vzOPUvH62LKCKFaHkqPgfCqntv8UEH89y/oZrYIz3JjkLdJONE5rHPWm2fyZDKQVD1Z6OCBn8p06GTnZAEbR7N8Fd0pLsoUoJyw24ZyJyUQpcH9Xu+R2tJLy6xlyhJQgxHKaYH2/7q7uGx595o9rwIBLKH5eAvouPhUKMCOA0fOrbcMgudyi2FBiRCKhOxDuGUlufZEnSeuhNuL3fCu75r11pnjLfWWXZ1gf3FmW/gRmCOUEeJmCTnkGQGwr/0CZf/QNqv8UpOLTqTK9lGWymAJAXzO3lqW4L4FlHZLG1yt5EKKapfN5MmH9vioc+o0HSGzluvUQoG83GDqa+/QzAfUVE/tckBSP7MdK7I3ypnrf+7B1WwtJN2I0akbhHZA2StE6bmmtnrYK/eKfDr8Rpo+1rg8A1pGk8kbdbSMb+TWu+N2YI27ZD3qh1j7rJl9jDGgLmMYdku0BkyYkUZO8maCyupregbdLpk7Da9Bczu5wyDHJdsZ39IAUZqTrPVyPDVZZOReGJtW6iGhLmVmyIcyvCHw3JItie56xEkUIBEbo9S/TLBJTe0mfVWosbJuHo8NY1PCh92KX32jlPXLsW87qcxAoOgZRnwFF1TXNmdkldbGyXsAdihpJDoXW7OB5nLPTHoxXU0tXutjIIuSxDjT2euJcBqE0B5qCME94FTWg0IlAkMGjE7bWtgxEOi5BGuswul2uFl80FJ7qBkFSJ25NM0IVxIjttwHN2E9uDorys9mE2UabyjMxERgDbGjyW0UW+EvZ5TPrOEsrPGRvS1CYJnUFwR+iAm4xRj2UAzeTCAuqillyc/4FcqiDwyYpFnzdpFVPb7rzy1GLZFHgdE/a8QLO1Qi9oMC1dLFz/b2wmDtZxjojsgulKG/hLEYDrgx3MboUeZP0Y0qSV3sDjbgdKuTtBPwnpry7yM00SEtxyxmCnfWHgvE8FHj0jq0g5TmnUWjp8ErFmzDwC61y6l8/0XRDWR1Ii+oZpMGWKWMxpuY3Gk+7qtWWheMtJQ0V+kV8Cl75IK77El4Kl6BtG0LcZMWIZMDr3ZegjzrgBXbPkPBgTVfrPfqSX+Q5VwdXF/EOf7U8xRhZ+S8Eg8gQ9KYCTHmDcbhyMU89iOgwJGsfI2ADvpisUDcA8LsxqZ8GLvpxhdoFqXyZ/RiZf+4N+nxLvHIvxrCQDPo6nEDDUBND+X3NBOOnY/DExb03iarypUxpaUPchRWmPRI8Lg/QYFWANIVeNExRFdZCkmU4Eye6X/d1uqgHVhwoBckBGaePUxq9WuO27spgmhskUPh8baqvIyQtmwzPm2VBDe+HsAAcSrQP9wMAdyAhsC8LJUCIVqMJ/kMnOAOeu7J2Zlo7nebxdHlrThxLVEa9p126GGpwIHSCmHehwBOMCsbofEXQz6t0p81koDL62SdyxFeG3QgeDBuPHAOyt2+clJp6RR+ekw+YCHfRjMUAO1iE034ZkSABWT4Ji1jI2ZPr6tVpb8J9iMtmfEi+klr+OdhjdrXG2H6NzLXseuWDl2qzyt4geNucI8R09hrdBGVx3SAejh0hnMmIh6iUz9Fejs8yhW6ddWKMmAVRnPJcleWT8bK748p7W2S/RenrWIQgjazD5sptH3N6JwUwUUrrTipUM4RE0ZnFyJNwozezRBAxUb87XBJHxhulEgpIkWSAElOwTDht/9hSl+UeMsv0qHP9tYZVH+1uJM/mUyCToAu5joNDyR+e692KcZW9ag4sBUORixr/0GB8YlrfQK4ZPW834LlDy3CxLtrcKqmv0IsZfGgXna/12wudLbc/dBo9Y8uGZpFlHESQr+fYWIr8jTevSUSUuXAoh+bqath8a/o6O3MKTd0PNYxNWZnI8w3mAcXe2Eshz8OAXN4d8cA0VbbbLZxyfVYG3LeEehpENVSvVqWau+BiNgwILyE10Ur2VrHVNcHl24nlwrDbXzZOYcIABH5yVd+oGPbxaJNfMRcb0vq0U0EUL0qXiHu6IZPfuzukoD/CaEoAz0IS8XzUFNQe42mbrIPKqaf3/3y+4WmWpH4KCW5vC+65J4bhuUGQT3rLIAYF4e+mm6HE5+f0NCUXiQYaZ5suBay8/fSmprfD5C8Z3ODSKhQ6cHl/SsNG+0CrlPSOJwyN6S8jUmuMdBJm/FbJL8JmiwgfhDrjIaqXaCLowVHUq6XfAMLr0RVuv78b5DuewQm5KL/ACvY+pA9XtLTI6YxD3dyOXiBQNRUiF/JgDQ02UkpJaWM+RIzNiyflKaVFICntlwn81/udL3MsKonPcS8ZzJDsucTnsGq1QXOV6/tg01ImHaEWqO5NfmJGrrvN/ro3fow2/GgyE5Rec8u/0sgBlqqdKHmZPzkOrSgMAPbxXjUCcdhE8TW5tdjDla9Se722PMGjDz3PvBQi1jozSBPkk9U+J+sWM2NXGjZnOuNA50PhQVNqeYVcRBxh90eVxck7QUqdM/85C5cc1jxnObgQwEC7SEPnGfP/nPLkqTqHPxx5DMetu2gCKCLFIPXzhvDEBySSmTDUi2/SCrG7vOz+lpQHhJBks8693zO3zBiXWx2wPiXfiko3LBioU6ZfChyRX82DFWacr+qvZ+QxK+tsTamoSiaZYJq7LHgoPud1/c/MaNKQ1t+/7FbtryElj4R7LQ1QdH/elSYvroW3Ug="};
+const L=['a','b','c','d'];
+const MINUTOS=35;
+
+function fmt(n){return n.toFixed(2).replace('.',',')}
+function califica(n){
+  if(n>=9)return{t:'Sobresaliente',c:'c-ss'};
+  if(n>=7)return{t:'Notable',c:'c-nt'};
+  if(n>=6)return{t:'Bien',c:'c-ap'};
+  if(n>=5)return{t:'Aprobado',c:'c-ap'};
+  return{t:'Suspenso',c:'c-su'}}
+function hash36(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}
+  return h.toString(36).padStart(7,'0').slice(-7)}
+const MASCARA='HistoriaDeEspanaDosBachElValle';
+function enmascara(u8){const k=new TextEncoder().encode(MASCARA);
+  const o=new Uint8Array(u8.length);
+  for(let i=0;i<u8.length;i++)o[i]=u8[i]^k[i%k.length]^((i*37+11)&0xFF);
+  return o}
+function aB64(u8){let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function deB64(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
+  const b=atob(s);const u=new Uint8Array(b.length);
+  for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function cifra(str){return aB64(enmascara(new TextEncoder().encode(str)))}
+function descifra(s){return new TextDecoder().decode(enmascara(deB64(s)))}
+function haceCodigo(nombre,grupo,resp,segs){
+  const cuerpo=[nombre,grupo,resp,String(segs),String(Date.now())].join('|');
+  const p=cifra(cuerpo);return 'HE3.'+p+'.'+hash36(p)}
+function leeCodigo(cod){
+  const t=String(cod).trim().split('.');
+  if(t.length!==3||t[0]!=='HE3')return null;
+  if(hash36(t[1])!==t[2])return{error:'alterado'};
+  let c;try{c=descifra(t[1]).split('|')}catch(e){return{error:'ilegible'}}
+  if(c.length<5||!/^[abcd-]{40}$/.test(c[2]))return{error:'ilegible'};
+  return{nombre:c[0],grupo:c[1],resp:c[2],segs:+c[3],ts:+c[4]}}
+function corrige(resp,clave){
+  let a=0,e=0,b=0;const fallos=[];
+  for(let i=0;i<40;i++){const r=resp[i];
+    if(r==='-'||!r){b++;continue}
+    if(r===clave[i])a++;else{e++;fallos.push(i)}}
+  const nota=Math.max(0,Math.min(10,a*0.25-e*0.08));
+  const bloques=[];
+  for(let k=0;k<5;k++){let ok=0;for(let i=k*8;i<k*8+8;i++)if(resp[i]===clave[i])ok++;bloques.push(ok)}
+  return{a:a,e:e,b:b,nota:nota,fallos:fallos,bloques:bloques}}
+
+
+const PUEDE=!!(window.crypto&&window.crypto.subtle);
+function norm(x){return String(x).toLowerCase().normalize('NFD')
+  .replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function semilla(x){let h=2166136261>>>0;
+  for(let i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;
+  let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;
+  return((t^t>>>14)>>>0)/4294967296}}
+function permuta(nombre,grupo){
+  const r=mulberry(semilla(norm(nombre)+'#'+norm(grupo)));
+  const todas=[];
+  for(let i=0;i<40;i++){const p=[0,1,2,3];
+    for(let j=3;j>0;j--){const k=Math.floor(r()*(j+1));const t=p[j];p[j]=p[k];p[k]=t}
+    todas.push(p)}
+  return todas}
+let PERM=null;
+let resp=new Array(40).fill(null);
+let CLAVE=null,EXPL=null,fin=null,t0=null,timer=null,entregado=false;
+
+if(!PUEDE){const a=document.getElementById('a-local');
+  a.textContent='Aviso: has abierto el test como archivo local y este navegador no podrá '
+   +'mostrarte la corrección al terminar. Podrás hacer el test y generar tu código con normalidad, '
+   +'pero la nota te la dará el profesor. Si quieres ver tu corrección al momento, abre el test '
+   +'desde el enlace que te ha pasado.';
+  a.classList.remove('oculto');}
+
+try{const g=sessionStorage.getItem('he2-resp');if(g){const o=JSON.parse(g);
+  if(Array.isArray(o)&&o.length===40)resp=o}}catch(e){}
+
+function guarda(){try{sessionStorage.setItem('he2-resp',JSON.stringify(resp))}catch(e){}}
+
+function pinta(){
+  const cont=document.getElementById('preguntas');
+  cont.innerHTML='';
+  for(let k=0;k<5;k++){
+    const h=document.createElement('div');
+    h.className='blo';h.style.background=BLO[k].col;h.textContent=BLO[k].n;
+    cont.appendChild(h);
+    for(let i=k*8;i<k*8+8;i++){
+      const d=document.createElement('div');
+      d.className='q';d.id='q'+i;
+      const t=document.createElement('div');
+      t.className='qtxt';
+      t.innerHTML='<span class="qnum">'+(i+1)+'.</span>';
+      t.appendChild(document.createTextNode(ITEMS[i].q));
+      d.appendChild(t);
+      L.forEach((l,j)=>{
+        const c=PERM[i][j];
+        const lab=document.createElement('label');
+        lab.className='op';
+        const inp=document.createElement('input');
+        inp.type='radio';inp.name='q'+i;inp.value=L[c];
+        if(resp[i]===L[c])inp.checked=true;
+        inp.addEventListener('change',()=>{resp[i]=L[c];guarda();actualiza()});
+        const le=document.createElement('span');le.className='letra';le.textContent=l+')';
+        const tx=document.createElement('span');tx.textContent=ITEMS[i].o[c];
+        lab.appendChild(inp);lab.appendChild(le);lab.appendChild(tx);
+        d.appendChild(lab);
+      });
+      cont.appendChild(d);
+    }
+  }
+}
+
+function actualiza(){
+  const n=resp.filter(x=>x).length;
+  document.getElementById('cuenta').textContent=n+' de 40';
+  document.getElementById('fill').style.width=(n/40*100)+'%';
+  const pend=document.getElementById('pendientes');
+  pend.innerHTML='';
+  for(let i=0;i<40;i++){
+    const d=document.getElementById('q'+i);
+    if(d)d.classList.toggle('sinresp',!resp[i]);
+    if(!resp[i]){
+      const b=document.createElement('button');
+      b.className='mg';b.textContent=i+1;
+      b.addEventListener('click',()=>document.getElementById('q'+i)
+        .scrollIntoView({behavior:'smooth',block:'center'}));
+      pend.appendChild(b);
+    }
+  }
+  if(!pend.children.length)pend.innerHTML='<span style="font-size:13px;color:var(--ok)">Has respondido las 40</span>';
+}
+
+function tic(){
+  const falta=Math.max(0,Math.round((fin-Date.now())/1000));
+  const m=String(Math.floor(falta/60)).padStart(2,'0');
+  const s=String(falta%60).padStart(2,'0');
+  const c=document.getElementById('crono');
+  c.textContent=m+':'+s;
+  c.classList.toggle('poco',falta<=300);
+  if(falta<=0){clearInterval(timer);entregar(true)}
+}
+
+document.getElementById('b-empezar').addEventListener('click',()=>{
+  const nom=document.getElementById('i-nombre').value.trim();
+  const gru=document.getElementById('i-grupo').value.trim();
+  const err=document.getElementById('e-datos');
+  if(nom.length<3||!gru){err.textContent='Escribe tus apellidos y nombre, y tu grupo.';
+    err.classList.remove('oculto');return}
+  err.classList.add('oculto');
+  window.NOMBRE=nom.replace(/\|/g,' ');window.GRUPO=gru.replace(/\|/g,' ');
+  PERM=permuta(window.NOMBRE,window.GRUPO);
+  document.getElementById('p-inicio').classList.add('oculto');
+  document.getElementById('p-test').classList.remove('oculto');
+  pinta();actualiza();
+  t0=Date.now();fin=t0+MINUTOS*60000;tic();timer=setInterval(tic,1000);
+});
+
+function entregar(auto){
+  if(entregado)return;
+  const sin=resp.filter(x=>!x).length;
+  if(!auto&&sin>0&&!confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?'))return;
+  entregado=true;clearInterval(timer);
+  const segs=Math.round((Date.now()-t0)/1000);
+  const cad=resp.map(r=>r||'-').join('');
+  window.RESP=cad;
+  const cod=haceCodigo(window.NOMBRE,window.GRUPO,cad,segs);
+  document.getElementById('codigo').textContent=cod;
+  window.CODIGO=cod;
+  document.getElementById('c-pass').classList.toggle('oculto',!PUEDE);
+  document.getElementById('c-sinpass').classList.toggle('oculto',PUEDE);
+  document.getElementById('p-test').classList.add('oculto');
+  document.getElementById('p-entrega').classList.remove('oculto');
+  window.scrollTo(0,0);
+}
+document.getElementById('b-fin').addEventListener('click',()=>entregar(false));
+document.getElementById('b-fin2').addEventListener('click',()=>entregar(false));
+
+document.getElementById('b-copiar').addEventListener('click',async()=>{
+  const m=document.getElementById('m-copia');
+  try{await navigator.clipboard.writeText(window.CODIGO);
+    m.textContent='Código copiado. Pégalo donde te haya dicho el profesor.';}
+  catch(e){m.textContent='No se ha podido copiar solo: selecciona el código y cópialo a mano.';}
+  m.classList.remove('oculto');
+});
+document.getElementById('b-descargar').addEventListener('click',()=>{
+  const txt=window.NOMBRE+' · '+window.GRUPO+'\n'+window.CODIGO+'\n';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download='test-'+window.NOMBRE.replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase()+'.txt';
+  document.body.appendChild(a);a.click();a.remove();
+  const m=document.getElementById('m-copia');
+  m.textContent='Si no se ha descargado nada, usa el botón de copiar: el código de arriba es lo único que necesita el profesor.';
+  m.classList.remove('oculto');
+});
+
+async function abre(pass){
+  const enc=new TextEncoder();
+  const bin=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const km=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+  const k=await crypto.subtle.deriveKey(
+    {name:'PBKDF2',salt:bin(SECRETO.s),iterations:250000,hash:'SHA-256'},
+    km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pl=await crypto.subtle.decrypt({name:'AES-GCM',iv:bin(SECRETO.i)},k,bin(SECRETO.d));
+  return JSON.parse(new TextDecoder().decode(pl));
+}
+
+document.getElementById('b-abrir').addEventListener('click',async()=>{
+  const e=document.getElementById('e-pass');
+  const pass=document.getElementById('i-pass').value.trim();
+  if(!pass){e.textContent='Escribe la contraseña que ha dictado el profesor.';
+    e.classList.remove('oculto');return}
+  try{const o=await abre(pass);CLAVE=o.c;EXPL=o.e;e.classList.add('oculto');muestra()}
+  catch(err){e.textContent='La contraseña no es correcta.';e.classList.remove('oculto')}
+});
+document.getElementById('i-pass').addEventListener('keydown',ev=>{
+  if(ev.key==='Enter')document.getElementById('b-abrir').click()});
+
+document.getElementById('b-ir-repaso').addEventListener('click',()=>{
+  document.getElementById('p-inicio').classList.add('oculto');
+  document.getElementById('p-repaso').classList.remove('oculto');});
+document.getElementById('b-volver').addEventListener('click',()=>{
+  document.getElementById('p-repaso').classList.add('oculto');
+  document.getElementById('p-inicio').classList.remove('oculto');});
+
+document.getElementById('b-abrir2').addEventListener('click',async()=>{
+  const e=document.getElementById('e-rep');
+  const bruto=document.getElementById('i-cod').value;
+  const hallado=(bruto.match(/HE3\.[A-Za-z0-9_-]+\.[a-z0-9]+/)||[])[0];
+  if(!hallado){e.textContent='No encuentro ningún código en lo que has pegado.';
+    e.classList.remove('oculto');return}
+  const dd=leeCodigo(hallado);
+  if(!dd||dd.error){e.textContent='Ese código no es válido o está incompleto.';
+    e.classList.remove('oculto');return}
+  const pass=document.getElementById('i-pass2').value.trim();
+  if(!pass){e.textContent='Escribe la contraseña.';e.classList.remove('oculto');return}
+  if(!PUEDE){e.textContent='Este navegador no puede descifrar la corrección. Abre la página '
+    +'desde el enlace del profesor, no desde un archivo descargado.';
+    e.classList.remove('oculto');return}
+  try{const o=await abre(pass);CLAVE=o.c;EXPL=o.e;}
+  catch(err){e.textContent='La contraseña no es correcta.';e.classList.remove('oculto');return}
+  e.classList.add('oculto');
+  window.NOMBRE=dd.nombre;window.GRUPO=dd.grupo;window.RESP=dd.resp;
+  PERM=permuta(dd.nombre,dd.grupo);
+  document.getElementById('p-repaso').classList.add('oculto');
+  muestra();
+});
+document.getElementById('i-pass2').addEventListener('keydown',ev=>{
+  if(ev.key==='Enter')document.getElementById('b-abrir2').click()});
+
+function muestra(){
+  const r=corrige(window.RESP,CLAVE);
+  document.getElementById('r-a').textContent=r.a+' de 40';
+  document.getElementById('r-e').textContent=r.e;
+  document.getElementById('r-b').textContent=r.b;
+  document.getElementById('r-pa').textContent='+'+fmt(r.a*0.25)+' pts';
+  document.getElementById('r-pe').textContent='−'+fmt(r.e*0.08)+' pts';
+  const c=califica(r.nota);
+  const nn=document.getElementById('r-nota');
+  nn.textContent=fmt(r.nota);nn.className='nota-num '+c.c;
+  document.getElementById('r-cal').textContent=c.t;
+  const dg=document.getElementById('r-diag');dg.innerHTML='';
+  BLO.forEach((b,k)=>{
+    const row=document.createElement('div');row.className='diag';
+    const l=document.createElement('span');l.className='l';l.textContent=b.n;
+    const t=document.createElement('span');t.className='t';
+    const f=document.createElement('span');f.className='f';
+    f.style.width=Math.round(r.bloques[k]/8*100)+'%';
+    f.style.background=r.bloques[k]>=6?'var(--ok)':(r.bloques[k]>=4?'var(--warn)':'var(--su)');
+    t.appendChild(f);
+    const v=document.createElement('span');v.className='v';v.textContent=r.bloques[k]+'/8';
+    row.appendChild(l);row.appendChild(t);row.appendChild(v);dg.appendChild(row);
+  });
+  const rev=document.getElementById('revision');rev.innerHTML='';
+  for(let k=0;k<5;k++){
+    const h=document.createElement('div');h.className='blo';
+    h.style.background=BLO[k].col;h.textContent=BLO[k].n;rev.appendChild(h);
+    for(let i=k*8;i<k*8+8;i++){
+      const d=document.createElement('div');d.className='q';
+      const t=document.createElement('div');t.className='qtxt';
+      t.innerHTML='<span class="qnum">'+(i+1)+'.</span>';
+      t.appendChild(document.createTextNode(ITEMS[i].q));
+      d.appendChild(t);
+      let miLetra='';
+      L.forEach((l,j)=>{
+        const c=PERM[i][j];
+        const lab=document.createElement('div');lab.className='op';
+        if(L[c]===CLAVE[i]){lab.classList.add('bien');miLetra=miLetra||''}
+        else if(window.RESP[i]===L[c])lab.classList.add('mal');
+        const le=document.createElement('span');le.className='letra';le.textContent=l+')';
+        const tx=document.createElement('span');tx.textContent=ITEMS[i].o[c];
+        lab.appendChild(le);lab.appendChild(tx);d.appendChild(lab);
+      });
+      const pos=PERM[i].indexOf(L.indexOf(CLAVE[i]));
+      const ex=document.createElement('div');ex.className='expl';
+      const est=window.RESP[i]==='-'?'En blanco. ':(window.RESP[i]===CLAVE[i]?'':'Fallaste. ');
+      ex.innerHTML='<b>'+L[pos]+')</b> '+est+EXPL[i];
+      d.appendChild(ex);rev.appendChild(d);
+    }
+  }
+  document.getElementById('p-entrega').classList.add('oculto');
+  document.getElementById('p-repaso').classList.add('oculto');
+  const enc=document.getElementById('r-quien');
+  if(enc)enc.textContent=window.NOMBRE+' · '+window.GRUPO;
+  document.getElementById('p-result').classList.remove('oculto');
+  window.scrollTo(0,0);
+  try{sessionStorage.removeItem('he2-resp')}catch(e){}
+}
+</script></body></html>
