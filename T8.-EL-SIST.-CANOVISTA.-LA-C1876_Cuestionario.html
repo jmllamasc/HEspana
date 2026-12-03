@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T8. El sistema canovista y la Constitución de 1876 — Cuestionario</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1B1A17;
+  --ink-soft:#57544E;
+  --ink-faint:#94908A;
+  --paper:#F7F7F5;
+  --white:#FFFFFF;
+  --rule:#E3E1DB;
+
+  --oliva:#3F4A22;         /* verde oliva de los escaños */
+  --oliva-2:#5A6833;
+  --teja:#B5502E;          /* teja del encasillado */
+  --teja-claro:#FBEFE9;
+  --ok:#2D6A4F;
+  --ok-claro:#E9F4EE;
+  --mal:#9B2226;
+  --mal-claro:#FBECEC;
+
+  --sans:'IBM Plex Sans',-apple-system,'Segoe UI',Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2.5px solid var(--teja);outline-offset:2px}
+
+/* ── CABECERA ── */
+.head{background:linear-gradient(140deg,#252D14 0%,#4C5A2A 55%,#252D14 100%);color:#fff;padding:34px 28px 30px;border-bottom:3px solid var(--teja)}
+.head-in{max-width:880px;margin:0 auto}
+.head .curso{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:rgba(255,255,255,.5)}
+.head h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,38px);line-height:1.12;margin:10px 0 8px}
+.head p{color:rgba(255,255,255,.68);font-size:14.5px;max-width:62ch}
+.head .datos{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.55)}
+.head .datos strong{color:#E39468;font-size:13px;font-weight:500}
+
+/* ── BARRA FIJA ── */
+.barra{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.barra-in{max-width:880px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1;min-width:150px;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.relleno{height:100%;width:0;background:linear-gradient(90deg,var(--oliva),var(--teja));transition:width .35s ease}
+.marcador{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.marcador b{font-weight:500}
+.reinicio{font-family:var(--mono);font-size:11px;color:var(--ink-faint);background:none;border:1px solid var(--rule);border-radius:5px;padding:5px 11px;cursor:pointer}
+.reinicio:hover{color:var(--ink);border-color:var(--ink-soft)}
+
+/* ── PESTAÑAS DE BLOQUE ── */
+.pestanas{max-width:880px;margin:0 auto;padding:0 28px 11px;display:flex;gap:7px;overflow-x:auto}
+.pest{flex:1;min-width:58px;background:none;border:1px solid var(--rule);border-radius:7px;padding:7px 6px 8px;cursor:pointer;font-family:var(--sans);text-align:center;color:var(--ink-faint);transition:border-color .2s,color .2s}
+.pest b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.3}
+.pest span{display:block;font-size:10px;letter-spacing:.3px}
+.pest:hover{border-color:var(--ink-soft);color:var(--ink-soft)}
+.pest[aria-selected="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.pest[aria-selected="true"] span{color:rgba(255,255,255,.65)}
+.pest.hecho:not([aria-selected="true"]){border-color:var(--ok);color:var(--ok)}
+
+/* ── CUERPO ── */
+main{max-width:880px;margin:0 auto;padding:30px 28px 70px}
+.bloque[hidden]{display:none}
+.bloque-cab{border-left:3px solid var(--teja);padding-left:15px;margin-bottom:26px}
+.bloque-cab .n{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--teja)}
+.bloque-cab h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;margin-top:5px}
+
+.p{background:var(--white);border:1px solid var(--rule);border-radius:11px;padding:21px 22px;margin-bottom:17px}
+.p-cab{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.p-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:2px}
+.enun{font-size:16.5px;line-height:1.5;font-weight:500}
+.aviso{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.1px;color:var(--oliva);background:#EDEFE4;border-radius:4px;padding:3px 8px;margin-bottom:11px}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;cursor:pointer;background:var(--white);text-align:left;font:inherit;color:inherit;line-height:1.45;transition:border-color .18s,background .18s}
+.op:hover:not(.bloqueada){border-color:var(--oliva-2)}
+.op .letra{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:2px;min-width:14px}
+.op.marcada{border-color:var(--oliva);background:#F3F5EC}
+.op.marcada .letra{color:var(--oliva)}
+.op.ok{border-color:var(--ok);background:var(--ok-claro)}
+.op.ok .letra{color:var(--ok)}
+.op.mal{border-color:var(--mal);background:var(--mal-claro)}
+.op.mal .letra{color:var(--mal)}
+.op.bloqueada{cursor:default}
+.comprobar{margin-top:11px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:#fff;background:var(--oliva);border:0;border-radius:7px;padding:9px 17px;cursor:pointer}
+.comprobar:hover{background:var(--oliva-2)}
+.comprobar:disabled{background:var(--rule);color:var(--ink-faint);cursor:default}
+.retro{margin-top:13px;padding:12px 14px;border-radius:8px;font-size:14.5px;line-height:1.5}
+.retro b{font-weight:600;display:block;margin-bottom:3px}
+.retro.ok{background:var(--ok-claro);color:#1E4B37;border-left:3px solid var(--ok)}
+.retro.mal{background:var(--mal-claro);color:#6E1519;border-left:3px solid var(--mal)}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav button{font-family:var(--sans);font-size:14px;font-weight:500;border-radius:8px;padding:11px 20px;cursor:pointer;border:1px solid var(--oliva);background:var(--white);color:var(--oliva)}
+.nav button:hover{background:#F2F4EB}
+.nav .avanzar{background:var(--oliva);color:#fff}
+.nav .avanzar:hover{background:var(--oliva-2)}
+.nav button[hidden]{display:none}
+
+/* ── RESUMEN ── */
+#resumen{display:none;background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--teja);border-radius:11px;padding:30px 26px;margin-top:8px}
+#resumen.visible{display:block}
+#resumen h2{font-family:var(--serif);font-size:26px;font-weight:600}
+.nota{font-family:var(--mono);font-size:40px;font-weight:500;margin:14px 0 4px;color:var(--oliva)}
+.nota span{font-size:19px;color:var(--ink-faint)}
+.veredicto{font-size:16px;color:var(--ink-soft);max-width:60ch}
+.repasar{margin-top:22px;background:var(--teja-claro);border-left:3px solid var(--teja);border-radius:0 8px 8px 0;padding:16px 18px}
+.repasar h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:9px}
+.repasar ul{margin:0;padding-left:19px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.pie{max-width:880px;margin:0 auto;padding:0 28px 46px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+@media(max-width:620px){
+  .head{padding:26px 20px 24px}
+  .barra-in,.pestanas,main,.pie{padding-left:18px;padding-right:18px}
+  .pest span{display:none}
+  .p{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <p class="curso">2.º Bachillerato · Historia de España · Bloque B3</p>
+    <h1>El sistema canovista<br>y la Constitución de 1876</h1>
+    <p>Comprueba lo que has entendido del tema. Elige una opción y recibirás la corrección al instante, con la respuesta correcta y el porqué.</p>
+    <div class="datos">
+      <span><strong>30</strong> preguntas</span>
+      <span><strong>5</strong> bloques</span>
+      <span><strong>1874-1902</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="respondidas">0</b>/30 respondidas · <b id="aciertos">0</b> aciertos</p>
+    <button class="reinicio" id="reinicio">Empezar de nuevo</button>
+  </div>
+  <div class="pestanas" role="tablist" id="pestanas"></div>
+</div>
+
+<main>
+  <div id="bloques"></div>
+  <section id="resumen" aria-live="polite">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <span>de 30</span></p>
+    <p class="veredicto" id="veredicto"></p>
+    <div class="repasar" id="repasar"></div>
+    <div class="nav" style="justify-content:flex-start">
+      <button id="otraVez">Repetir el cuestionario</button>
+    </div>
+  </section>
+</main>
+
+<p class="pie">Elaborado a partir del tema T8 del Bloque B3. Colegio El Valle.</p>
+
+<script>
+const BLOQUES = [
+  {t:"El origen de la Restauración y los dos partidos", r:"1874-1875"},
+  {t:"La Constitución de 1876", r:"1876"},
+  {t:"El turno pacífico y el caciquismo", r:"Turnismo"},
+  {t:"El funcionamiento del sistema y su crisis", r:"1875-1898"},
+  {t:"La oposición al sistema", r:"Oposición"}
+];
+
+const PREGUNTAS = [
+/* BLOQUE 1 */
+{b:0,e:"¿Qué facilitó el regreso de los Borbones en 1874?",
+ o:["La crisis final del Sexenio Democrático, agravada por la Tercera Guerra Carlista, la guerra de Cuba, el cantonalismo y la desintegración de la Primera República",
+    "Una victoria electoral de los alfonsinos en las Cortes",
+    "La renuncia voluntaria de los republicanos al poder",
+    "La intervención militar de las potencias europeas"],
+ ok:[0], x:"El Sexenio se agotó por acumulación de conflictos: la Restauración se presentó como la salida ordenada.",
+ tema:"las causas del regreso de los Borbones"},
+
+{b:0,e:"¿Qué papel desempeñó Cánovas del Castillo antes de la Restauración?",
+ o:["Dirigió el pronunciamiento de Sagunto",
+    "Presidió el Gobierno Provisional junto a Serrano",
+    "Como líder del Partido Alfonsino, logró en 1870 que Isabel II renunciara a sus derechos al trono en favor de su hijo, Alfonso de Borbón",
+    "Fue el último presidente de la Primera República"],
+ ok:[2], x:"Era imprescindible apartar a la impopular Isabel II para que la vuelta de los Borbones resultase aceptable.",
+ tema:"Cánovas y la renuncia de Isabel II"},
+
+{b:0,e:"¿Qué era el Manifiesto de Sandhurst?",
+ o:["El documento, redactado por Cánovas y firmado por Alfonso, en el que este se presentaba como un rey español, católico y liberal, dispuesto a restaurar el orden mediante una monarquía hereditaria",
+    "La proclama del general Martínez Campos en Sagunto",
+    "El acuerdo entre conservadores y liberales para turnarse en el poder",
+    "El texto por el que Isabel II abdicaba en su hijo"],
+ ok:[0], x:"Prometía corregir los problemas del reinado de su madre: por eso gran parte de la sociedad vio en su vuelta una garantía de estabilidad.",
+ tema:"el Manifiesto de Sandhurst"},
+
+{b:0,e:"¿Cómo quería Cánovas llevar a cabo la Restauración y qué ocurrió finalmente?",
+ o:["Quería un golpe militar rápido, y Martínez Campos lo ejecutó según lo previsto",
+    "Quería restaurar la monarquía por vías legales, mediante un acuerdo con Serrano, para evitar que el Ejército siguiera dominando la política; sin embargo, Martínez Campos se adelantó con el pronunciamiento de Sagunto en diciembre de 1874",
+    "Quería convocar un referéndum nacional sobre la forma de Estado",
+    "Quería esperar a la mayoría de edad de Alfonso para proclamarlo rey"],
+ ok:[1], x:"Serrano se exilió y Cánovas llegó al gobierno para organizar el nuevo régimen, aunque este naciera, paradójicamente, de un pronunciamiento.",
+ tema:"la vía legal de Cánovas y el pronunciamiento de Sagunto"},
+
+{b:0,doble:true,e:"Señala los dos cambios que Cánovas consideraba necesarios para renovar el viejo sistema moderado.",
+ o:["Acabar con las continuas intervenciones del Ejército en la política",
+    "Crear un sistema bipartidista en el que dos partidos se alternaran pacíficamente en el poder",
+    "Implantar el sufragio universal desde el primer momento",
+    "Sustituir la soberanía compartida por la soberanía nacional"],
+ ok:[0,1], x:"El tercer cambio era sustituir a la impopular Isabel II por Alfonso XII. Cánovas era contrario al sufragio universal y defendía la soberanía compartida.",
+ tema:"los cambios propuestos por Cánovas"},
+
+{b:0,e:"¿Cuáles eran los dos partidos del sistema y quién los dirigía?",
+ o:["El Partido Moderado de Narváez y el Partido Progresista de Espartero",
+    "La Unión Liberal de O'Donnell y el Partido Demócrata de Pi y Margall",
+    "El Partido Liberal Conservador, dirigido por Cánovas y apoyado por la alta burguesía terrateniente y la nobleza del sur, y el Partido Liberal Fusionista, dirigido por Sagasta",
+    "El Partido Radical de Lerroux y el PSOE de Pablo Iglesias"],
+ ok:[2], x:"El Conservador sustituyó al antiguo Partido Moderado; el Fusionista reunía a progresistas y demócratas procedentes de la Revolución de 1868.",
+ tema:"los dos partidos dinásticos y sus líderes"},
+
+/* BLOQUE 2 */
+{b:1,e:"¿Cuál era el fundamento del sistema canovista?",
+ o:["La soberanía compartida entre el rey y las Cortes, basada en una constitución histórica formada por las instituciones tradicionales de España: la Corona y las Cortes",
+    "La soberanía nacional representada exclusivamente en las Cortes",
+    "La soberanía popular ejercida mediante plebiscitos",
+    "El poder absoluto del monarca por derecho divino"],
+ ok:[0], x:"Todos los partidos que quisieran participar en el sistema debían aceptar esos principios.",
+ tema:"la soberanía compartida y la constitución histórica"},
+
+{b:1,e:"¿Qué poderes otorgaba la Constitución de 1876 a la Corona?",
+ o:["Un papel meramente simbólico, sin intervención en la política",
+    "Nombrar y destituir ministros, dirigir el Ejército, compartir el poder legislativo, un derecho de veto absoluto y la facultad de convocar, suspender o disolver las Cortes",
+    "Únicamente la facultad de sancionar las leyes aprobadas por las Cortes",
+    "El mando del Ejército, pero sin capacidad para disolver las Cortes"],
+ ok:[1], x:"El rey se convierte en el centro del sistema y en árbitro político, precisamente para evitar nuevos pronunciamientos militares.",
+ tema:"el refuerzo del poder de la Corona en 1876"},
+
+{b:1,e:"¿Cómo se componía el Senado según la Constitución de 1876?",
+ o:["Por senadores elegidos íntegramente por sufragio universal masculino",
+    "Por senadores por derecho propio (grandes de España y altos cargos militares y eclesiásticos), senadores vitalicios nombrados por el rey y senadores elegidos por sufragio censitario entre los mayores contribuyentes",
+    "Por representantes designados por los ayuntamientos",
+    "Por un Estamento de Próceres nombrado por la Corona"],
+ ok:[1], x:"El Senado representaba así a los grupos más poderosos del país.",
+ tema:"la composición del Senado de 1876"},
+
+{b:1,e:"¿Qué establecía la Constitución sobre el sufragio para elegir el Congreso?",
+ o:["No fijaba el tipo de sufragio: la Ley Electoral de 1878 estableció el censitario y en 1890 se implantó el universal masculino",
+    "Fijaba desde el principio el sufragio universal masculino",
+    "Establecía el sufragio censitario de forma inalterable",
+    "Reservaba la elección de los diputados a los mayores contribuyentes"],
+ ok:[0], x:"Esa indefinición era deliberada: permitía a cada partido del turno ajustar la ley electoral sin tocar la Constitución.",
+ tema:"el sufragio y las leyes electorales de la Restauración"},
+
+{b:1,doble:true,e:"Señala las dos afirmaciones correctas sobre los derechos y la religión en la Constitución de 1876.",
+ o:["Reconocía una amplia declaración de derechos individuales, aunque podían limitarse mediante leyes ordinarias, como la Ley de Imprenta de 1879",
+    "España seguía siendo un Estado confesional católico, aunque se permitió la práctica privada de otras religiones",
+    "Establecía la plena libertad de cultos, igual que la Constitución de 1869",
+    "Mantenía el exclusivismo católico de la Constitución de 1845, prohibiendo cualquier otra religión"],
+ ok:[0,1], x:"Es una solución intermedia entre la libertad religiosa de 1869 y el exclusivismo católico de 1845: la marca del pragmatismo canovista.",
+ tema:"los derechos y la confesionalidad en 1876"},
+
+{b:1,e:"¿Qué carácter tenía la organización territorial del Estado?",
+ o:["Federal, con amplia autonomía para las regiones históricas",
+    "Centralista: el gobierno controlaba los ayuntamientos y nombraba a los alcaldes en las ciudades de más de 30.000 habitantes",
+    "Descentralizado, con alcaldes elegidos por los vecinos",
+    "Foral, manteniendo los privilegios históricos de cada territorio"],
+ ok:[1], x:"Se estableció la unidad legislativa y la igualdad jurídica de todos los españoles, y se abolieron los fueros de las Provincias Vascas, con la misma fiscalidad y obligación militar para todos.",
+ tema:"el centralismo y la abolición de los fueros vascos"},
+
+/* BLOQUE 3 */
+{b:2,e:"¿En qué consistía el turno pacífico de partidos?",
+ o:["En el bipartidismo y la alternancia pacífica en el poder de los dos partidos dinásticos, que renunciaron a los pronunciamientos militares para llegar al gobierno",
+    "En la convocatoria de elecciones libres cada cuatro años",
+    "En un gobierno de coalición permanente entre conservadores y liberales",
+    "En la alternancia entre el rey y las Cortes en la dirección del gobierno"],
+ ok:[0], x:"Esa renuncia conjunta a la fuerza es lo que garantizaba la estabilidad política del sistema.",
+ tema:"el turno pacífico entre los partidos dinásticos"},
+
+{b:2,e:"¿Qué posición ocupó el Ejército durante la Restauración?",
+ o:["Volvió a ser el árbitro de la política mediante pronunciamientos",
+    "Fue disuelto y sustituido por la Milicia Nacional",
+    "Quedó subordinado al poder civil, aunque conservó cierta autonomía en asuntos internos y un presupuesto elevado",
+    "Pasó a depender directamente de las Cortes, sin intervención del rey"],
+ ok:[2], x:"Gracias al turno pacífico desaparecieron los pronunciamientos militares que habían sido frecuentes durante el reinado de Isabel II.",
+ tema:"la subordinación del Ejército al poder civil"},
+
+{b:2,e:"¿Cuál es la idea clave del funcionamiento del turnismo?",
+ o:["Las elecciones decidían qué partido gobernaba, como en cualquier sistema parlamentario",
+    "No eran las elecciones las que decidían el gobierno: primero se decidía quién iba a gobernar y después se organizaban las elecciones para garantizar ese resultado",
+    "El rey gobernaba directamente y las Cortes solo lo asesoraban",
+    "El partido que obtenía más votos en el Senado formaba gobierno"],
+ ok:[1], x:"El rey nombraba jefe de gobierno al líder del partido que debía gobernar; ese gobierno disolvía las Cortes y convocaba las elecciones.",
+ tema:"la inversión del proceso electoral en el turnismo"},
+
+{b:2,e:"¿Qué era el encasillado?",
+ o:["La lista, elaborada por el ministro de Gobernación, con los candidatos que debían resultar elegidos en cada distrito",
+    "El registro oficial de electores con derecho a voto",
+    "El sistema de reparto de escaños entre las provincias",
+    "El acuerdo por el que el rey nombraba a los senadores vitalicios"],
+ ok:[0], x:"Los gobernadores civiles transmitían esas instrucciones a los caciques, que controlaban el voto en cada localidad.",
+ tema:"el encasillado"},
+
+{b:2,e:"¿Quiénes eran los caciques y qué papel desempeñaban?",
+ o:["Funcionarios nombrados por el rey para dirigir las provincias",
+    "Representantes elegidos por los obreros industriales en las ciudades",
+    "Procedían generalmente de la oligarquía terrateniente, controlaban la vida política, económica y social sobre todo en el mundo rural y actuaban como intermediarios entre la población y el Estado",
+    "Los líderes locales de los partidos republicanos y obreros"],
+ ok:[2], x:"Influían en el voto mediante favores, recomendaciones o presiones, y tenían especial importancia en Andalucía, Galicia y Castilla.",
+ tema:"los caciques y su función en el sistema"},
+
+{b:2,e:"¿Qué era el pucherazo?",
+ o:["El fraude electoral mediante la manipulación de los votos, la compra de sufragios o las presiones, al que se recurría cuando era necesario",
+    "El nombre popular del Pacto del Pardo",
+    "La lista de candidatos pactada entre gobierno y oposición",
+    "El impuesto que pagaban los electores censitarios"],
+ ok:[0], x:"Era el último recurso del sistema: si el encasillado y los caciques no bastaban, se cocinaba directamente el resultado.",
+ tema:"el pucherazo y el fraude electoral"},
+
+/* BLOQUE 4 */
+{b:3,e:"¿Qué conflicto se cerró en 1876, durante el primer gobierno de Cánovas, y con qué consecuencia?",
+ o:["La Tercera Guerra Carlista, lo que supuso la abolición de los fueros vascos, aunque se mantuvieron los Conciertos Económicos",
+    "La Guerra de los Diez Años en Cuba, con la Paz de Zanjón",
+    "La guerra contra Estados Unidos, con la Paz de París",
+    "La insurrección cantonal, con la rendición de Cartagena"],
+ ok:[0], x:"Los Conciertos Económicos permitían al País Vasco conservar cierta autonomía fiscal pese a la pérdida de los fueros.",
+ tema:"el fin de la Tercera Guerra Carlista y los Conciertos Económicos"},
+
+{b:3,e:"¿Qué estableció la Paz de Zanjón (1878)?",
+ o:["La independencia inmediata de Cuba",
+    "El fin de la Guerra de los Diez Años en Cuba, a cambio de una amnistía, la abolición de la esclavitud y promesas de autonomía y representación en las Cortes",
+    "La venta de Cuba y Puerto Rico a Estados Unidos",
+    "El reconocimiento de un gobierno autónomo en Filipinas"],
+ ok:[1], x:"Las promesas incumplidas de autonomía serán una de las causas de la nueva guerra de Cuba en 1895.",
+ tema:"la Paz de Zanjón"},
+
+{b:3,e:"¿Qué caracterizó el gobierno liberal de Sagasta entre 1881 y 1884?",
+ o:["La supresión del turno pacífico y la vuelta a los pronunciamientos",
+    "La implantación del sufragio universal masculino",
+    "La abolición de los fueros vascos",
+    "La presentación de reformas de carácter liberal, como la Ley del Jurado, en un periodo de fuerte conflictividad social duramente reprimida"],
+ ok:[3], x:"El primer relevo del turno demuestra que el sistema funciona, aunque las reformas convivan con la represión.",
+ tema:"el primer gobierno liberal de Sagasta"},
+
+{b:3,e:"¿Por qué se firmó el Pacto del Pardo en 1885?",
+ o:["Para apoyar la regencia de María Cristina de Habsburgo tras la muerte de Alfonso XII y garantizar la continuidad del turno entre los dos partidos",
+    "Para poner fin a la Tercera Guerra Carlista",
+    "Para acordar la Constitución de 1876",
+    "Para reconocer la autonomía de Cuba"],
+ ok:[0], x:"María Cristina estaba embarazada del futuro Alfonso XIII; el sistema de turnos se mantuvo hasta su mayoría de edad en 1902.",
+ tema:"el Pacto del Pardo y la regencia"},
+
+{b:3,doble:true,e:"Señala las dos medidas del Gobierno Largo de Sagasta (1885-1890).",
+ o:["La Ley de Asociaciones, que permitió la creación legal de partidos políticos, sindicatos y organizaciones obreras",
+    "La implantación del sufragio universal masculino, aunque el caciquismo impidió que supusiera una verdadera democratización",
+    "La Ley Electoral que instauraba el sufragio censitario",
+    "La firma de un nuevo Concordato con la Santa Sede"],
+ ok:[0,1], x:"A ellas se suman la abolición de la esclavitud y la aprobación de un nuevo Código Civil. La Ley de Asociaciones favoreció al PSOE y a los movimientos regionalistas y nacionalistas.",
+ tema:"las reformas del Gobierno Largo de Sagasta"},
+
+{b:3,e:"¿Qué factores explican la crisis del sistema de la Restauración?",
+ o:["El excesivo poder de los caciques, la gran dependencia de los partidos respecto a sus líderes y, tras las muertes de Cánovas (1897) y Sagasta (1903), las divisiones internas de los partidos dinásticos",
+    "La victoria electoral de los republicanos y los socialistas",
+    "La derrota en la Tercera Guerra Carlista",
+    "La renuncia de Alfonso XIII a la Corona"],
+ ok:[0], x:"Esta situación coincidió con el Desastre del 98, cuando España perdió Cuba, Puerto Rico y Filipinas.",
+ tema:"la crisis del sistema canovista"},
+
+/* BLOQUE 5 */
+{b:4,e:"¿Qué fue el Regeneracionismo y quién fue su principal referente?",
+ o:["Un movimiento intelectual y político que buscaba diagnosticar la decadencia del país y proponer reformas modernizadoras, sobre todo tras el desastre del 98; su referente fue Joaquín Costa",
+    "El programa económico del Partido Conservador de Cánovas",
+    "La corriente nacionalista surgida en Cataluña y el País Vasco",
+    "El movimiento obrero anarquista agrupado en torno a la CNT"],
+ ok:[0], x:"Costa denunció el caciquismo en Oligarquía y caciquismo (1901) y resumió su programa en el lema «Escuela y despensa».",
+ tema:"el Regeneracionismo y Joaquín Costa"},
+
+{b:4,e:"¿Qué posición ocupaban los carlistas en la oposición al sistema?",
+ o:["Eran la principal fuerza de oposición, con mayoría en varias provincias",
+    "Una fuerza cada vez más residual que había decidido renunciar a las armas, con presencia en el País Vasco y Navarra, pero que nunca superó el 3 % en las elecciones a las que se presentó",
+    "Habían desaparecido por completo tras 1876",
+    "Formaban parte del turno pacífico junto a conservadores y liberales"],
+ ok:[1], x:"Su fuerza real pasó del campo de batalla a un ámbito ideológico y territorial muy limitado.",
+ tema:"los carlistas durante la Restauración"},
+
+{b:4,e:"¿Qué caracterizaba a los partidos republicanos?",
+ o:["Estaban apoyados por las clases medias urbanas y defendían la democratización del régimen y reformas sociales, pero se hallaban muy divididos y desorganizados",
+    "Eran la fuerza mayoritaria del movimiento obrero",
+    "Defendían el mantenimiento de la monarquía con reformas moderadas",
+    "Contaban con el apoyo de la oligarquía terrateniente"],
+ ok:[0], x:"Destacaron los republicanos moderados de Melquíades Álvarez y el Partido Radical Republicano, fundado en 1908 por Alejandro Lerroux, de discurso populista y anticlerical.",
+ tema:"los partidos republicanos y sus líderes"},
+
+{b:4,doble:true,e:"Señala las dos afirmaciones correctas sobre el movimiento obrero.",
+ o:["Los anarquistas fueron el grupo mayoritario en España: en 1881 nació la Federación de Trabajadores de la Región Española y en 1910, en un congreso en Barcelona, la CNT",
+    "Los socialistas, minoritarios, fundaron el PSOE en 1879 con Pablo Iglesias como principal figura y la UGT en 1888",
+    "El PSOE fue desde el principio la fuerza mayoritaria del movimiento obrero español",
+    "La CNT fue el sindicato vinculado al PSOE"],
+ ok:[0,1], x:"La ruptura entre Marx y Bakunin explica la escisión: los anarquistas defendieron una ideología colectivista, libertaria, apolítica, anticlerical y revolucionaria; los socialistas, también colectivista y anticlerical, pero más moderada.",
+ tema:"anarquistas y socialistas en el movimiento obrero"},
+
+{b:4,e:"¿Cómo se desarrolló el nacionalismo catalán?",
+ o:["Nació con la fundación del PNV en 1895 por Sabino Arana",
+    "Comenzó con la Renaixença en la década de 1830; en 1882 Almirall fundó el Centre Català, en 1891 Prat de la Riba creó la Unió Catalanista —que aprobó las Bases de Manresa en 1892— y en 1901 nació la Lliga Regionalista",
+    "Surgió del movimiento obrero anarquista de Barcelona",
+    "Fue impulsado por el Partido Radical de Lerroux"],
+ ok:[1], x:"Sus objetivos eran lograr la autonomía dentro de España y defender los intereses de la burguesía catalana mediante el proteccionismo. La Lliga la lideraron Cambó y Prat de la Riba.",
+ tema:"la evolución del nacionalismo catalán"},
+
+{b:4,e:"¿Cuál fue el origen y el ideario del nacionalismo vasco?",
+ o:["Nació tras la abolición definitiva de los fueros en 1876, se desarrolló en una burguesía vizcaína enriquecida por la industrialización y en 1895 Sabino Arana fundó el PNV, que defendía la independencia de Euskadi, el catolicismo integrista y la recuperación del euskera",
+    "Nació de la Renaixença y reclamaba la autonomía dentro de España",
+    "Surgió entre los obreros industriales de Vizcaya afiliados a la UGT",
+    "Lo impulsó el Partido Carlista tras renunciar a las armas"],
+ ok:[0], x:"Idealizaba además el mundo rural y mantenía una ideología conservadora; su influencia fue mayor en Vizcaya y Guipúzcoa, entre las clases medias y el mundo rural.",
+ tema:"el nacimiento del nacionalismo vasco y el PNV"}
+];
+
+const LETRAS = ['a','b','c','d'];
+const estado = PREGUNTAS.map(() => ({resuelta:false, acierto:false, marcadas:[]}));
+
+const elPest = document.getElementById('pestanas');
+const elBloques = document.getElementById('bloques');
+
+/* ── Construcción ── */
+BLOQUES.forEach((bl, i) => {
+  const t = document.createElement('button');
+  t.className = 'pest'; t.type = 'button'; t.setAttribute('role','tab');
+  t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  t.innerHTML = '<b>' + (i+1) + '</b><span>' + bl.r + '</span>';
+  t.addEventListener('click', () => irA(i));
+  elPest.appendChild(t);
+
+  const sec = document.createElement('section');
+  sec.className = 'bloque'; sec.hidden = i !== 0;
+  sec.innerHTML = '<div class="bloque-cab"><p class="n">Bloque ' + (i+1) + ' de 5</p><h2>' + bl.t + '</h2></div>';
+  elBloques.appendChild(sec);
+});
+
+PREGUNTAS.forEach((p, idx) => {
+  const sec = elBloques.children[p.b];
+  const card = document.createElement('article');
+  card.className = 'p'; card.id = 'p' + idx;
+
+  const cab = document.createElement('div');
+  cab.className = 'p-cab';
+  cab.innerHTML = '<span class="p-num">' + (idx+1) + '</span><p class="enun">' + p.e + '</p>';
+  card.appendChild(cab);
+
+  if (p.doble) {
+    const av = document.createElement('p');
+    av.className = 'aviso'; av.textContent = 'Doble respuesta: marca las dos opciones';
+    card.appendChild(av);
+  }
+
+  const ops = document.createElement('div');
+  ops.className = 'ops';
+  p.o.forEach((texto, j) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op';
+    b.innerHTML = '<span class="letra">' + LETRAS[j] + '</span><span>' + texto + '</span>';
+    b.addEventListener('click', () => elegir(idx, j));
+    ops.appendChild(b);
+  });
+  card.appendChild(ops);
+
+  if (p.doble) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'comprobar'; btn.textContent = 'Comprobar respuesta';
+    btn.disabled = true;
+    btn.addEventListener('click', () => corregir(idx));
+    card.appendChild(btn);
+  }
+
+  const r = document.createElement('div');
+  r.className = 'retro'; r.hidden = true;
+  card.appendChild(r);
+  sec.appendChild(card);
+});
+
+BLOQUES.forEach((bl, i) => {
+  const sec = elBloques.children[i];
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  const atras = document.createElement('button');
+  atras.type = 'button'; atras.textContent = 'Bloque anterior';
+  atras.hidden = i === 0;
+  atras.addEventListener('click', () => irA(i-1));
+  const alante = document.createElement('button');
+  alante.type = 'button'; alante.className = 'avanzar';
+  alante.textContent = i === BLOQUES.length - 1 ? 'Ver resultado' : 'Siguiente bloque';
+  alante.addEventListener('click', () => i === BLOQUES.length - 1 ? verResultado() : irA(i+1));
+  nav.appendChild(atras); nav.appendChild(alante);
+  sec.appendChild(nav);
+});
+
+/* ── Interacción ── */
+function elegir(idx, j) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  if (!p.doble) {
+    e.marcadas = [j];
+    corregir(idx);
+    return;
+  }
+  const pos = e.marcadas.indexOf(j);
+  if (pos >= 0) e.marcadas.splice(pos, 1);
+  else if (e.marcadas.length < 2) e.marcadas.push(j);
+  botones.forEach((b, k) => b.classList.toggle('marcada', e.marcadas.indexOf(k) >= 0));
+  card.querySelector('.comprobar').disabled = e.marcadas.length !== 2;
+}
+
+function corregir(idx) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  const acierto = e.marcadas.length === p.ok.length && p.ok.every(k => e.marcadas.indexOf(k) >= 0);
+  e.resuelta = true; e.acierto = acierto;
+
+  botones.forEach((b, k) => {
+    b.classList.remove('marcada');
+    b.classList.add('bloqueada');
+    b.disabled = true;
+    if (p.ok.indexOf(k) >= 0) b.classList.add('ok');
+    else if (e.marcadas.indexOf(k) >= 0) b.classList.add('mal');
+  });
+  if (p.doble) card.querySelector('.comprobar').remove();
+
+  const r = card.querySelector('.retro');
+  const correctas = p.ok.map(k => LETRAS[k]).join(' y ');
+  r.hidden = false;
+  r.className = 'retro ' + (acierto ? 'ok' : 'mal');
+  r.innerHTML = '<b>' + (acierto ? 'Correcto.' : 'No es la respuesta.') + '</b>' +
+                (acierto ? '' : 'La ' + (p.ok.length > 1 ? 'respuesta correcta son las opciones ' : 'respuesta correcta es la opción ') + correctas + '. ') + p.x;
+
+  actualizar();
+}
+
+function actualizar() {
+  const hechas = estado.filter(e => e.resuelta).length;
+  const bien = estado.filter(e => e.acierto).length;
+  document.getElementById('respondidas').textContent = hechas;
+  document.getElementById('aciertos').textContent = bien;
+  document.getElementById('relleno').style.width = (hechas / PREGUNTAS.length * 100) + '%';
+  BLOQUES.forEach((bl, i) => {
+    const total = PREGUNTAS.filter(p => p.b === i).length;
+    const listas = PREGUNTAS.filter((p, k) => p.b === i && estado[k].resuelta).length;
+    elPest.children[i].classList.toggle('hecho', listas === total);
+  });
+}
+
+function irA(i) {
+  Array.from(elBloques.children).forEach((s, k) => { s.hidden = k !== i; });
+  Array.from(elPest.children).forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  document.getElementById('resumen').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function verResultado() {
+  const bien = estado.filter(e => e.acierto).length;
+  const sin = estado.filter(e => !e.resuelta).length;
+  document.getElementById('nAciertos').textContent = bien;
+
+  let msg;
+  if (bien >= 28) msg = 'Dominas el tema. Estás en condiciones de desarrollarlo por escrito en el examen.';
+  else if (bien >= 23) msg = 'Muy buen nivel. Solo te faltan matices de detalle.';
+  else if (bien >= 19) msg = 'Comprensión sólida, pero conviene repasar los puntos fallados antes de redactar el tema.';
+  else if (bien >= 13) msg = 'Base aceptable: necesitas una segunda lectura del tema, sobre todo del turnismo y de la oposición al sistema.';
+  else msg = 'Vuelve al tema con calma antes de repetir el cuestionario: falta asentar los hechos básicos.';
+  if (sin > 0) msg += ' Te quedan ' + sin + ' preguntas sin responder.';
+  document.getElementById('veredicto').textContent = msg;
+
+  const fallos = PREGUNTAS.filter((p, i) => estado[i].resuelta && !estado[i].acierto).map(p => p.tema);
+  const caja = document.getElementById('repasar');
+  if (fallos.length === 0 && sin === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">No has fallado ninguna pregunta: el tema está asentado.</p>';
+  } else if (fallos.length === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">De momento no has fallado nada. Termina las preguntas pendientes para tener el resultado completo.</p>';
+  } else {
+    caja.innerHTML = '<h3>Conviene repasar</h3><ul>' + fallos.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  }
+
+  Array.from(elBloques.children).forEach(s => { s.hidden = true; });
+  document.getElementById('resumen').classList.add('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('otraVez').addEventListener('click', reiniciar);
+document.getElementById('reinicio').addEventListener('click', reiniciar);
+
+function reiniciar() {
+  location.reload();
+}
+
+actualizar();
+</script>
+</body>
+</html>
