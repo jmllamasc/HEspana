@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T9. Las guerras de Cuba y la crisis de 1898 · Practica con huecos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#0f1a1c;
+  --panel:#172629;
+  --panel2:#1d2f33;
+  --tinta:#eaf1ef;
+  --suave:#a2b9b5;
+  --oro:#e0a24a;
+  --acento:#4fa59a;
+  --ok:#5bb183;
+  --mal:#dd7068;
+  --linea:rgba(162,185,181,.22);
+  --sombra:0 10px 30px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:150px}
+body{
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(79,165,154,.20), transparent 60%),
+    radial-gradient(700px 420px at 96% 4%, rgba(224,162,74,.12), transparent 60%),
+    var(--fondo);
+  color:var(--tinta);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;
+  padding-bottom:80px;
+}
+header{max-width:900px;margin:0 auto;padding:48px 22px 26px}
+.cejilla{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--oro);margin-bottom:12px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;
+  font-size:clamp(1.8rem,4.4vw,2.7rem);letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--oro)}
+.entradilla{color:var(--suave);margin-top:14px;max-width:62ch;font-size:1.02rem}
+.datos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.datos span{
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--suave);
+  border:1px solid var(--linea);border-radius:999px;padding:5px 12px;
+}
+.datos b{color:var(--tinta)}
+
+.barra{position:sticky;top:0;z-index:30;background:rgba(15,26,28,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.barra-in{max-width:900px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1 1 200px;height:7px;background:rgba(162,185,181,.16);border-radius:999px;overflow:hidden;min-width:140px}
+.relleno{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acento),var(--oro));transition:width .35s ease}
+.marcador{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--suave);white-space:nowrap}
+.marcador b{color:var(--tinta)}
+.botones{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  font-family:'Inter',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;
+  border-radius:8px;padding:8px 14px;border:1px solid var(--linea);
+  background:transparent;color:var(--tinta);transition:all .18s ease;
+}
+button:hover{border-color:var(--acento);color:#fff}
+#comprobar{background:var(--acento);border-color:var(--acento);color:#0d1a19}
+#comprobar:hover{background:#6fbdb2}
+#soluciones:hover{border-color:var(--oro);color:var(--oro)}
+
+main{max-width:900px;margin:0 auto;padding:30px 22px 0}
+.apartado{
+  background:linear-gradient(180deg,var(--panel),rgba(23,38,41,.6));
+  border:1px solid var(--linea);border-radius:14px;
+  padding:24px 26px;margin-bottom:22px;box-shadow:var(--sombra);
+}
+.apartado h2{
+  font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.3rem;
+  display:flex;align-items:center;gap:12px;margin-bottom:6px;letter-spacing:-.01em;
+}
+.letra{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600;
+  width:30px;height:30px;flex:0 0 30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(224,162,74,.16);color:var(--oro);border:1px solid rgba(224,162,74,.35);
+}
+.crono{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--suave);margin:0 0 16px 42px}
+.esquema ul{list-style:none;margin:0;padding:0}
+.esquema > ul > li{
+  border-left:2px solid rgba(79,165,154,.45);padding-left:16px;margin:14px 0 14px 8px;
+}
+.esquema li{margin:7px 0}
+.esquema li ul{padding-left:18px;border-left:1px dashed rgba(162,185,181,.2);margin-top:6px}
+.esquema li ul li{color:var(--suave);font-size:.95rem}
+.esquema li ul li ul li{font-size:.9rem}
+.esquema b{color:var(--tinta);font-weight:600}
+.esquema i{color:var(--oro);font-style:italic}
+.flecha{font-family:'JetBrains Mono',monospace;color:var(--acento);padding:0 2px}
+.cierre{
+  margin-top:4px;border:1px dashed rgba(224,162,74,.35);border-radius:10px;
+  padding:16px 18px;background:rgba(224,162,74,.05);
+}
+.cierre h3{font-family:'Fraunces',serif;font-size:.98rem;color:var(--oro);margin-bottom:8px}
+.cierre ul{list-style:none}
+.cierre li{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--suave);margin:4px 0}
+.cierre b{color:var(--tinta)}
+
+.hueco{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+input.h{
+  font-family:'JetBrains Mono',monospace;font-size:.86rem;color:var(--tinta);
+  background:rgba(79,165,154,.12);border:none;border-bottom:2px dotted var(--acento);
+  padding:2px 6px;border-radius:4px 4px 0 0;outline:none;min-width:70px;
+  transition:all .18s ease;
+}
+input.h::placeholder{color:rgba(162,185,181,.6);font-style:italic;font-size:.78rem}
+input.h:focus{background:rgba(79,165,154,.22);border-bottom-color:var(--oro)}
+input.h.bien{color:var(--ok);border-bottom:2px solid var(--ok);background:rgba(91,177,131,.14)}
+input.h.mal{color:var(--mal);border-bottom:2px solid var(--mal);background:rgba(221,112,104,.12)}
+input.h.revelado{color:var(--oro);border-bottom:2px solid var(--oro);background:rgba(224,162,74,.14)}
+.sol{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mal);display:none}
+.sol.ver{display:inline}
+
+#resultado{display:none;max-width:900px;margin:10px auto 0;padding:0 22px}
+#resultado.ver{display:block}
+.tarjeta{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid rgba(224,162,74,.35);border-radius:14px;padding:28px;text-align:center;
+  box-shadow:var(--sombra);
+}
+.tarjeta h2{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:10px}
+.nota{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:600;color:var(--oro);line-height:1.1}
+.nota small{font-size:1rem;color:var(--suave);font-weight:400}
+.veredicto{color:var(--tinta);margin:12px auto 0;max-width:56ch}
+.lema{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--linea);
+  font-family:'Fraunces',serif;font-style:italic;color:var(--oro);font-size:1rem;
+}
+.pie{
+  max-width:900px;margin:34px auto 0;padding:0 22px;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;color:rgba(162,185,181,.65);text-align:center;
+}
+@media(max-width:620px){
+  header{padding-top:32px}
+  .apartado{padding:20px 16px}
+  .esquema li ul{padding-left:12px}
+  .barra-in{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="cejilla">Bloque B3 · El régimen de la Restauración (1874-1902)</p>
+  <h1>T9. Las guerras de Cuba, el conflicto contra <em>Estados Unidos</em> y la crisis de 1898</h1>
+  <p class="entradilla">El esquema completo del tema, con los datos clave en blanco. Escribe en cada hueco y pulsa <b>Comprobar</b>: verde si aciertas, rojo con la solución si fallas. Se toleran tildes y mayúsculas. Puedes hacerlo entero o por apartados: causas, guerra y consecuencias funcionan como tres sesiones.</p>
+  <div class="datos">
+    <span><b id="chipHuecos">0</b> huecos</span>
+    <span><b>8</b> apartados</span>
+    <span><b>1878-1899</b></span>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="rellenados">0</b>/<span id="total">0</span> rellenados · <b id="aciertos">0</b> aciertos</p>
+    <div class="botones">
+      <button id="comprobar">Comprobar</button>
+      <button id="soluciones">Ver soluciones</button>
+      <button id="reiniciar">Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<div id="esquema">
+
+  <section class="apartado">
+    <h2><span class="letra">A</span> El Imperio colonial español a finales del siglo XIX</h2>
+    <p class="crono">Las últimas colonias</p>
+    <div class="esquema">
+      <ul>
+        <li>A finales del siglo XIX, España solo conservaba tres colonias principales:
+          <ul>
+            <li><b>{{Cuba|¿colonia?}}</b> <span class="flecha">→</span> la <b>principal posesión</b> española
+              <ul>
+                <li>Concentraba grandes <b>intereses económicos</b> y un gran flujo de {{emigración;emigracion|¿fenómeno?}} procedente de la metrópoli</li>
+                <li>Economía de <b>agricultura de {{plantación;plantacion|¿tipo de agricultura?}}</b> orientada a la {{exportación;exportacion|¿destino?}}: <b>azúcar de {{caña;cana|¿de qué?}}</b>, café y {{tabaco|¿producto?}}</li>
+              </ul>
+            </li>
+            <li><b>{{Puerto Rico|¿colonia?}}</b>, también en el Caribe</li>
+            <li><b>{{Filipinas|¿colonia?}}</b>, en el Pacífico <span class="flecha">→</span> población española <b>escasa</b>; intereses basados en el tabaco y en el acceso a los intercambios con Asia</li>
+          </ul>
+        </li>
+        <li><b>Política {{arancelaria|¿política?}}</b> impuesta por el gobierno español <span class="flecha">⟶</span> las islas eran <b>mercados {{cautivos|¿cómo?}}</b>:
+          <ul>
+            <li>Obligación de comprar productos españoles a <b>precios elevados</b>: el <b>trigo {{castellano|¿de dónde?}}</b> y los <b>tejidos {{catalanes|¿de dónde?}}</b></li>
+            <li>Dificultad para exportar a <b>Europa</b> o a {{EEUU;Estados Unidos;EE UU|¿país?}}</li>
+          </ul>
+        </li>
+        <li><b>Trato colonial</b> <span class="flecha">→</span> los territorios <b>no tenían derecho</b> a:
+          <ul>
+            <li>Enviar <b>representantes</b> a las {{Cortes|¿institución?}} españolas</li>
+            <li>Tener sus propias <b>instituciones de {{gobierno|¿qué instituciones?}}</b></li>
+            <li>Intervenir en la elaboración de las leyes que les afectaban</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">B</span> Causas políticas de la Guerra del 98</h2>
+    <p class="crono">1878-1895</p>
+    <div class="esquema">
+      <ul>
+        <li><b>1. Incumplimiento de la Paz de {{Zanjón;Zanjon|¿paz?}}</b> ({{1878|¿año?}}), que había puesto fin a la <b>Guerra de Cuba</b> o <i>"Guerra {{Larga|¿apodo?}}"</i> ({{1868-1878;1868 1878|¿años?}}). Lo prometido y no cumplido:
+          <ul>
+            <li>Un <b>{{estatuto|¿qué?}} de autonomía</b> para Cuba, similar al de Puerto Rico</li>
+            <li>La abolición de la {{esclavitud|¿qué?}}</li>
+            <li>La <b>representación</b> de diputados cubanos en las Cortes</li>
+          </ul>
+        </li>
+        <li><b>2. Madurez del movimiento revolucionario cubano</b> <span class="flecha">→</span> insurrección mucho más <b>organizada</b> que la anterior
+          <ul>
+            <li>Liderada por <b>{{José Martí;Jose Marti;Martí;Marti|¿líder?}}</b>, dirigente e ideólogo del <b>Partido {{Revolucionario|¿partido?}} Cubano</b> (PRC, {{1891|¿año?}})</li>
+            <li>Junto a los generales <b>{{Máximo Gómez;Maximo Gomez;Gómez;Gomez|¿general?}}</b> y <b>{{Antonio Maceo;Maceo|¿general?}}</b></li>
+          </ul>
+        </li>
+        <li><b>3. Respaldo de {{EEUU;Estados Unidos;EE UU|¿país?}} a los insurgentes</b> <span class="flecha">→</span> ¿qué significaba la independencia cubana para los norteamericanos?
+          <ul>
+            <li>El <b>abandono de los europeos</b> de su última colonia en América</li>
+            <li>La posibilidad de <b>explotar la riqueza</b> de la isla en {{exclusiva|¿cómo?}}</li>
+            <li>El <b>{{92;noventa y dos|¿porcentaje?}} %</b> del azúcar cubano se exportaba a EEUU <span class="flecha">↔</span> solo el {{3;tres|¿porcentaje?}} % iba a España</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">C</span> Causas económicas</h2>
+    <p class="crono">El arancel de 1891</p>
+    <div class="esquema">
+      <ul>
+        <li>Fuerte <b>{{dependencia|¿relación?}} económica</b> de España respecto a Cuba
+          <ul>
+            <li>Cuba era una gran <b>fuente de {{ingresos|¿fuente de qué?}}</b>: la isla estaba obligada a comprar a precios elevados los <b>cereales castellanos</b> y los <b>textiles catalanes</b></li>
+            <li>Impuestos a la {{importación;importacion|¿qué operación?}} de productos <b>no procedentes</b> de España</li>
+          </ul>
+        </li>
+        <li><b>Arancel {{Cánovas;Canovas|¿arancel?}}</b> ({{1891|¿año?}}) <span class="flecha">→</span> aumentan los impuestos {{proteccionistas|¿tipo de impuestos?}} sobre lo que Cuba compraba fuera de España
+          <ul>
+            <li><span class="flecha">⟶</span> contribuye al <b>levantamiento</b> cubano e incomoda aún más a EEUU, que compraba casi todo el <b>azúcar</b> y el tabaco de la isla, pero pagaba fuertes aranceles por lo que le vendía</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">D</span> 1.ª etapa: la guerra contra los insurrectos</h2>
+    <p class="crono">1895-1898</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Grito de {{Baire|¿lugar?}}</b> ({{24 de febrero de 1895;24 febrero 1895;24-02-1895|¿fecha?}}) <span class="flecha">→</span> levantamiento simultáneo en unas {{35;treinta y cinco|¿cuántas?}} localidades bajo el lema <i>"¡Viva Cuba {{libre|¿lema?}}!"</i></li>
+        <li><b>Alternancia de conciliación y represión:</b>
+          <ul>
+            <li>El general <b>{{Martínez Campos;Martinez Campos|¿general?}}</b>, con fama de <i>"pacificador"</i>, intenta sofocar la insurrección <span class="flecha">→</span> <b>fracaso</b></li>
+            <li>Cánovas envía al general <b>{{Weyler|¿general?}}</b> con casi {{200.000;200000|¿cuántos soldados?}} hombres <span class="flecha">→</span> guerra de <b>represión y {{desgaste|¿tipo de guerra?}}</b>
+              <ul>
+                <li>Obliga a los campesinos a <b>concentrarse</b> en determinadas aldeas para aislar a los rebeldes <span class="flecha">→</span> la población sufre <b>{{hambre;hambrunas|¿qué?}}</b> y <b>epidemias</b></li>
+                <li>Los insurrectos <b>no son derrotados</b>: guerra de {{guerrillas|¿tipo de guerra?}} en zonas <b>tropicales</b> de difícil acceso</li>
+                <li>Bajas españolas: unas <b>5.000</b> en combate <span class="flecha">↔</span> casi {{60.000;60000|¿cuántas?}} por <b>{{enfermedad;enfermedades|¿causa?}}</b></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+        <li><b>{{8 de agosto de 1897;8 agosto 1897;08-08-1897|¿fecha?}}</b> <span class="flecha">→</span> <b>asesinato de {{Cánovas;Canovas;Cánovas del Castillo;Canovas del Castillo|¿político?}}</b> por el anarquista italiano <b>Michele Angiolillo</b></li>
+        <li><b>{{Sagasta|¿político?}}</b> le sustituye con una nueva estrategia de {{conciliación;conciliacion|¿estrategia?}}:
+          <ul>
+            <li>Destituye al general <b>Weyler</b></li>
+            <li>Decreta la <b>{{autonomía;autonomia|¿qué?}} de Cuba</b> y el <b>sufragio universal {{masculino|¿tipo?}}</b></li>
+            <li><b>Igualdad de derechos</b> entre insulares y {{peninsulares|¿quiénes?}}, y autonomía {{arancelaria|¿tipo?}}</li>
+          </ul>
+        </li>
+        <li><span class="flecha">⟶</span> las medidas llegan <b>demasiado tarde</b> para frenar a los independentistas, y es entonces cuando <b>EEUU decide intervenir</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">E</span> 2.ª etapa: la guerra hispano-norteamericana</h2>
+    <p class="crono">Febrero-agosto de 1898</p>
+    <div class="esquema">
+      <ul>
+        <li>{{1896|¿año?}} <span class="flecha">→</span> es elegido presidente de EEUU <b>{{McKinley;Mckinley|¿presidente?}}</b>, <i>partidario de intervenir</i>
+          <ul>
+            <li>Presión de la opinión pública, alimentada por la prensa de <b>{{Hearst|¿magnate?}}</b> y de <b>Pulitzer</b></li>
+            <li>Respaldo ideológico en la <b>doctrina {{Monroe|¿doctrina?}}</b> ({{1823|¿año?}}) <span class="flecha">→</span> <i>"América para los americanos"</i>: cualquier intervención europea en América se consideraría un <b>acto de agresión</b></li>
+          </ul>
+        </li>
+        <li><b>Incidente del {{Maine|¿acorazado?}}</b> en la bahía de <b>{{La Habana;Habana|¿ciudad?}}</b> ({{15 de febrero de 1898;15 febrero 1898;15-02-1898|¿fecha?}})
+          <ul>
+            <li>Explosión del acorazado con <b>{{254|¿cuántos muertos?}} muertos</b> <span class="flecha">→</span> EEUU rechaza una comisión internacional y atribuye la responsabilidad a <b>España</b></li>
+          </ul>
+        </li>
+        <li>El gobierno de <b>Washington</b> propone:
+          <ul>
+            <li><b>1.</b> Comprar la isla por {{300 millones;300|¿cuántos dólares?}} de dólares</li>
+            <li><b>2.</b> Un {{ultimátum;ultimatum|¿qué?}}: guerra si España no renuncia a la soberanía en <b>tres días</b> ({{20 de abril de 1898;20 abril 1898;20 de abril|¿fecha?}})</li>
+            <li><span class="flecha">⟶</span> España no acepta y entra en una <b>guerra perdida</b>, por temor a que retirarse sin luchar provocara un golpe militar o una revolución</li>
+          </ul>
+        </li>
+        <li><b>Escenario del Caribe</b> <span class="flecha">→</span> superioridad técnica norteamericana: buques blindados de acero frente a barcos de <b>madera</b>
+          <ul>
+            <li>La flota del almirante <b>{{Cervera|¿almirante?}}</b>, sitiada en <b>{{Santiago;Santiago de Cuba|¿ciudad?}}</b>, es destruida el {{3 de julio;3 julio;3 de julio de 1898;3-07-1898|¿fecha?}} de 1898</li>
+            <li><b>{{17 de julio;17 julio;17-07|¿fecha?}} de 1898</b> <span class="flecha">→</span> rendición de la ciudad de Santiago</li>
+            <li>Desembarcos norteamericanos en <b>{{Guantánamo;Guantanamo|¿lugar?}}</b> y, a finales de julio, toma de <b>Puerto Rico</b></li>
+          </ul>
+        </li>
+        <li><b>Escenario del Pacífico</b> <span class="flecha">→</span> <b>Filipinas</b>: la escuadra española es derrotada en la <b>batalla de {{Cavite|¿batalla?}}</b> (bahía de {{Manila|¿ciudad?}})</li>
+        <li>Conocida como la <i>"Guerra de los {{Cien Días;100 Dias;100 días|¿apodo?}}"</i> <span class="flecha">→</span> capitulación de España en <b>agosto de 1898</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">F</span> El Tratado de París y el fin del Imperio</h2>
+    <p class="crono">Diciembre de 1898 · junio de 1899</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Tratado de {{París;Paris|¿tratado?}}</b> ({{diciembre de 1898;diciembre 1898|¿fecha?}}):
+          <ul>
+            <li>España <b>renuncia a la soberanía</b> de <b>Cuba</b></li>
+            <li>Cede a EEUU <b>Filipinas</b>, a cambio de {{20 millones;20|¿cuántos dólares?}} de dólares, <b>Puerto Rico</b> y la isla de {{Guam|¿isla?}}, en las Marianas</li>
+          </ul>
+        </li>
+        <li>{{1899|¿año?}} <span class="flecha">→</span> por el Tratado hispano-alemán, España vende a {{Alemania|¿país?}} las islas <b>{{Carolinas|¿islas?}}</b> y <b>Palaos</b> por 15 millones de dólares</li>
+        <li><span class="flecha">⟶</span> <b>fin del Imperio colonial español</b> y primer capítulo del colonialismo {{estadounidense;norteamericano|¿colonialismo?}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">G</span> Consecuencias demográficas y psicológicas</h2>
+    <p class="crono">El "Desastre del 98"</p>
+    <div class="esquema">
+      <ul>
+        <li>Un gran golpe en la <b>conciencia</b> de los españoles y un <b>momento crucial</b> de la historia de España</li>
+        <li><b>Demográficas</b>
+          <ul>
+            <li>Más de {{60.000;60000|¿cuántos?}} muertos (1895-1898), la mayoría por <b>enfermedades {{infecciosas|¿de qué tipo?}}</b></li>
+            <li>Protestas por la injusticia del sistema de <b>{{quintas|¿sistema?}}</b> <span class="flecha">→</span> los ricos se libraban pagando la <b>redención</b> o un {{sustituto|¿quién?}}, y la <b>burguesía</b> se opuso a suprimirlo para no sacrificar a sus hijos</li>
+          </ul>
+        </li>
+        <li><b>Psicológicas</b>
+          <ul>
+            <li>Los soldados regresan heridos, mal atendidos, muriendo de hambre o mutilados</li>
+            <li>Gran <b>{{desmoralización;desmoralizacion|¿sentimiento?}}</b> de un país consciente de su propia <b>debilidad</b> <span class="flecha">→</span> la derrota se vive como un <b>trauma colectivo</b></li>
+            <li>Crecen las <b>críticas al sistema de la {{Restauración;Restauracion|¿sistema?}}</b></li>
+            <li><b>Generación del {{98;1898|¿generación?}}</b> <span class="flecha">→</span> <b>{{Unamuno|¿autor?}}</b>, Valle-Inclán, <b>Pío Baroja</b> y {{Azorín;Azorin|¿autor?}}
+              <ul>
+                <li>Profundo {{pesimismo|¿actitud?}}, crítica al <b>atraso</b> y reflexión sobre el papel de <b>España</b> en la Historia</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">H</span> Consecuencias económicas, políticas y militares</h2>
+    <p class="crono">Regeneracionismo y antimilitarismo</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Económicas</b> <span class="flecha">→</span> pérdidas no excesivas en la metrópoli, pero graves <b>a largo plazo</b>
+          <ul>
+            <li>Pérdida de los <b>ingresos</b> y de los mercados privilegiados de las colonias</li>
+            <li>El azúcar, el {{cacao|¿producto?}} y el café deben comprarse a <b>precios internacionales</b></li>
+            <li>La {{repatriación;repatriacion|¿qué?}} de capitales desde América favorece el desarrollo de la <b>{{banca|¿sector?}}</b> española</li>
+          </ul>
+        </li>
+        <li><b>Políticas</b> <span class="flecha">→</span> gran crisis política: el <b>sistema {{canovista|¿sistema?}}</b> queda muy dañado
+          <ul>
+            <li><b>{{Regeneracionismo|¿movimiento?}}</b> <span class="flecha">→</span> revisión crítica del sistema para:
+              <ul>
+                <li>Dignificar la política <span class="flecha">→</span> limpieza del sistema {{electoral|¿qué sistema?}}</li>
+                <li>Modernizar la sociedad <span class="flecha">→</span> terminar con el {{caciquismo|¿qué?}}</li>
+                <li>Superar el atraso cultural <span class="flecha">→</span> reforma {{educativa|¿qué reforma?}}</li>
+              </ul>
+            </li>
+            <li><b>{{Joaquín Costa;Joaquin Costa;Costa|¿autor?}}</b> <span class="flecha">→</span> <i>Oligarquía y caciquismo</i>; lema <i>"{{escuela y despensa|¿lema?}}"</i></li>
+            <li><b>Lucas Mallada</b> <span class="flecha">→</span> <i>Los males de la patria</i> · <b>{{Ángel Ganivet;Angel Ganivet;Ganivet|¿autor?}}</b> <span class="flecha">→</span> <i>Idearium español</i></li>
+            <li>Impulso a los <b>{{nacionalismos;nacionalismos periféricos|¿movimientos?}}</b> periféricos ante la crisis de la <b>idea de España</b></li>
+          </ul>
+        </li>
+        <li><b>Militares</b> <span class="flecha">→</span> gran {{desprestigio|¿qué?}} del Ejército
+          <ul>
+            <li>Frente a la ola de {{antimilitarismo|¿corriente?}}, los militares adoptan posturas más <b>{{autoritarias|¿cómo?}}</b></li>
+            <li><span class="flecha">⟶</span> vuelve la <b>injerencia del Ejército en la vida {{política;politica|¿ámbito?}}</b>, convencido de que la culpa era de la corrupción de los políticos</li>
+          </ul>
+        </li>
+      </ul>
+      <div class="cierre">
+        <h3>Cronología esencial (para autocomprobarte)</h3>
+        <ul>
+          <li><b>1878</b> → Paz de Zanjón, fin de la Guerra Larga</li>
+          <li><b>1891</b> → Partido Revolucionario Cubano (Martí) y arancel Cánovas</li>
+          <li><b>24-02-1895</b> → Grito de Baire · <b>08-08-1897</b> → asesinato de Cánovas</li>
+          <li><b>15-02-1898</b> → voladura del Maine · <b>20-04-1898</b> → ultimátum de EEUU</li>
+          <li><b>3-07-1898</b> → derrota de Cervera en Santiago · <b>17-07-1898</b> → rendición de Santiago</li>
+          <li><b>Diciembre 1898</b> → Tratado de París · <b>1899</b> → venta de Carolinas y Palaos a Alemania</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+</main>
+
+<div id="resultado">
+  <div class="tarjeta">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <small>de <span id="nTotal">0</span></small></p>
+    <p class="veredicto" id="veredicto"></p>
+    <p class="lema">Zanjón incumplido, Baire, Maine y París: cuatro nombres que cuentan la caída del último imperio. Y después, el regeneracionismo.</p>
+  </div>
+</div>
+
+<p class="pie">Elaborado a partir del mapa mental del T9 · Bloque B3 · Historia de España, 2.º de Bachillerato</p>
+
+<script>
+(function(){
+  const cont = document.getElementById('esquema');
+  const SOL = [];
+  let i = 0;
+
+  cont.innerHTML = cont.innerHTML.replace(/\{\{([^{}]+?)\}\}/g, function(m, cuerpo){
+    const partes = cuerpo.split('|');
+    const alts = partes[0].split(';').map(function(s){ return s.trim(); }).filter(Boolean);
+    const pista = (partes[1] || '…').trim();
+    SOL.push(alts);
+    const ancho = Math.max(7, Math.min(24, alts[0].length + 1));
+    const idx = i++;
+    return '<span class="hueco"><input class="h" data-i="' + idx + '" size="' + ancho +
+           '" autocomplete="off" spellcheck="false" placeholder="' + pista +
+           '" aria-label="' + pista + '"><span class="sol" id="sol-' + idx + '"></span></span>';
+  });
+
+  const campos = Array.prototype.slice.call(document.querySelectorAll('input.h'));
+  const total = campos.length;
+  document.getElementById('total').textContent = total;
+  document.getElementById('nTotal').textContent = total;
+  document.getElementById('chipHuecos').textContent = total;
+
+  function normaliza(s){
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function esCorrecto(idx, valor){
+    const v = normaliza(valor);
+    if (!v) return false;
+    return SOL[idx].some(function(a){ return normaliza(a) === v; });
+  }
+
+  function actualizaProgreso(){
+    const llenos = campos.filter(function(c){ return c.value.trim() !== ''; }).length;
+    document.getElementById('rellenados').textContent = llenos;
+    document.getElementById('relleno').style.width = (llenos / total * 100) + '%';
+  }
+
+  function comprobar(){
+    let bien = 0;
+    campos.forEach(function(c){
+      const idx = +c.dataset.i;
+      const sol = document.getElementById('sol-' + idx);
+      c.classList.remove('bien', 'mal', 'revelado');
+      sol.classList.remove('ver');
+      if (esCorrecto(idx, c.value)) {
+        c.classList.add('bien');
+        bien++;
+      } else {
+        c.classList.add('mal');
+        sol.textContent = '→ ' + SOL[idx][0];
+        sol.classList.add('ver');
+      }
+    });
+    document.getElementById('aciertos').textContent = bien;
+    muestraResultado(bien);
+  }
+
+  function muestraResultado(bien){
+    const pct = Math.round(bien / total * 100);
+    let txt;
+    if (pct === 100)      txt = 'Perfecto. Tienes causas, las dos etapas de la guerra y las consecuencias del 98. Listo para desarrollar el tema.';
+    else if (pct >= 85)   txt = 'Muy bien. Dominas el Desastre del 98; repasa solo los huecos en rojo y lo tienes cerrado.';
+    else if (pct >= 70)   txt = 'Buen nivel. Vigila las fechas de 1898 (15 de febrero, 20 de abril, 3 y 17 de julio, diciembre): son las que más se confunden.';
+    else if (pct >= 50)   txt = 'Vas por el camino. Fija primero las tres causas políticas y las medidas de Sagasta, y repite el ejercicio.';
+    else                  txt = 'Toca estudiar antes de practicar. Empieza por la Paz de Zanjón, el Grito de Baire y el Tratado de París.';
+    document.getElementById('nAciertos').textContent = bien;
+    document.getElementById('veredicto').textContent = txt;
+    const caja = document.getElementById('resultado');
+    caja.classList.add('ver');
+    if (caja.scrollIntoView) caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function verSoluciones(){
+    campos.forEach(function(c){
+      const idx = +c.dataset.i;
+      c.value = SOL[idx][0];
+      c.classList.remove('bien', 'mal');
+      c.classList.add('revelado');
+      document.getElementById('sol-' + idx).classList.remove('ver');
+    });
+    actualizaProgreso();
+    document.getElementById('resultado').classList.remove('ver');
+  }
+
+  function reiniciar(){
+    campos.forEach(function(c){
+      c.value = '';
+      c.classList.remove('bien', 'mal', 'revelado');
+      document.getElementById('sol-' + (+c.dataset.i)).classList.remove('ver');
+    });
+    document.getElementById('aciertos').textContent = '0';
+    actualizaProgreso();
+    document.getElementById('resultado').classList.remove('ver');
+    if (window.scrollTo) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){} }
+  }
+
+  campos.forEach(function(c){
+    c.addEventListener('input', function(){
+      c.classList.remove('bien', 'mal', 'revelado');
+      document.getElementById('sol-' + (+c.dataset.i)).classList.remove('ver');
+      actualizaProgreso();
+    });
+    c.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); comprobar(); }
+    });
+  });
+
+  document.getElementById('comprobar').addEventListener('click', comprobar);
+  document.getElementById('soluciones').addEventListener('click', verSoluciones);
+  document.getElementById('reiniciar').addEventListener('click', reiniciar);
+})();
+</script>
+</body>
+</html>

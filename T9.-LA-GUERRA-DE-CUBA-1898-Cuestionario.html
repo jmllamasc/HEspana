@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T9. Las guerras de Cuba y la crisis de 1898 — Cuestionario</title>
+<meta name="claude:search" content="Cuestionario autocorregible de Historia de España de 2.º de Bachillerato sobre las guerras de Cuba, la guerra contra Estados Unidos y la crisis de 1898. El alumno responde 30 preguntas tipo test en cinco bloques con corrección inmediata, barra de progreso y resumen final de qué repasar. Diseño en azul marino y ocre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1B1A17;
+  --ink-soft:#57544E;
+  --ink-faint:#94908A;
+  --paper:#F7F7F5;
+  --white:#FFFFFF;
+  --rule:#E3E1DB;
+
+  --oliva:#1D4B5C;         /* azul de la bahía de La Habana */
+  --oliva-2:#2F6678;
+  --teja:#B07A28;          /* ocre del tabaco y la caña */
+  --teja-claro:#FBF3E6;
+  --ok:#2D6A4F;
+  --ok-claro:#E9F4EE;
+  --mal:#9B2226;
+  --mal-claro:#FBECEC;
+
+  --sans:'IBM Plex Sans',-apple-system,'Segoe UI',Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2.5px solid var(--teja);outline-offset:2px}
+
+/* ── CABECERA ── */
+.head{background:linear-gradient(140deg,#0F2A35 0%,#22566A 55%,#0F2A35 100%);color:#fff;padding:34px 28px 30px;border-bottom:3px solid var(--teja)}
+.head-in{max-width:880px;margin:0 auto}
+.head .curso{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:rgba(255,255,255,.5)}
+.head h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,38px);line-height:1.12;margin:10px 0 8px}
+.head p{color:rgba(255,255,255,.68);font-size:14.5px;max-width:62ch}
+.head .datos{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.55)}
+.head .datos strong{color:#E2B566;font-size:13px;font-weight:500}
+
+/* ── BARRA FIJA ── */
+.barra{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.barra-in{max-width:880px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1;min-width:150px;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.relleno{height:100%;width:0;background:linear-gradient(90deg,var(--oliva),var(--teja));transition:width .35s ease}
+.marcador{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.marcador b{font-weight:500}
+.reinicio{font-family:var(--mono);font-size:11px;color:var(--ink-faint);background:none;border:1px solid var(--rule);border-radius:5px;padding:5px 11px;cursor:pointer}
+.reinicio:hover{color:var(--ink);border-color:var(--ink-soft)}
+
+/* ── PESTAÑAS DE BLOQUE ── */
+.pestanas{max-width:880px;margin:0 auto;padding:0 28px 11px;display:flex;gap:7px;overflow-x:auto}
+.pest{flex:1;min-width:58px;background:none;border:1px solid var(--rule);border-radius:7px;padding:7px 6px 8px;cursor:pointer;font-family:var(--sans);text-align:center;color:var(--ink-faint);transition:border-color .2s,color .2s}
+.pest b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.3}
+.pest span{display:block;font-size:10px;letter-spacing:.3px}
+.pest:hover{border-color:var(--ink-soft);color:var(--ink-soft)}
+.pest[aria-selected="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.pest[aria-selected="true"] span{color:rgba(255,255,255,.65)}
+.pest.hecho:not([aria-selected="true"]){border-color:var(--ok);color:var(--ok)}
+
+/* ── CUERPO ── */
+main{max-width:880px;margin:0 auto;padding:30px 28px 70px}
+.bloque[hidden]{display:none}
+.bloque-cab{border-left:3px solid var(--teja);padding-left:15px;margin-bottom:26px}
+.bloque-cab .n{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--teja)}
+.bloque-cab h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;margin-top:5px}
+
+.p{background:var(--white);border:1px solid var(--rule);border-radius:11px;padding:21px 22px;margin-bottom:17px}
+.p-cab{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.p-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:2px}
+.enun{font-size:16.5px;line-height:1.5;font-weight:500}
+.aviso{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.1px;color:var(--oliva);background:#E4EEF1;border-radius:4px;padding:3px 8px;margin-bottom:11px}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;cursor:pointer;background:var(--white);text-align:left;font:inherit;color:inherit;line-height:1.45;transition:border-color .18s,background .18s}
+.op:hover:not(.bloqueada){border-color:var(--oliva-2)}
+.op .letra{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:2px;min-width:14px}
+.op.marcada{border-color:var(--oliva);background:#EEF4F6}
+.op.marcada .letra{color:var(--oliva)}
+.op.ok{border-color:var(--ok);background:var(--ok-claro)}
+.op.ok .letra{color:var(--ok)}
+.op.mal{border-color:var(--mal);background:var(--mal-claro)}
+.op.mal .letra{color:var(--mal)}
+.op.bloqueada{cursor:default}
+.comprobar{margin-top:11px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:#fff;background:var(--oliva);border:0;border-radius:7px;padding:9px 17px;cursor:pointer}
+.comprobar:hover{background:var(--oliva-2)}
+.comprobar:disabled{background:var(--rule);color:var(--ink-faint);cursor:default}
+.retro{margin-top:13px;padding:12px 14px;border-radius:8px;font-size:14.5px;line-height:1.5}
+.retro b{font-weight:600;display:block;margin-bottom:3px}
+.retro.ok{background:var(--ok-claro);color:#1E4B37;border-left:3px solid var(--ok)}
+.retro.mal{background:var(--mal-claro);color:#6E1519;border-left:3px solid var(--mal)}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav button{font-family:var(--sans);font-size:14px;font-weight:500;border-radius:8px;padding:11px 20px;cursor:pointer;border:1px solid var(--oliva);background:var(--white);color:var(--oliva)}
+.nav button:hover{background:#EDF3F5}
+.nav .avanzar{background:var(--oliva);color:#fff}
+.nav .avanzar:hover{background:var(--oliva-2)}
+.nav button[hidden]{display:none}
+
+/* ── RESUMEN ── */
+#resumen{display:none;background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--teja);border-radius:11px;padding:30px 26px;margin-top:8px}
+#resumen.visible{display:block}
+#resumen h2{font-family:var(--serif);font-size:26px;font-weight:600}
+.nota{font-family:var(--mono);font-size:40px;font-weight:500;margin:14px 0 4px;color:var(--oliva)}
+.nota span{font-size:19px;color:var(--ink-faint)}
+.veredicto{font-size:16px;color:var(--ink-soft);max-width:60ch}
+.repasar{margin-top:22px;background:var(--teja-claro);border-left:3px solid var(--teja);border-radius:0 8px 8px 0;padding:16px 18px}
+.repasar h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:9px}
+.repasar ul{margin:0;padding-left:19px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.pie{max-width:880px;margin:0 auto;padding:0 28px 46px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+@media(max-width:620px){
+  .head{padding:26px 20px 24px}
+  .barra-in,.pestanas,main,.pie{padding-left:18px;padding-right:18px}
+  .pest span{display:none}
+  .p{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <p class="curso">2.º Bachillerato · Historia de España · Bloque B3</p>
+    <h1>Las guerras de Cuba<br>y la crisis de 1898</h1>
+    <p>Comprueba lo que has entendido del tema. Elige una opción y recibirás la corrección al instante, con la respuesta correcta y el porqué.</p>
+    <div class="datos">
+      <span><strong>30</strong> preguntas</span>
+      <span><strong>5</strong> bloques</span>
+      <span><strong>1878-1899</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="respondidas">0</b>/30 respondidas · <b id="aciertos">0</b> aciertos</p>
+    <button class="reinicio" id="reinicio">Empezar de nuevo</button>
+  </div>
+  <div class="pestanas" role="tablist" id="pestanas"></div>
+</div>
+
+<main>
+  <div id="bloques"></div>
+  <section id="resumen" aria-live="polite">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <span>de 30</span></p>
+    <p class="veredicto" id="veredicto"></p>
+    <div class="repasar" id="repasar"></div>
+    <div class="nav" style="justify-content:flex-start">
+      <button id="otraVez">Repetir el cuestionario</button>
+    </div>
+  </section>
+</main>
+
+<p class="pie">Elaborado a partir del tema T9 del Bloque B3. Colegio El Valle.</p>
+
+<script>
+const BLOQUES = [
+  {t:"El imperio colonial a finales del siglo XIX", r:"Colonias"},
+  {t:"Las causas de la guerra", r:"Causas"},
+  {t:"La guerra contra los insurrectos", r:"1895-1898"},
+  {t:"La guerra hispano-norteamericana", r:"1898"},
+  {t:"El fin del imperio y las consecuencias del Desastre", r:"Desastre"}
+];
+
+const PREGUNTAS = [
+/* BLOQUE 1 */
+{b:0,e:"¿Qué colonias conservaba España a finales del siglo XIX?",
+ o:["Únicamente Cuba, ya que Filipinas había sido vendida a Alemania décadas antes",
+    "Cuba, Puerto Rico, Santo Domingo y los antiguos virreinatos del Río de la Plata",
+    "Cuba y Puerto Rico en el Caribe, y Filipinas y algunas otras pequeñas islas en el Pacífico",
+    "Solo Cuba y Filipinas, porque Puerto Rico se había independizado con el resto de América"],
+ ok:[2], x:"Eran los últimos restos del imperio tras la emancipación americana; Cuba era, con diferencia, la principal posesión.",
+ tema:"las colonias que conservaba España"},
+
+{b:0,e:"¿Por qué Cuba era la principal posesión española?",
+ o:["Porque concentraba numerosos intereses y negocios españoles y recibía un gran flujo de emigración procedente de la metrópoli",
+    "Porque en ella se encontraban las principales bases navales de la flota española del Atlántico",
+    "Porque era la única colonia que tenía diputados propios en las Cortes españolas",
+    "Porque allí se producía el trigo y los tejidos que abastecían a la Península"],
+ ok:[0], x:"Su riqueza agrícola era además una importante fuente de ingresos para el Estado y para algunas empresas españolas.",
+ tema:"la importancia de Cuba para España"},
+
+{b:0,e:"¿En qué se basaba la vida económica de Cuba?",
+ o:["En una industria textil que competía con la catalana",
+    "En la minería de plata y oro destinada a la Hacienda española",
+    "En el cultivo de cereales para el consumo interno de la isla",
+    "En una agricultura de plantación, esencialmente de azúcar de caña, café y tabaco, destinada a la exportación"],
+ ok:[3], x:"La plantación exportadora convertía a la isla en una fuente de ingresos para el Estado y para algunas empresas españolas.",
+ tema:"la economía de plantación cubana"},
+
+{b:0,e:"¿Por qué se dice que la política arancelaria española convertía a las islas en «mercados cautivos»?",
+ o:["Porque las islas solo podían comerciar con Estados Unidos, que fijaba los precios",
+    "Porque las obligaba a comprar a elevados precios los productos españoles, sobre todo el trigo castellano y los tejidos catalanes, y les dificultaba exportar a Europa o a EE. UU.",
+    "Porque los productos coloniales quedaban libres de impuestos al entrar en la Península",
+    "Porque el Estado prohibía la emigración de peninsulares a las colonias para proteger su mercado laboral"],
+ ok:[1], x:"Era un comercio muy rentable para la metrópoli, pero generaba un malestar creciente en la isla.",
+ tema:"los mercados cautivos y el proteccionismo"},
+
+{b:0,e:"¿En qué se diferenciaba el caso de Filipinas del de Cuba?",
+ o:["Tenía una población española más numerosa que la de Cuba y una economía basada en el azúcar",
+    "La población española era escasa y los intereses económicos se basaban en el tabaco y en el acceso del archipiélago a los intercambios con el continente asiático",
+    "Disponía de un estatuto de autonomía aprobado tras la Paz de Zanjón",
+    "Era la colonia de la que procedía la mayor parte de los ingresos del Estado"],
+ ok:[1], x:"Su valor era sobre todo estratégico y comercial, como puerta hacia Asia, más que de asentamiento.",
+ tema:"el caso de Filipinas"},
+
+{b:0,doble:true,e:"Los territorios coloniales recibían un trato colonial. Señala los dos derechos que se les negaban.",
+ o:["Enviar representantes a las Cortes españolas",
+    "Practicar la religión católica",
+    "Intervenir en la elaboración de las leyes que afectaban a las islas",
+    "Comerciar con la Península"],
+ ok:[0,2], x:"Tampoco podían tener instituciones de gobierno propias. Esa falta de derechos políticos alimentó el independentismo.",
+ tema:"el trato político colonial"},
+
+/* BLOQUE 2 */
+{b:1,e:"¿Qué se había pactado en la Paz de Zanjón (1878) y por qué se convirtió en una causa de la guerra?",
+ o:["El reparto del comercio cubano entre España y Estados Unidos",
+    "La independencia inmediata de Puerto Rico a cambio de mantener Cuba",
+    "La venta de Cuba a EE. UU. en un plazo de veinte años, que España se negó después a cumplir",
+    "Un estatuto de autonomía similar al de Puerto Rico, la abolición de la esclavitud y diputados cubanos en las Cortes; su incumplimiento fue una causa política del conflicto"],
+ ok:[3], x:"Zanjón había puesto fin a la «Guerra Larga» (1868-1878). Las promesas no cumplidas reabrieron el conflicto.",
+ tema:"el incumplimiento de la Paz de Zanjón"},
+
+{b:1,e:"¿Qué diferenciaba la insurrección cubana de 1895 de la anterior?",
+ o:["Estaba dirigida por militares españoles descontentos con el gobierno de Cánovas",
+    "Contaba desde el principio con el apoyo del Ejército de Estados Unidos desembarcado en la isla",
+    "Estaba mucho más organizada, liderada por José Martí, ideólogo del Partido Revolucionario Cubano (1891), y por los generales Máximo Gómez y Antonio Maceo",
+    "Se limitaba a reclamar la abolición de la esclavitud, sin pretender la independencia"],
+ ok:[2], x:"Es lo que el tema llama la madurez del movimiento revolucionario cubano, segunda causa política de la guerra.",
+ tema:"Martí, Gómez, Maceo y la madurez del independentismo"},
+
+{b:1,e:"¿Por qué los políticos estadounidenses eran partidarios de la independencia cubana?",
+ o:["Porque significaba el abandono por los europeos de su última colonia y la posibilidad de explotar en exclusiva la riqueza de la isla",
+    "Porque temían que España usara Cuba como base para invadir Florida",
+    "Porque el Partido Revolucionario Cubano se había fundado en Washington",
+    "Porque querían incorporar Cuba como un nuevo estado de la Unión con plenos derechos"],
+ ok:[0], x:"Las compañías azucareras y la opinión pública estadounidenses respaldaban ese punto de vista.",
+ tema:"los intereses de EE. UU. en Cuba"},
+
+{b:1,e:"¿Qué dato muestra el peso de Estados Unidos en la economía cubana?",
+ o:["El 50 % del tabaco cubano se vendía en Estados Unidos y el resto en Europa",
+    "El 92 % de la producción azucarera se exportaba a EE. UU. y solo el 3 % a España",
+    "El 92 % de la producción azucarera se exportaba a España y solo el 3 % a EE. UU.",
+    "Estados Unidos compraba todo el café cubano, pero ningún producto azucarero"],
+ ok:[1], x:"La isla dependía económicamente de EE. UU. aunque políticamente perteneciera a España: una contradicción clave del conflicto.",
+ tema:"la dependencia comercial de Cuba respecto a EE. UU."},
+
+{b:1,e:"¿Cómo evolucionó el apoyo de Estados Unidos a los insurgentes?",
+ o:["Fue exclusivamente militar desde el primer momento",
+    "Comenzó en 1898 con la explosión del Maine y antes no hubo ningún tipo de apoyo",
+    "Se limitó a acoger a los exiliados cubanos sin presionar a España",
+    "Primero fue diplomático, presionando a España para hacer concesiones de autonomía, y desde 1891 se convirtió en un apoyo material y en una presión favorable a la insurrección"],
+ ok:[3], x:"El cambio de 1891 coincide con la ley arancelaria que prohibió a los cubanos el comercio libre con EE. UU.",
+ tema:"el respaldo norteamericano a los insurgentes"},
+
+{b:1,e:"¿Qué efectos tuvo el arancel Cánovas de 1891?",
+ o:["Aumentó los impuestos proteccionistas a la importación de productos no españoles, lo que contribuyó al levantamiento e incomodó aún más a EE. UU.",
+    "Liberalizó el comercio cubano y redujo las tensiones con Estados Unidos",
+    "Eximió de impuestos al azúcar y al tabaco que Cuba vendía en Europa",
+    "Concedió a Cuba la autonomía arancelaria que reclamaban los independentistas"],
+ ok:[0], x:"EE. UU. compraba la mayor parte del azúcar y el tabaco de la isla, pero debía pagar fuertes aranceles por lo que vendía a Cuba.",
+ tema:"el arancel Cánovas de 1891 como causa económica"},
+
+/* BLOQUE 3 */
+{b:2,e:"¿Cómo comenzó la guerra de 1895?",
+ o:["Con la ocupación de La Habana por los insurgentes de Maceo",
+    "Con el «Grito de Baire», el 24 de febrero de 1895, un levantamiento simultáneo en unas 35 localidades organizado por José Martí bajo el lema «Viva Cuba Libre»",
+    "Con el desembarco de tropas estadounidenses en Guantánamo",
+    "Con la explosión del acorazado Maine en la bahía de La Habana"],
+ ok:[1], x:"Baire era una aldea situada a unos 75 km de Santiago de Cuba, y dio nombre al levantamiento.",
+ tema:"el Grito de Baire"},
+
+{b:2,e:"¿Por qué se envió primero al general Martínez Campos?",
+ o:["Porque Sagasta quería apartarlo de la política peninsular",
+    "Porque era el único general que conocía bien el terreno cubano",
+    "Por su fama de militar implacable en la guerra de guerrillas",
+    "Porque se confiaba en su capacidad de «pacificador» para acabar con el conflicto"],
+ ok:[3], x:"Su fracaso abrió la etapa de represión: en esta primera fase se alternan conciliación y represión.",
+ tema:"Martínez Campos y la estrategia de conciliación"},
+
+{b:2,doble:true,e:"Señala las dos medidas que caracterizan la actuación del general Weyler.",
+ o:["Negoció un estatuto de autonomía con José Martí",
+    "Decretó la igualdad de derechos entre insulares y peninsulares",
+    "Obligó a los campesinos a concentrarse en determinadas aldeas para aislar a los rebeldes",
+    "Castigó a los rebeldes prisioneros en una guerra de represión y desgaste"],
+ ok:[2,3], x:"Lo envió el gobierno conservador de Cánovas. La población sufrió hambre y epidemias. Las otras dos medidas corresponden a la política de conciliación.",
+ tema:"la represión de Weyler"},
+
+{b:2,e:"España envió casi 200.000 soldados a Cuba. ¿Por qué no logró derrotar a los insurgentes?",
+ o:["Porque los insurgentes estaban mucho más adaptados a la lucha en zonas tropicales y a la guerra de guerrillas",
+    "Porque el gobierno ordenó no combatir hasta que se aprobara la autonomía",
+    "Porque la mayoría de los soldados españoles desertaron y se unieron a los rebeldes",
+    "Porque Estados Unidos bloqueó desde 1895 todos los puertos de la isla"],
+ ok:[0], x:"Eran tropas novatas, mal equipadas, mal instruidas y peor alimentadas, frente a un enemigo que conocía el terreno.",
+ tema:"por qué el Ejército no venció a los insurgentes"},
+
+{b:2,e:"¿Cuál fue la principal causa de las bajas del Ejército español en Cuba?",
+ o:["Los bombardeos de la flota estadounidense sobre los cuarteles",
+    "Los naufragios durante el transporte de tropas desde la Península",
+    "Las enfermedades tropicales y la falta de medios sanitarios: unas 60.000 bajas, frente a solo 5.000 en acciones de guerra",
+    "Los combates directos con los insurgentes, con más de 50.000 muertos en acción"],
+ ok:[2], x:"La enfermedad, y no el combate, fue la gran causa de muerte de los soldados españoles.",
+ tema:"las bajas por enfermedad"},
+
+{b:2,e:"¿Qué cambio se produjo tras el asesinato de Cánovas en el verano de 1897?",
+ o:["Weyler asumió la presidencia del gobierno y endureció la represión",
+    "Sagasta inició una estrategia de conciliación: destituyó a Weyler y decretó la autonomía de Cuba, el sufragio universal masculino, la igualdad entre insulares y peninsulares y la autonomía arancelaria",
+    "España aceptó vender la isla a Estados Unidos por 300 millones de dólares",
+    "Martínez Campos fue enviado de nuevo como capitán general de la isla"],
+ ok:[1], x:"Las medidas llegaron demasiado tarde para convencer a los independentistas, y en ese momento EE. UU. decidió intervenir.",
+ tema:"el giro conciliador de Sagasta en 1897"},
+
+/* BLOQUE 4 */
+{b:3,e:"¿Qué factores empujaban a Estados Unidos hacia la guerra?",
+ o:["Un presidente partidario de la intervención, McKinley (elegido en 1896), y una opinión pública influida por los ideólogos del imperialismo y por las campañas de los periódicos de Hearst y Pulitzer",
+    "La presión de las potencias europeas para que expulsara a España de América",
+    "Una petición formal de ayuda del gobierno autónomo cubano",
+    "La amenaza de una invasión española de Florida"],
+ ok:[0], x:"Detrás estaba la doctrina Monroe («América para los americanos»): cualquier intervención europea en América se veía como una agresión.",
+ tema:"McKinley, la prensa y el imperialismo norteamericano"},
+
+{b:3,e:"¿Qué ocurrió con el acorazado Maine y cómo reaccionó Estados Unidos?",
+ o:["Explotó en Manila durante la batalla de Cavite",
+    "Fue capturado por los insurgentes cubanos y entregado a la Armada española",
+    "Fue hundido por la flota de Cervera en Santiago, lo que dio inicio a la guerra",
+    "Estalló en la bahía de La Habana el 15 de febrero de 1898 con 254 muertos; pese a la propuesta española de una comisión internacional, EE. UU. atribuyó toda la responsabilidad a España"],
+ ok:[3], x:"Había sido enviado para «proteger los intereses norteamericanos», en una evidente maniobra intimidatoria. Fue el incidente que desencadenó la guerra.",
+ tema:"la explosión del Maine"},
+
+{b:3,e:"¿Qué propuso el gobierno de Washington tras la explosión del Maine?",
+ o:["Una investigación conjunta y el reparto de la isla en dos zonas",
+    "Primero, la compra de la isla por 300 millones de dólares; ante la previsible negativa, un ultimátum: guerra si en tres días (20 de abril) España no renunciaba a la soberanía",
+    "La independencia inmediata de Cuba bajo protectorado británico",
+    "Una tregua de un año para negociar la autonomía con los insurgentes"],
+ ok:[1], x:"La prensa estadounidense había convertido el incidente en una responsabilidad directa de España.",
+ tema:"la oferta de compra y el ultimátum"},
+
+{b:3,e:"¿Por qué el gobierno español entró en guerra con EE. UU. sabiendo que la victoria era imposible?",
+ o:["Porque los insurgentes cubanos se habían comprometido a luchar a su lado",
+    "Porque esperaba la ayuda militar de Alemania y Gran Bretaña",
+    "Por temor a que abandonar Cuba sin luchar provocara un golpe militar, una revolución contra la monarquía o una guerra civil; la única alternativa que planteó fue el deshonor",
+    "Porque confiaba en la superioridad técnica de su flota"],
+ ok:[2], x:"No tuvo el valor de afrontar la impopularidad de una retirada, sin reparar en la imposibilidad militar de vencer a un enemigo mucho más poderoso.",
+ tema:"por qué España aceptó una guerra imposible"},
+
+{b:3,e:"¿Cómo se desarrollaron las operaciones militares?",
+ o:["La flota de Cervera, sitiada en Santiago, fue derrotada el 13 de julio y la ciudad se rindió el 17; en el Pacífico, la escuadra española fue vencida en Cavite",
+    "Las tropas estadounidenses no llegaron a desembarcar en ninguna isla",
+    "La flota española resistió en Santiago hasta 1899, cuando se firmó la paz",
+    "España derrotó a la escuadra estadounidense en Cavite, pero perdió Cuba"],
+ ok:[0], x:"La superioridad material y técnica era apabullante: barcos de madera frente a buques con blindaje de acero y cañones de largo alcance.",
+ tema:"Santiago de Cuba y Cavite"},
+
+{b:3,doble:true,e:"La «Guerra de los Cien Días» terminó con el Tratado de París (diciembre de 1898). Señala sus dos cláusulas.",
+ o:["España vendía a Alemania las Carolinas y Palaos",
+    "España renunciaba definitivamente a su soberanía sobre Cuba",
+    "España cedía a EE. UU. Filipinas (a cambio de 20 millones de dólares), Puerto Rico y la isla de Guam",
+    "Cuba pasaba a ser un estado de los Estados Unidos"],
+ ok:[1,2], x:"España había capitulado en agosto. La venta de las Carolinas y Palaos a Alemania fue un tratado distinto, en 1899.",
+ tema:"el Tratado de París"},
+
+/* BLOQUE 5 */
+{b:4,e:"¿Cómo se completó en 1899 el desmantelamiento del imperio español?",
+ o:["Con la independencia de Puerto Rico reconocida por España",
+    "Con la venta de Guam a Gran Bretaña",
+    "Con la entrega de Filipinas a Japón",
+    "Con la cesión a Alemania, por el Tratado hispano-alemán, de las Carolinas y Palaos a cambio de 15 millones de dólares"],
+ ok:[3], x:"El Tratado de París fue el primer capítulo del colonialismo estadounidense y el último del colonialismo español en América y el Pacífico.",
+ tema:"el Tratado hispano-alemán de 1899"},
+
+{b:4,e:"¿Qué protesta provocaron las consecuencias demográficas de la guerra?",
+ o:["Una protesta contra el sistema de quintas, que permitía librarse del servicio militar pagando una redención de 2.000 pesetas o un sustituto",
+    "Una protesta contra el sufragio universal masculino",
+    "Una protesta contra la emigración masiva de españoles a Cuba",
+    "Una protesta contra la llegada de refugiados cubanos a la Península"],
+ ok:[0], x:"Hubo unos 60.000 muertos entre 1895 y 1898. Un obrero ganaba 65 pesetas al mes: solo los pobres iban a la guerra.",
+ tema:"los muertos y la injusticia de las quintas"},
+
+{b:4,e:"¿Qué fue la Generación del 98?",
+ o:["El conjunto de soldados repatriados que reclamaron pensiones al Estado",
+    "Un partido político fundado para sustituir al turno de conservadores y liberales",
+    "Un grupo de intelectuales (Unamuno, Valle-Inclán, Pío Baroja, Azorín…) cohesionado por el Desastre, de profundo pesimismo, crítico con el atraso y que reflexionó sobre el sentido de España",
+    "El grupo de militares que exigió responsabilidades a los políticos tras la derrota"],
+ ok:[2], x:"Es la expresión cultural del trauma colectivo: inferioridad, desmoralización e impotencia.",
+ tema:"la Generación del 98"},
+
+{b:4,e:"¿Cuál fue el balance económico del Desastre?",
+ o:["Un beneficio claro, porque España dejó de gastar en las colonias",
+    "Pérdidas graves a largo plazo (ingresos coloniales, mercados privilegiados, compra de azúcar, cacao y café a precios internacionales), pero la repatriación de capitales impulsó un gran desarrollo de la banca",
+    "Una ruina inmediata de la metrópoli, con la quiebra de toda la banca española",
+    "Ninguna consecuencia, porque Cuba ya no comerciaba con España"],
+ ok:[1], x:"A corto plazo las pérdidas en la metrópoli no fueron excesivas, salvo la fuerte subida del precio de los alimentos en 1898.",
+ tema:"las consecuencias económicas"},
+
+{b:4,doble:true,e:"El Regeneracionismo fue la gran consecuencia política del Desastre. Señala dos de sus objetivos.",
+ o:["Restaurar el poder absoluto de la monarquía",
+    "Dignificar la política y limpiar el sistema electoral, terminando con el caciquismo",
+    "Superar el atraso cultural del país mediante la reforma educativa",
+    "Recuperar las colonias mediante una nueva guerra"],
+ ok:[1,2], x:"Destacan Joaquín Costa (Oligarquía y caciquismo, «escuela y despensa»), Lucas Mallada y Ángel Ganivet. El Desastre impulsó también los nacionalismos periféricos.",
+ tema:"el Regeneracionismo y Joaquín Costa"},
+
+{b:4,e:"¿Qué consecuencia tuvo el Desastre en el Ejército?",
+ o:["Su disolución y sustitución por una Milicia Nacional",
+    "Un gran prestigio popular por su resistencia heroica en Santiago",
+    "Su total sumisión al poder civil y su retirada definitiva de la política",
+    "Su desprestigio lo llevó a posturas más autoritarias e intransigentes y a volver a intervenir en la política, culpando de la derrota a los políticos y al parlamentarismo"],
+ ok:[3], x:"Frente a la ola de antimilitarismo, los militares se convencieron de que la derrota se debía a la ineficacia y la corrupción de los políticos.",
+ tema:"el desprestigio militar y el retorno del Ejército a la política"}
+];
+
+const LETRAS = ['a','b','c','d'];
+const estado = PREGUNTAS.map(() => ({resuelta:false, acierto:false, marcadas:[]}));
+
+const elPest = document.getElementById('pestanas');
+const elBloques = document.getElementById('bloques');
+
+/* ── Construcción ── */
+BLOQUES.forEach((bl, i) => {
+  const t = document.createElement('button');
+  t.className = 'pest'; t.type = 'button'; t.setAttribute('role','tab');
+  t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  t.innerHTML = '<b>' + (i+1) + '</b><span>' + bl.r + '</span>';
+  t.addEventListener('click', () => irA(i));
+  elPest.appendChild(t);
+
+  const sec = document.createElement('section');
+  sec.className = 'bloque'; sec.hidden = i !== 0;
+  sec.innerHTML = '<div class="bloque-cab"><p class="n">Bloque ' + (i+1) + ' de 5</p><h2>' + bl.t + '</h2></div>';
+  elBloques.appendChild(sec);
+});
+
+PREGUNTAS.forEach((p, idx) => {
+  const sec = elBloques.children[p.b];
+  const card = document.createElement('article');
+  card.className = 'p'; card.id = 'p' + idx;
+
+  const cab = document.createElement('div');
+  cab.className = 'p-cab';
+  cab.innerHTML = '<span class="p-num">' + (idx+1) + '</span><p class="enun">' + p.e + '</p>';
+  card.appendChild(cab);
+
+  if (p.doble) {
+    const av = document.createElement('p');
+    av.className = 'aviso'; av.textContent = 'Doble respuesta: marca las dos opciones';
+    card.appendChild(av);
+  }
+
+  const ops = document.createElement('div');
+  ops.className = 'ops';
+  p.o.forEach((texto, j) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op';
+    b.innerHTML = '<span class="letra">' + LETRAS[j] + '</span><span>' + texto + '</span>';
+    b.addEventListener('click', () => elegir(idx, j));
+    ops.appendChild(b);
+  });
+  card.appendChild(ops);
+
+  if (p.doble) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'comprobar'; btn.textContent = 'Comprobar respuesta';
+    btn.disabled = true;
+    btn.addEventListener('click', () => corregir(idx));
+    card.appendChild(btn);
+  }
+
+  const r = document.createElement('div');
+  r.className = 'retro'; r.hidden = true;
+  card.appendChild(r);
+  sec.appendChild(card);
+});
+
+BLOQUES.forEach((bl, i) => {
+  const sec = elBloques.children[i];
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  const atras = document.createElement('button');
+  atras.type = 'button'; atras.textContent = 'Bloque anterior';
+  atras.hidden = i === 0;
+  atras.addEventListener('click', () => irA(i-1));
+  const alante = document.createElement('button');
+  alante.type = 'button'; alante.className = 'avanzar';
+  alante.textContent = i === BLOQUES.length - 1 ? 'Ver resultado' : 'Siguiente bloque';
+  alante.addEventListener('click', () => i === BLOQUES.length - 1 ? verResultado() : irA(i+1));
+  nav.appendChild(atras); nav.appendChild(alante);
+  sec.appendChild(nav);
+});
+
+/* ── Interacción ── */
+function elegir(idx, j) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  if (!p.doble) {
+    e.marcadas = [j];
+    corregir(idx);
+    return;
+  }
+  const pos = e.marcadas.indexOf(j);
+  if (pos >= 0) e.marcadas.splice(pos, 1);
+  else if (e.marcadas.length < 2) e.marcadas.push(j);
+  botones.forEach((b, k) => b.classList.toggle('marcada', e.marcadas.indexOf(k) >= 0));
+  card.querySelector('.comprobar').disabled = e.marcadas.length !== 2;
+}
+
+function corregir(idx) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  const acierto = e.marcadas.length === p.ok.length && p.ok.every(k => e.marcadas.indexOf(k) >= 0);
+  e.resuelta = true; e.acierto = acierto;
+
+  botones.forEach((b, k) => {
+    b.classList.remove('marcada');
+    b.classList.add('bloqueada');
+    b.disabled = true;
+    if (p.ok.indexOf(k) >= 0) b.classList.add('ok');
+    else if (e.marcadas.indexOf(k) >= 0) b.classList.add('mal');
+  });
+  if (p.doble) card.querySelector('.comprobar').remove();
+
+  const r = card.querySelector('.retro');
+  const correctas = p.ok.map(k => LETRAS[k]).join(' y ');
+  r.hidden = false;
+  r.className = 'retro ' + (acierto ? 'ok' : 'mal');
+  r.innerHTML = '<b>' + (acierto ? 'Correcto.' : 'No es la respuesta.') + '</b>' +
+                (acierto ? '' : 'La ' + (p.ok.length > 1 ? 'respuesta correcta son las opciones ' : 'respuesta correcta es la opción ') + correctas + '. ') + p.x;
+
+  actualizar();
+}
+
+function actualizar() {
+  const hechas = estado.filter(e => e.resuelta).length;
+  const bien = estado.filter(e => e.acierto).length;
+  document.getElementById('respondidas').textContent = hechas;
+  document.getElementById('aciertos').textContent = bien;
+  document.getElementById('relleno').style.width = (hechas / PREGUNTAS.length * 100) + '%';
+  BLOQUES.forEach((bl, i) => {
+    const total = PREGUNTAS.filter(p => p.b === i).length;
+    const listas = PREGUNTAS.filter((p, k) => p.b === i && estado[k].resuelta).length;
+    elPest.children[i].classList.toggle('hecho', listas === total);
+  });
+}
+
+function irA(i) {
+  Array.from(elBloques.children).forEach((s, k) => { s.hidden = k !== i; });
+  Array.from(elPest.children).forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  document.getElementById('resumen').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function verResultado() {
+  const bien = estado.filter(e => e.acierto).length;
+  const sin = estado.filter(e => !e.resuelta).length;
+  document.getElementById('nAciertos').textContent = bien;
+
+  let msg;
+  if (bien >= 28) msg = 'Dominas el tema. Estás en condiciones de desarrollarlo por escrito en el examen.';
+  else if (bien >= 23) msg = 'Muy buen nivel. Solo te faltan matices de detalle.';
+  else if (bien >= 19) msg = 'Comprensión sólida, pero conviene repasar los puntos fallados antes de redactar el tema.';
+  else if (bien >= 13) msg = 'Base aceptable: necesitas una segunda lectura del tema, sobre todo de las causas de la guerra y de las consecuencias del Desastre.';
+  else msg = 'Vuelve al tema con calma antes de repetir el cuestionario: falta asentar los hechos básicos.';
+  if (sin > 0) msg += ' Te quedan ' + sin + ' preguntas sin responder.';
+  document.getElementById('veredicto').textContent = msg;
+
+  const fallos = PREGUNTAS.filter((p, i) => estado[i].resuelta && !estado[i].acierto).map(p => p.tema);
+  const caja = document.getElementById('repasar');
+  if (fallos.length === 0 && sin === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">No has fallado ninguna pregunta: el tema está asentado.</p>';
+  } else if (fallos.length === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">De momento no has fallado nada. Termina las preguntas pendientes para tener el resultado completo.</p>';
+  } else {
+    caja.innerHTML = '<h3>Conviene repasar</h3><ul>' + fallos.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  }
+
+  Array.from(elBloques.children).forEach(s => { s.hidden = true; });
+  document.getElementById('resumen').classList.add('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('otraVez').addEventListener('click', reiniciar);
+document.getElementById('reinicio').addEventListener('click', reiniciar);
+
+function reiniciar() {
+  location.reload();
+}
+
+actualizar();
+</script>
+</body>
+</html>
