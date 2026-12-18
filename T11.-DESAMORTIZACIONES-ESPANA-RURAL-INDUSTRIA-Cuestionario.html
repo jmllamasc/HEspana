@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T11. Desamortizaciones. La España rural del siglo XIX. Industrialización, comercio y comunicaciones — Cuestionario</title>
+<meta name="claude:search" content="Cuestionario autocorregible de Historia de España de 2.º de Bachillerato sobre las desamortizaciones, la España rural del siglo XIX, la industrialización, los aranceles, los transportes y la banca. El alumno responde 30 preguntas tipo test en cinco bloques con corrección inmediata, barra de progreso y resumen final de qué repasar. Diseño en verde campo y cobre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1B1A17;
+  --ink-soft:#57544E;
+  --ink-faint:#94908A;
+  --paper:#F7F7F5;
+  --white:#FFFFFF;
+  --rule:#E3E1DB;
+
+  --oliva:#3B5232;         /* verde del campo de cereal */
+  --oliva-2:#566F4B;
+  --teja:#B4682F;          /* cobre de la fundición */
+  --teja-claro:#FBF0E6;
+  --ok:#2D6A4F;
+  --ok-claro:#E9F4EE;
+  --mal:#9B2226;
+  --mal-claro:#FBECEC;
+
+  --sans:'IBM Plex Sans',-apple-system,'Segoe UI',Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2.5px solid var(--teja);outline-offset:2px}
+
+/* ── CABECERA ── */
+.head{background:linear-gradient(140deg,#1F2D1A 0%,#4A6340 55%,#1F2D1A 100%);color:#fff;padding:34px 28px 30px;border-bottom:3px solid var(--teja)}
+.head-in{max-width:880px;margin:0 auto}
+.head .curso{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:rgba(255,255,255,.5)}
+.head h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,38px);line-height:1.12;margin:10px 0 8px}
+.head p{color:rgba(255,255,255,.68);font-size:14.5px;max-width:62ch}
+.head .datos{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.55)}
+.head .datos strong{color:#E8A86E;font-size:13px;font-weight:500}
+
+/* ── BARRA FIJA ── */
+.barra{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.barra-in{max-width:880px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1;min-width:150px;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.relleno{height:100%;width:0;background:linear-gradient(90deg,var(--oliva),var(--teja));transition:width .35s ease}
+.marcador{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.marcador b{font-weight:500}
+.reinicio{font-family:var(--mono);font-size:11px;color:var(--ink-faint);background:none;border:1px solid var(--rule);border-radius:5px;padding:5px 11px;cursor:pointer}
+.reinicio:hover{color:var(--ink);border-color:var(--ink-soft)}
+
+/* ── PESTAÑAS DE BLOQUE ── */
+.pestanas{max-width:880px;margin:0 auto;padding:0 28px 11px;display:flex;gap:7px;overflow-x:auto}
+.pest{flex:1;min-width:58px;background:none;border:1px solid var(--rule);border-radius:7px;padding:7px 6px 8px;cursor:pointer;font-family:var(--sans);text-align:center;color:var(--ink-faint);transition:border-color .2s,color .2s}
+.pest b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.3}
+.pest span{display:block;font-size:10px;letter-spacing:.3px}
+.pest:hover{border-color:var(--ink-soft);color:var(--ink-soft)}
+.pest[aria-selected="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.pest[aria-selected="true"] span{color:rgba(255,255,255,.65)}
+.pest.hecho:not([aria-selected="true"]){border-color:var(--ok);color:var(--ok)}
+
+/* ── CUERPO ── */
+main{max-width:880px;margin:0 auto;padding:30px 28px 70px}
+.bloque[hidden]{display:none}
+.bloque-cab{border-left:3px solid var(--teja);padding-left:15px;margin-bottom:26px}
+.bloque-cab .n{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--teja)}
+.bloque-cab h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;margin-top:5px}
+
+.p{background:var(--white);border:1px solid var(--rule);border-radius:11px;padding:21px 22px;margin-bottom:17px}
+.p-cab{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.p-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:2px}
+.enun{font-size:16.5px;line-height:1.5;font-weight:500}
+.aviso{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.1px;color:var(--oliva);background:#E8EEE5;border-radius:4px;padding:3px 8px;margin-bottom:11px}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;cursor:pointer;background:var(--white);text-align:left;font:inherit;color:inherit;line-height:1.45;transition:border-color .18s,background .18s}
+.op:hover:not(.bloqueada){border-color:var(--oliva-2)}
+.op .letra{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:2px;min-width:14px}
+.op.marcada{border-color:var(--oliva);background:#EFF3EC}
+.op.marcada .letra{color:var(--oliva)}
+.op.ok{border-color:var(--ok);background:var(--ok-claro)}
+.op.ok .letra{color:var(--ok)}
+.op.mal{border-color:var(--mal);background:var(--mal-claro)}
+.op.mal .letra{color:var(--mal)}
+.op.bloqueada{cursor:default}
+.comprobar{margin-top:11px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:#fff;background:var(--oliva);border:0;border-radius:7px;padding:9px 17px;cursor:pointer}
+.comprobar:hover{background:var(--oliva-2)}
+.comprobar:disabled{background:var(--rule);color:var(--ink-faint);cursor:default}
+.retro{margin-top:13px;padding:12px 14px;border-radius:8px;font-size:14.5px;line-height:1.5}
+.retro b{font-weight:600;display:block;margin-bottom:3px}
+.retro.ok{background:var(--ok-claro);color:#1E4B37;border-left:3px solid var(--ok)}
+.retro.mal{background:var(--mal-claro);color:#6E1519;border-left:3px solid var(--mal)}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav button{font-family:var(--sans);font-size:14px;font-weight:500;border-radius:8px;padding:11px 20px;cursor:pointer;border:1px solid var(--oliva);background:var(--white);color:var(--oliva)}
+.nav button:hover{background:#EFF3EC}
+.nav .avanzar{background:var(--oliva);color:#fff}
+.nav .avanzar:hover{background:var(--oliva-2)}
+.nav button[hidden]{display:none}
+
+/* ── RESUMEN ── */
+#resumen{display:none;background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--teja);border-radius:11px;padding:30px 26px;margin-top:8px}
+#resumen.visible{display:block}
+#resumen h2{font-family:var(--serif);font-size:26px;font-weight:600}
+.nota{font-family:var(--mono);font-size:40px;font-weight:500;margin:14px 0 4px;color:var(--oliva)}
+.nota span{font-size:19px;color:var(--ink-faint)}
+.veredicto{font-size:16px;color:var(--ink-soft);max-width:60ch}
+.repasar{margin-top:22px;background:var(--teja-claro);border-left:3px solid var(--teja);border-radius:0 8px 8px 0;padding:16px 18px}
+.repasar h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:9px}
+.repasar ul{margin:0;padding-left:19px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.pie{max-width:880px;margin:0 auto;padding:0 28px 46px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+@media(max-width:620px){
+  .head{padding:26px 20px 24px}
+  .barra-in,.pestanas,main,.pie{padding-left:18px;padding-right:18px}
+  .pest span{display:none}
+  .p{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <p class="curso">2.º Bachillerato · Historia de España · Bloque B4</p>
+    <h1>Desamortizaciones, España rural<br>e industrialización</h1>
+    <p>Comprueba lo que has entendido del tema. Elige una opción y recibirás la corrección al instante, con la respuesta correcta y el porqué.</p>
+    <div class="datos">
+      <span><strong>30</strong> preguntas</span>
+      <span><strong>5</strong> bloques</span>
+      <span><strong>1837-1900</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="respondidas">0</b>/30 respondidas · <b id="aciertos">0</b> aciertos</p>
+    <button class="reinicio" id="reinicio">Empezar de nuevo</button>
+  </div>
+  <div class="pestanas" role="tablist" id="pestanas"></div>
+</div>
+
+<main>
+  <div id="bloques"></div>
+  <section id="resumen" aria-live="polite">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <span>de 30</span></p>
+    <p class="veredicto" id="veredicto"></p>
+    <div class="repasar" id="repasar"></div>
+    <div class="nav" style="justify-content:flex-start">
+      <button id="otraVez">Repetir el cuestionario</button>
+    </div>
+  </section>
+</main>
+
+<p class="pie">Elaborado a partir del tema T11 del Bloque B4. Colegio El Valle.</p>
+
+<script>
+const BLOQUES = [
+  {t:"La reforma agraria liberal y las desamortizaciones", r:"Reforma"},
+  {t:"Las consecuencias de las desamortizaciones", r:"Efectos"},
+  {t:"La España rural: una agricultura estancada", r:"Agricultura"},
+  {t:"La industrialización: textil catalán y siderurgia", r:"Industria"},
+  {t:"Aranceles, transportes y banca", r:"Mercado"}
+];
+
+const PREGUNTAS = [
+/* BLOQUE 1 */
+{b:0,e:"¿En qué tres medidas se basó la reforma liberal de la agricultura?",
+ o:["La creación de colonias agrícolas, el reparto de tierras a los jornaleros y la abolición de los diezmos",
+    "La abolición del régimen señorial, la supresión de los mayorazgos y las grandes desamortizaciones de Mendizábal y Madoz",
+    "La expropiación de las tierras de la nobleza, la reforma agraria y la creación del Banco de España",
+    "La protección arancelaria del trigo, la Ley de Ferrocarriles y el Concordato de 1851"],
+ ok:[1], x:"Con ellas la tierra pudo circular libremente en el mercado y se abrió paso una agricultura capitalista; la mayor parte pasó a propietarios privados individuales.",
+ tema:"las tres medidas de la reforma agraria liberal"},
+
+{b:0,e:"¿Por qué se llamaba «bienes en manos muertas» a los bienes vinculados y amortizados?",
+ o:["Porque pertenecían a personas ya fallecidas sin herederos",
+    "Porque estaban en zonas despobladas por las epidemias",
+    "Por su improductividad: no podían venderse ni circular libremente en el mercado",
+    "Porque solo podían cultivarse a mano, sin animales de tiro"],
+ ok:[2], x:"Era el sistema de tenencia heredado de la Edad Media que la reforma liberal quería eliminar.",
+ tema:"los bienes en manos muertas"},
+
+{b:0,e:"¿Qué supuso la desvinculación de los bienes de la nobleza?",
+ o:["La expropiación de sus tierras por el Estado y su venta en subasta",
+    "La entrega de sus tierras a los campesinos que las trabajaban",
+    "El paso de sus tierras a los municipios",
+    "La supresión del mayorazgo: el usufructo del primogénito se convirtió en propiedad plena, que podía dividirse y venderse, sin cambiar de dueño"],
+ ok:[3], x:"La nobleza se convirtió en propietaria libre con titularidad plena, lo que explica su adhesión a la política liberal.",
+ tema:"la desvinculación y el fin del mayorazgo"},
+
+{b:0,e:"¿Cómo se desarrolló el proceso desamortizador, igual en las dos grandes desamortizaciones?",
+ o:["El Estado expropiaba los bienes amortizados del clero y los municipios, que pasaban a ser bienes nacionales, y los vendía en pública subasta en su propio beneficio",
+    "El Estado repartía gratuitamente las tierras del clero entre los jornaleros",
+    "La Iglesia vendía voluntariamente sus tierras para pagar sus deudas",
+    "Los municipios arrendaban sus tierras comunales a la nobleza"],
+ ok:[0], x:"Los bienes dejaban de ser comunales y en manos muertas: el beneficiario de la venta era el Estado.",
+ tema:"expropiación, bienes nacionales y subasta"},
+
+{b:0,doble:true,e:"La desamortización de Mendizábal tuvo varios objetivos. Señala los dos primeros que destaca el tema.",
+ o:["Financiero: obtener ingresos para pagar la deuda pública y fondos para la Primera Guerra Carlista",
+    "Industrial: financiar la expansión del ferrocarril",
+    "Político: ampliar la base social del liberalismo con los compradores de bienes desamortizados",
+    "Educativo: dotar a los ayuntamientos de recursos para la instrucción pública"],
+ ok:[0,2], x:"Además castigaba al clero regular, que en buena parte apoyaba a los carlistas, y planteaba tímidamente crear una clase media de campesinos propietarios.",
+ tema:"los objetivos de Mendizábal"},
+
+{b:0,e:"¿En qué se diferenció la desamortización de Madoz de la de Mendizábal?",
+ o:["Se hizo durante la Década Moderada y afectó solo a la nobleza",
+    "Se limitó a los bienes del clero regular",
+    "Se aprobó en 1855, en el Bienio Progresista, con la Ley de Desamortización General; afectó sobre todo a los bienes municipales y buscó financiar la industrialización y el ferrocarril",
+    "Repartió las tierras entre los campesinos pobres y no hubo subastas"],
+ ok:[2], x:"Supuso la liquidación definitiva de la propiedad amortizada en España. Las dos se hicieron con gobiernos progresistas.",
+ tema:"la desamortización de Madoz (1855)"},
+
+/* BLOQUE 2 */
+{b:1,e:"¿Quiénes compraron la mayor parte de los bienes desamortizados?",
+ o:["Los campesinos pobres, agrupados en cooperativas",
+    "Los nobles y los burgueses urbanos adinerados",
+    "Las compañías ferroviarias francesas",
+    "El clero secular, con dinero del Concordato"],
+ ok:[1], x:"La burguesía acumuló tierras y se transformó en burguesía terrateniente, principal valedora de Isabel II.",
+ tema:"los compradores: nobles y burgueses"},
+
+{b:1,e:"¿Qué fue la llamada «nobleza romántica»?",
+ o:["Una burguesía aristocratizante que imitaba a la nobleza y buscaba su rango con matrimonios o concesiones de la reina; muy conservadora, con gran poder en el Senado (48 % en 1868)",
+    "La nobleza tradicional que se opuso a las desamortizaciones y apoyó al carlismo",
+    "Un grupo de escritores románticos que criticaban la venta de los bienes del clero",
+    "Los militares liberales que rechazaron los títulos nobiliarios"],
+ ok:[0], x:"Narváez, O'Donnell, Serrano, Ros de Olano o Salamanca son ejemplos. Careció de estatuto jurídico propio y fue puente y freno entre el Congreso y la Monarquía.",
+ tema:"la nobleza romántica y el Senado"},
+
+{b:1,e:"¿Qué efecto tuvieron las desamortizaciones sobre los campesinos pobres?",
+ o:["Se convirtieron en pequeños propietarios gracias a las subastas",
+    "Mejoraron su nivel de vida porque bajaron los alquileres",
+    "Emigraron en masa a las ciudades industriales",
+    "No pudieron pujar en las subastas, sufrieron subidas de alquileres y perdieron los bienes comunales: surgió el proletariado agrario jornalero"],
+ ok:[3], x:"La desamortización no mitigó la desigualdad social; la agravó.",
+ tema:"el proletariado agrario jornalero"},
+
+{b:1,doble:true,e:"En las masas populares aparecieron dos grupos distintos, reflejo de una España económicamente dual. Señálalos.",
+ o:["Un proletariado jornalero vinculado a la izquierda",
+    "Una clase media agraria de campesinos propietarios, defensora del liberalismo",
+    "Campesinos del País Vasco, Cataluña y el Maestrazgo que se hicieron antiliberales (carlistas), perjudicados por las reformas",
+    "Obreros industriales organizados en sindicatos católicos"],
+ ok:[0,2], x:"La clase media agraria fue solo un objetivo muy tímido de Mendizábal que no llegó a cumplirse.",
+ tema:"la España dual: jornaleros ↔ campesinos carlistas"},
+
+{b:1,e:"¿Cómo afectó la desamortización a la Iglesia y qué solución se dio en 1851?",
+ o:["La Iglesia recuperó todos sus bienes con el Concordato de 1851",
+    "Vio desmanteladas las bases económicas de su poder; en el Concordato de 1851 el Estado se comprometió a no hacer más desamortizaciones y a mantener al clero",
+    "La Iglesia rompió relaciones con el Estado hasta la Restauración",
+    "Se le prohibió poseer cualquier tipo de bien desde 1851"],
+ ok:[1], x:"A cambio de la expropiación, el Estado asumió subvencionar al clero; el acuerdo se firmó con Roma en el reinado efectivo de Isabel II.",
+ tema:"la Iglesia y el Concordato de 1851"},
+
+{b:1,e:"¿Qué resultados tuvo la desamortización de Madoz?",
+ o:["Resolvió definitivamente el problema de la deuda pública",
+    "Creó una amplia clase de pequeños propietarios en Castilla",
+    "Arruinó a los ayuntamientos, encargados entre otras cosas de la instrucción pública, no resolvió la deuda y perjudicó a los vecinos pobres, privados del uso libre de las tierras comunales",
+    "Devolvió a la Iglesia los bienes vendidos por Mendizábal"],
+ ok:[2], x:"Ninguna de las dos desamortizaciones solucionó el problema de la deuda pública.",
+ tema:"las consecuencias de la desamortización de Madoz"},
+
+/* BLOQUE 3 */
+{b:2,e:"¿Qué datos muestran la supremacía de la agricultura en la economía española del siglo XIX?",
+ o:["Ocupaba a las dos terceras partes de la población activa a finales de siglo, suponía más del 50 % de la renta nacional y la mayor parte de las exportaciones",
+    "Ocupaba al 30 % de la población activa y suponía el 20 % de la renta",
+    "Ocupaba a la mitad de la población activa, pero apenas exportaba",
+    "Suponía el 90 % de la renta nacional y casi todas las importaciones"],
+ ok:[0], x:"España fue un país mayoritariamente agrario hasta el desarrollismo de los años sesenta del siglo XX.",
+ tema:"la supremacía de la agricultura"},
+
+{b:2,e:"¿En qué cultivos se basaba la agricultura española?",
+ o:["En el algodón, el azúcar y el tabaco",
+    "En la patata y el maíz, introducidos desde América",
+    "En los productos de huerta destinados a la exportación",
+    "En los cereales (sobre todo trigo), la vid y el olivo: el 90 % de la tierra cultivable y el 80 % del valor de la producción agrícola a finales de siglo"],
+ ok:[3], x:"Es la tríada mediterránea tradicional, con predominio del cereal.",
+ tema:"cereal, vid y olivo"},
+
+{b:2,e:"Las desamortizaciones pusieron en cultivo grandes extensiones nuevas. ¿Por qué no hubo revolución agrícola?",
+ o:["Porque las nuevas tierras se dedicaron a pastos para la Mesta",
+    "Porque la producción creció muy poco: los rendimientos seguían muy por debajo de la media europea y el trigo apenas superó el crecimiento de la población",
+    "Porque la población disminuyó y no hacía falta producir más",
+    "Porque el Estado prohibió exportar productos agrícolas"],
+ ok:[1], x:"Eso explica la frecuencia de las crisis de subsistencia. En el gráfico del tema, España tiene el rendimiento de trigo más bajo de Europa hacia 1900.",
+ tema:"los bajos rendimientos agrícolas"},
+
+{b:2,e:"¿Qué es un arancel y qué efecto tuvo la protección arancelaria del trigo?",
+ o:["Un impuesto sobre los productos importados que los encarece; protegió un sector cerealista arcaico y estancado, rentable sin competencia pese a sus bajos rendimientos",
+    "Una subvención a la exportación; hizo muy competitivo el trigo español en Europa",
+    "Un impuesto sobre la tierra; obligó a modernizar la agricultura",
+    "Un tratado comercial con Francia; abrió el mercado francés al trigo castellano"],
+ ok:[0], x:"Al no tener competencia, los productores no necesitaban mejorar rendimientos y seguían usando excesiva mano de obra.",
+ tema:"el proteccionismo del trigo"},
+
+{b:2,e:"En Europa la revolución agrícola precedió a la industrial. ¿Por qué su ausencia frenó la industrialización española?",
+ o:["Porque los campesinos invirtieron sus ahorros en el ferrocarril en lugar de en la tierra",
+    "Porque el exceso de producción agrícola hundió los precios industriales",
+    "Porque los excedentes agrícolas fueron insuficientes, la demanda campesina de bienes industriales fue muy reducida y el trasvase de población del campo a la industria fue insignificante",
+    "Porque la emigración a América dejó sin trabajadores a las fábricas"],
+ ok:[2], x:"No hubo presión demográfica sobre el campo ni una industria que demandara mano de obra: el estancamiento agrario fue una causa del atraso económico.",
+ tema:"por qué el atraso agrario frenó la industria"},
+
+{b:2,e:"¿Cuáles son los rasgos del sistema capitalista que buscaba la revolución industrial?",
+ o:["Economía basada en la tierra, gremios y control de precios por el Estado",
+    "Autarquía, monopolios estatales y prohibición del comercio exterior",
+    "Industria y comercio como fuentes de riqueza, aplicación de innovaciones técnicas (máquina de vapor) y libertad de producción, comercio y precios según la oferta y la demanda",
+    "Reparto igualitario de la tierra y planificación de la producción"],
+ ok:[2], x:"Supone eliminar el sistema gremial y la intervención del Estado propios del Antiguo Régimen.",
+ tema:"los rasgos del sistema capitalista"},
+
+/* BLOQUE 4 */
+{b:3,e:"¿Dónde y cómo se inició la industrialización del siglo XIX?",
+ o:["En el País Vasco, con capital británico y grandes empresas siderúrgicas",
+    "En Madrid, con capital del Estado y fábricas de armas",
+    "En Asturias, en torno a la minería del carbón",
+    "En Cataluña, con capital autóctono, predominio de la empresa media y en el sector del algodón"],
+ ok:[3], x:"Ya a mediados del XVIII había manufactura de «indianas»; hacia 1780 llegó la spinning jenny inglesa y en 1802 se prohibió importar algodón hilado.",
+ tema:"el inicio de la industria algodonera catalana"},
+
+{b:3,e:"¿Cuál de estas NO fue una razón de la prosperidad algodonera catalana según el tema?",
+ o:["La posición de ventaja de partida, por el despegue del XVIII",
+    "La abundancia de buen carbón mineral en Cataluña",
+    "La iniciativa empresarial de la burguesía catalana",
+    "La protección arancelaria, que le permitió orientarse al mercado nacional tras perder el americano"],
+ ok:[1], x:"La falta de buen carbón fue precisamente un problema de la siderurgia, no del algodón.",
+ tema:"las tres razones de la prosperidad algodonera"},
+
+{b:3,e:"¿Qué acontecimiento exterior interrumpió el crecimiento del textil catalán?",
+ o:["La guerra de Cuba de 1895",
+    "La Guerra de Secesión de EE. UU. (1861-1865), que dificultó el aprovisionamiento de algodón americano",
+    "La revolución de 1848 en Francia",
+    "La Primera Guerra Mundial"],
+ ok:[1], x:"Desde 1874 se abrió otra fase expansiva con la mecanización del tejido, pero el algodón no arrastró al conjunto de la economía.",
+ tema:"la Guerra de Secesión y el algodón"},
+
+{b:3,e:"Ordena las tres etapas de la localización de la siderurgia española.",
+ o:["Vizcaína → asturiana → andaluza",
+    "Asturiana → andaluza → vizcaína",
+    "Andaluza (Málaga) → asturiana (Mieres y Langreo) → vizcaína",
+    "Catalana → andaluza → vizcaína"],
+ ok:[2], x:"La localización cambió por la falta de buen carbón y de demanda suficiente.",
+ tema:"las tres etapas de la siderurgia"},
+
+{b:3,doble:true,e:"¿Por qué fracasaron las etapas andaluza y asturiana de la siderurgia? Señala las dos causas.",
+ o:["En Málaga se usaba carbón vegetal, mucho más caro, por falta de carbón mineral",
+    "Las guerras carlistas destruyeron los altos hornos asturianos",
+    "Los obreros andaluces se negaron a trabajar en los altos hornos",
+    "El carbón asturiano tenía poco poder calorífico"],
+ ok:[0,3], x:"La etapa andaluza había surgido precisamente porque las guerras carlistas impedían explotar la minería del norte.",
+ tema:"el fracaso de Málaga y Asturias"},
+
+{b:3,e:"¿Qué explica la consolidación de la siderurgia en Vizcaya?",
+ o:["Sus minas de hierro, exportado sobre todo a Inglaterra, y la llegada desde 1876 de carbón galés más barato como contrapartida; en 1902 se fundaron los Altos Hornos de Vizcaya",
+    "El descubrimiento de grandes minas de carbón de alta calidad en Bilbao",
+    "Las subvenciones del Estado durante el Sexenio",
+    "La llegada de capital catalán procedente del algodón"],
+ ok:[0], x:"Hierro vasco hacia Inglaterra y carbón galés de vuelta: un intercambio que abarató la producción.",
+ tema:"la etapa vizcaína"},
+
+/* BLOQUE 5 */
+{b:4,e:"¿Qué factores explican el fracaso de la revolución industrial en España?",
+ o:["El exceso de inversión en industria y el abandono de la agricultura",
+    "La competencia de las colonias americanas",
+    "La falta de mano de obra por la emigración a América",
+    "Manufacturas tradicionales de escasa capacidad, falta de un mercado nacional unificado y escasez de capitales, invertidos en tierras desamortizadas: predominio del capital extranjero (salvo en Cataluña)"],
+ ok:[3], x:"El resultado: focos periféricos (textil catalán y siderurgia vasca) poco competitivos, que obligaron al Estado a aplicar el proteccionismo.",
+ tema:"las causas del fracaso industrial"},
+
+{b:4,e:"¿Qué caracterizó al Arancel de Figuerola (1869)?",
+ o:["Prohibió la importación de más de 600 artículos",
+    "Fue relativamente librecambista: eliminó la prohibición de importar y proyectó rebajar gradualmente los aranceles entre 1875 y 1881",
+    "Inició un fuerte proteccionismo que duró hasta 1960",
+    "Suprimió todos los impuestos sobre el comercio exterior"],
+ ok:[1], x:"Lo elaboró el ministro de Hacienda tras La Gloriosa. Con la Restauración (1875) se volvió al proteccionismo.",
+ tema:"el arancel librecambista de Figuerola"},
+
+{b:4,e:"¿Cuál es la secuencia correcta de la política arancelaria del siglo XIX?",
+ o:["Arancel de 1891 librecambista → Figuerola proteccionista → arancel de 1826",
+    "Librecambismo en 1826 → proteccionismo en 1869 → librecambismo en 1891",
+    "Fuerte proteccionismo (1826) → reducción con los aranceles de 1841 y 1849 → Figuerola (1869) → vuelta al proteccionismo, que culmina en el arancel de 1891",
+    "Figuerola (1826) → arancel de 1841 → arancel de 1891 librecambista"],
+ ok:[2], x:"Los artículos prohibidos bajaron de más de 600 (1826) a 84 (1841) y 13 (1849).",
+ tema:"las etapas de la política arancelaria"},
+
+{b:4,doble:true,e:"El ferrocarril llegó con casi treinta años de retraso. Señala dos rasgos de su construcción.",
+ o:["Comenzó en 1848 con la línea Barcelona-Mataró",
+    "Lo construyeron compañías y capitales sobre todo franceses, favorecidos por la Ley de Ferrocarriles de 1855 (subvenciones y libre entrada de hierro)",
+    "Fue el gran motor de la siderurgia española, que fabricó todos los raíles",
+    "Alcanzó pronto una densidad mayor que la de Europa Occidental"],
+ ok:[0,1], x:"Por la libre importación de hierro, el ferrocarril no arrastró a la siderurgia; sí favoreció, con la supresión de aduanas interiores, el comercio interior.",
+ tema:"el ferrocarril y la Ley de 1855"},
+
+{b:4,e:"¿Cómo se modernizó el sistema monetario?",
+ o:["Con la adopción del real de vellón como moneda única en 1830",
+    "Con la creación del Banco de San Carlos en 1782",
+    "Con la circulación de las monedas francesas tras la Ley de Ferrocarriles",
+    "Con una sola unidad monetaria basada en el sistema decimal, la peseta, conseguida en 1868 tras varios intentos"],
+ ok:[3], x:"Hasta los años 30 circulaban monedas de distintas épocas y regiones, sin sistema decimal, lo que dificultaba el comercio.",
+ tema:"la peseta (1868)"},
+
+{b:4,e:"¿Cómo nació el Banco de España?",
+ o:["De la fusión en 1847 del Banco Español de San Fernando y el Banco de Isabel II, que en 1856 pasó a llamarse Banco de España",
+    "De la transformación del Banco de Barcelona tras la crisis de 1866",
+    "De los capitales repatriados de Cuba en 1898",
+    "Directamente del Banco Nacional de San Carlos en 1782"],
+ ok:[0], x:"La rivalidad entre ambos bancos casi los llevó a la quiebra. Tras 1898, los capitales repatriados impulsaron bancos como el Hispano Americano (1900).",
+ tema:"el origen del Banco de España"}
+];
+
+const LETRAS = ['a','b','c','d'];
+const estado = PREGUNTAS.map(() => ({resuelta:false, acierto:false, marcadas:[]}));
+
+const elPest = document.getElementById('pestanas');
+const elBloques = document.getElementById('bloques');
+
+/* ── Construcción ── */
+BLOQUES.forEach((bl, i) => {
+  const t = document.createElement('button');
+  t.className = 'pest'; t.type = 'button'; t.setAttribute('role','tab');
+  t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  t.innerHTML = '<b>' + (i+1) + '</b><span>' + bl.r + '</span>';
+  t.addEventListener('click', () => irA(i));
+  elPest.appendChild(t);
+
+  const sec = document.createElement('section');
+  sec.className = 'bloque'; sec.hidden = i !== 0;
+  sec.innerHTML = '<div class="bloque-cab"><p class="n">Bloque ' + (i+1) + ' de 5</p><h2>' + bl.t + '</h2></div>';
+  elBloques.appendChild(sec);
+});
+
+PREGUNTAS.forEach((p, idx) => {
+  const sec = elBloques.children[p.b];
+  const card = document.createElement('article');
+  card.className = 'p'; card.id = 'p' + idx;
+
+  const cab = document.createElement('div');
+  cab.className = 'p-cab';
+  cab.innerHTML = '<span class="p-num">' + (idx+1) + '</span><p class="enun">' + p.e + '</p>';
+  card.appendChild(cab);
+
+  if (p.doble) {
+    const av = document.createElement('p');
+    av.className = 'aviso'; av.textContent = 'Doble respuesta: marca las dos opciones';
+    card.appendChild(av);
+  }
+
+  const ops = document.createElement('div');
+  ops.className = 'ops';
+  p.o.forEach((texto, j) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op';
+    b.innerHTML = '<span class="letra">' + LETRAS[j] + '</span><span>' + texto + '</span>';
+    b.addEventListener('click', () => elegir(idx, j));
+    ops.appendChild(b);
+  });
+  card.appendChild(ops);
+
+  if (p.doble) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'comprobar'; btn.textContent = 'Comprobar respuesta';
+    btn.disabled = true;
+    btn.addEventListener('click', () => corregir(idx));
+    card.appendChild(btn);
+  }
+
+  const r = document.createElement('div');
+  r.className = 'retro'; r.hidden = true;
+  card.appendChild(r);
+  sec.appendChild(card);
+});
+
+BLOQUES.forEach((bl, i) => {
+  const sec = elBloques.children[i];
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  const atras = document.createElement('button');
+  atras.type = 'button'; atras.textContent = 'Bloque anterior';
+  atras.hidden = i === 0;
+  atras.addEventListener('click', () => irA(i-1));
+  const alante = document.createElement('button');
+  alante.type = 'button'; alante.className = 'avanzar';
+  alante.textContent = i === BLOQUES.length - 1 ? 'Ver resultado' : 'Siguiente bloque';
+  alante.addEventListener('click', () => i === BLOQUES.length - 1 ? verResultado() : irA(i+1));
+  nav.appendChild(atras); nav.appendChild(alante);
+  sec.appendChild(nav);
+});
+
+/* ── Interacción ── */
+function elegir(idx, j) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  if (!p.doble) {
+    e.marcadas = [j];
+    corregir(idx);
+    return;
+  }
+  const pos = e.marcadas.indexOf(j);
+  if (pos >= 0) e.marcadas.splice(pos, 1);
+  else if (e.marcadas.length < 2) e.marcadas.push(j);
+  botones.forEach((b, k) => b.classList.toggle('marcada', e.marcadas.indexOf(k) >= 0));
+  card.querySelector('.comprobar').disabled = e.marcadas.length !== 2;
+}
+
+function corregir(idx) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  const acierto = e.marcadas.length === p.ok.length && p.ok.every(k => e.marcadas.indexOf(k) >= 0);
+  e.resuelta = true; e.acierto = acierto;
+
+  botones.forEach((b, k) => {
+    b.classList.remove('marcada');
+    b.classList.add('bloqueada');
+    b.disabled = true;
+    if (p.ok.indexOf(k) >= 0) b.classList.add('ok');
+    else if (e.marcadas.indexOf(k) >= 0) b.classList.add('mal');
+  });
+  if (p.doble) card.querySelector('.comprobar').remove();
+
+  const r = card.querySelector('.retro');
+  const correctas = p.ok.map(k => LETRAS[k]).join(' y ');
+  r.hidden = false;
+  r.className = 'retro ' + (acierto ? 'ok' : 'mal');
+  r.innerHTML = '<b>' + (acierto ? 'Correcto.' : 'No es la respuesta.') + '</b>' +
+                (acierto ? '' : 'La ' + (p.ok.length > 1 ? 'respuesta correcta son las opciones ' : 'respuesta correcta es la opción ') + correctas + '. ') + p.x;
+
+  actualizar();
+}
+
+function actualizar() {
+  const hechas = estado.filter(e => e.resuelta).length;
+  const bien = estado.filter(e => e.acierto).length;
+  document.getElementById('respondidas').textContent = hechas;
+  document.getElementById('aciertos').textContent = bien;
+  document.getElementById('relleno').style.width = (hechas / PREGUNTAS.length * 100) + '%';
+  BLOQUES.forEach((bl, i) => {
+    const total = PREGUNTAS.filter(p => p.b === i).length;
+    const listas = PREGUNTAS.filter((p, k) => p.b === i && estado[k].resuelta).length;
+    elPest.children[i].classList.toggle('hecho', listas === total);
+  });
+}
+
+function irA(i) {
+  Array.from(elBloques.children).forEach((s, k) => { s.hidden = k !== i; });
+  Array.from(elPest.children).forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  document.getElementById('resumen').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function verResultado() {
+  const bien = estado.filter(e => e.acierto).length;
+  const sin = estado.filter(e => !e.resuelta).length;
+  document.getElementById('nAciertos').textContent = bien;
+
+  let msg;
+  if (bien >= 28) msg = 'Dominas el tema. Estás en condiciones de desarrollarlo por escrito en el examen.';
+  else if (bien >= 23) msg = 'Muy buen nivel. Solo te faltan matices de detalle.';
+  else if (bien >= 19) msg = 'Comprensión sólida, pero conviene repasar los puntos fallados antes de redactar el tema.';
+  else if (bien >= 13) msg = 'Base aceptable: necesitas una segunda lectura del tema, sobre todo de las consecuencias de las desamortizaciones y de las causas del atraso industrial.';
+  else msg = 'Vuelve al tema con calma antes de repetir el cuestionario: falta asentar los hechos básicos.';
+  if (sin > 0) msg += ' Te quedan ' + sin + ' preguntas sin responder.';
+  document.getElementById('veredicto').textContent = msg;
+
+  const fallos = PREGUNTAS.filter((p, i) => estado[i].resuelta && !estado[i].acierto).map(p => p.tema);
+  const caja = document.getElementById('repasar');
+  if (fallos.length === 0 && sin === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">No has fallado ninguna pregunta: el tema está asentado.</p>';
+  } else if (fallos.length === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">De momento no has fallado nada. Termina las preguntas pendientes para tener el resultado completo.</p>';
+  } else {
+    caja.innerHTML = '<h3>Conviene repasar</h3><ul>' + fallos.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  }
+
+  Array.from(elBloques.children).forEach(s => { s.hidden = true; });
+  document.getElementById('resumen').classList.add('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('otraVez').addEventListener('click', reiniciar);
+document.getElementById('reinicio').addEventListener('click', reiniciar);
+
+function reiniciar() {
+  location.reload();
+}
+
+actualizar();
+</script>
+</body>
+</html>

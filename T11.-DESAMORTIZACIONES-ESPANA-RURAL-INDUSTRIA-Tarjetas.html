@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjetas didácticas · Desamortizaciones, España rural e industria</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --vellum:    #e9e0cb;
+    --vellum-dk: #ddd1b4;
+    --ink:       #2a2118;
+    --ink-soft:  #5a4d3a;
+    --gold:      #a8842c;
+    --gold-lt:   #c9a64e;
+    --porphyry:  #7d2e3a;
+    --porphyry-dk:#5f1f29;
+    --verdigris: #3f6b5c;
+    --line:      rgba(42,33,24,.18);
+    --shadow:    rgba(42,33,24,.28);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+
+  body{
+    font-family:'Spectral',Georgia,serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(168,132,44,.10), transparent 45%),
+      radial-gradient(circle at 85% 90%, rgba(125,46,58,.10), transparent 45%),
+      var(--vellum);
+    background-attachment:fixed;
+    min-height:100vh;
+    padding:2rem 1.25rem 4rem;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    mix-blend-mode:multiply;
+  }
+
+  .wrap{max-width:760px;margin:0 auto;position:relative;z-index:1;}
+
+  /* ---------- Cabecera ---------- */
+  header{text-align:center;margin-bottom:1.6rem;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--porphyry);margin-bottom:.7rem;
+  }
+  h1{
+    font-family:'Cinzel',serif;font-weight:700;
+    font-size:clamp(1.7rem,5.5vw,2.7rem);
+    line-height:1.05;color:var(--ink);
+    letter-spacing:.01em;
+  }
+  h1 .crown{display:block;color:var(--gold);font-size:1.4rem;margin-bottom:.3rem;}
+  .sub{
+    margin-top:.6rem;color:var(--ink-soft);font-style:italic;
+    font-size:.95rem;
+  }
+  .rule{
+    width:140px;height:2px;margin:1.1rem auto 0;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  }
+
+  /* ---------- Barra de control ---------- */
+  .controls{
+    display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;
+    margin:1.6rem 0 1.2rem;
+  }
+  .btn{
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+    letter-spacing:.12em;text-transform:uppercase;
+    padding:.6rem 1rem;border:1.5px solid var(--ink);
+    background:transparent;color:var(--ink);cursor:pointer;
+    border-radius:2px;transition:all .18s ease;
+  }
+  .btn:hover{background:var(--ink);color:var(--vellum);}
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px;}
+  .btn.primary{background:var(--porphyry);border-color:var(--porphyry);color:var(--vellum);}
+  .btn.primary:hover{background:var(--porphyry-dk);border-color:var(--porphyry-dk);}
+
+  /* ---------- Progreso ---------- */
+  .meta{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'IBM Plex Mono',monospace;font-size:.72rem;
+    color:var(--ink-soft);letter-spacing:.08em;margin-bottom:.7rem;
+    padding:0 .2rem;
+  }
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:.62rem;
+    letter-spacing:.16em;text-transform:uppercase;
+    padding:.25rem .55rem;border-radius:2px;
+    color:var(--vellum);background:var(--verdigris);
+  }
+  .tag.fecha{background:var(--gold);}
+  .tag.causa{background:var(--porphyry);}
+  .tag.concepto{background:var(--verdigris);}
+  .tag.institucion{background:#4a5a78;}
+
+  /* ---------- Tarjeta ---------- */
+  .stage{perspective:1600px;margin-bottom:1.2rem;}
+  .card{
+    position:relative;width:100%;min-height:340px;
+    transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.1,.2,1);
+    cursor:pointer;
+  }
+  .card.flipped{transform:rotateY(180deg);}
+  .face{
+    position:absolute;inset:0;backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    border-radius:6px;padding:2.2rem 2rem;
+    display:flex;flex-direction:column;
+    box-shadow:0 18px 38px -16px var(--shadow), 0 0 0 1px var(--line);
+    overflow:auto;
+  }
+  .face::after{
+    content:"";position:absolute;inset:.55rem;border:1px solid var(--line);
+    border-radius:3px;pointer-events:none;
+  }
+  .front{
+    background:linear-gradient(160deg,var(--vellum) 0%,var(--vellum-dk) 100%);
+  }
+  .back{
+    background:linear-gradient(160deg,#2f2519 0%,#241c12 100%);
+    color:var(--vellum);transform:rotateY(180deg);
+  }
+  .back::after{border-color:rgba(201,166,78,.3);}
+
+  .corner{
+    position:absolute;top:1.1rem;right:1.3rem;
+    font-family:'Cinzel',serif;font-size:.85rem;font-weight:600;
+    color:var(--gold);letter-spacing:.05em;z-index:2;
+  }
+  .card-label{
+    font-family:'IBM Plex Mono',monospace;font-size:.65rem;
+    letter-spacing:.2em;text-transform:uppercase;
+    color:var(--porphyry);margin-bottom:1.1rem;
+  }
+  .back .card-label{color:var(--gold);}
+  .q{
+    font-family:'Cinzel',serif;font-weight:600;
+    font-size:clamp(1.25rem,3.6vw,1.7rem);line-height:1.3;
+    margin:auto 0;
+  }
+  .a{
+    font-size:clamp(1rem,2.6vw,1.15rem);line-height:1.6;
+    margin:auto 0;
+  }
+  .a strong{color:var(--gold-lt);font-weight:600;}
+  .hint-flip{
+    position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;
+    font-family:'IBM Plex Mono',monospace;font-size:.62rem;
+    letter-spacing:.16em;text-transform:uppercase;opacity:.5;
+  }
+
+  /* ---------- Autoevaluación ---------- */
+  .judge{
+    display:flex;gap:.8rem;justify-content:center;margin-bottom:1rem;
+    opacity:0;pointer-events:none;transition:opacity .3s ease;
+  }
+  .judge.show{opacity:1;pointer-events:auto;}
+  .judge button{
+    flex:1;max-width:200px;font-family:'IBM Plex Mono',monospace;
+    font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:.8rem;border-radius:3px;cursor:pointer;border:1.5px solid;
+    transition:all .18s ease;
+  }
+  .know{background:transparent;border-color:var(--verdigris);color:var(--verdigris);}
+  .know:hover{background:var(--verdigris);color:var(--vellum);}
+  .dont{background:transparent;border-color:var(--porphyry);color:var(--porphyry);}
+  .dont:hover{background:var(--porphyry);color:var(--vellum);}
+
+  /* ---------- Navegación ---------- */
+  .nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .nav button{
+    font-family:'Cinzel',serif;font-size:1rem;font-weight:600;
+    background:transparent;border:none;color:var(--ink);cursor:pointer;
+    padding:.5rem .8rem;border-radius:3px;transition:background .15s;
+  }
+  .nav button:hover:not(:disabled){background:rgba(42,33,24,.08);}
+  .nav button:disabled{opacity:.25;cursor:default;}
+  .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:60%;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .2s;}
+  .dot.active{background:var(--porphyry);transform:scale(1.5);}
+  .dot.known{background:var(--verdigris);}
+  .dot.unknown{background:var(--gold);}
+
+  /* ---------- Resumen ---------- */
+  .summary{
+    background:linear-gradient(160deg,#2f2519,#241c12);color:var(--vellum);
+    border-radius:6px;padding:2.4rem 2rem;text-align:center;
+    box-shadow:0 18px 38px -16px var(--shadow);display:none;
+  }
+  .summary h2{font-family:'Cinzel',serif;color:var(--gold);font-size:1.6rem;margin-bottom:1.2rem;}
+  .score{display:flex;justify-content:center;gap:2.5rem;margin:1.5rem 0;}
+  .score div{font-family:'IBM Plex Mono',monospace;}
+  .score .n{font-size:2.4rem;font-family:'Cinzel',serif;display:block;}
+  .score .ok .n{color:#7fb89e;}
+  .score .ko .n{color:var(--gold-lt);}
+  .score span.lbl{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7;}
+  .summary p{font-style:italic;opacity:.85;margin-bottom:1.6rem;line-height:1.5;}
+
+  footer{text-align:center;margin-top:2.5rem;font-family:'IBM Plex Mono',monospace;
+    font-size:.62rem;letter-spacing:.14em;color:var(--ink-soft);opacity:.7;text-transform:uppercase;}
+
+  @media(max-width:480px){
+    .face{padding:1.8rem 1.4rem;}
+    .dots{display:none;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .card{transition:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Historia de España · 2.º Bachillerato</div>
+    <h1><span class="crown">✦</span>Desamortizaciones y España rural.<br>Industria, comercio y comunicaciones</h1>
+    <div class="sub">Bloque B · B4.2 · Tarjetas de repaso para la PAU</div>
+    <div class="rule"></div>
+  </header>
+
+  <div class="controls">
+    <button class="btn primary" id="shuffle">↻ Barajar</button>
+    <button class="btn" id="restart">Reiniciar repaso</button>
+    <button class="btn" id="onlyFails" disabled>Repasar fallos</button>
+  </div>
+
+  <div class="meta">
+    <span id="counter">Tarjeta 1 / 45</span>
+    <span class="tag" id="typeTag">Concepto</span>
+  </div>
+
+  <div class="stage">
+    <div class="card" id="card">
+      <div class="face front">
+        <span class="corner" id="cornerFront"></span>
+        <div class="card-label">Pregunta</div>
+        <div class="q" id="question"></div>
+        <div class="hint-flip">Toca para ver la respuesta</div>
+      </div>
+      <div class="face back">
+        <span class="corner" id="cornerBack"></span>
+        <div class="card-label">Respuesta</div>
+        <div class="a" id="answer"></div>
+        <div class="hint-flip">Toca para volver</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="judge" id="judge">
+    <button class="know" id="know">✓ Lo sé</button>
+    <button class="dont" id="dont">✗ No lo sé</button>
+  </div>
+
+  <div class="nav">
+    <button id="prev">‹ Anterior</button>
+    <div class="dots" id="dots"></div>
+    <button id="next">Siguiente ›</button>
+  </div>
+
+  <div class="summary" id="summary">
+    <h2>Repaso completado</h2>
+    <div class="score">
+      <div class="ok"><span class="n" id="okN">0</span><span class="lbl">Las sé</span></div>
+      <div class="ko"><span class="n" id="koN">0</span><span class="lbl">A repasar</span></div>
+    </div>
+    <p id="verdict"></p>
+    <button class="btn primary" id="reviewFails">Repasar las que fallé</button>
+    <button class="btn" id="restart2">Empezar de nuevo</button>
+  </div>
+
+  <footer>Colegios El Valle · B4.2 — Bloque B</footer>
+</div>
+
+<script>
+const CARDS = [
+  {t:"concepto", ti:"Reforma agraria liberal", q:"¿Qué tres medidas liberalizaron la propiedad de la tierra?",
+   a:"<strong>1)</strong> La <strong>abolición del régimen señorial</strong>.<br><strong>2)</strong> La <strong>supresión de los mayorazgos</strong>.<br><strong>3)</strong> Las grandes <strong>desamortizaciones</strong> de <strong>Mendizábal</strong> y <strong>Madoz</strong>."},
+
+  {t:"causa", ti:"Reforma agraria liberal", q:"¿Qué se consiguió con la reforma agraria liberal?",
+   a:"Que la tierra <strong>circulara libremente en el mercado</strong> y se eliminaran los frenos a una <strong>agricultura capitalista</strong> dirigida al mercado. La mayor parte de la tierra pasó a <strong>propietarios privados individuales</strong>."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Qué eran los <em>bienes en manos muertas</em>?",
+   a:"Las tierras heredadas del sistema medieval que <strong>no podían venderse</strong> y por eso eran <strong>improductivas</strong>. Eran de dos tipos: <strong>bienes vinculados</strong> (de la nobleza) y <strong>bienes amortizados</strong> (del clero y los municipios)."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Qué fue la <em>desvinculación</em>?",
+   a:"La <strong>supresión del mayorazgo</strong> en los bienes de la <strong>nobleza</strong>: el <strong>usufructo</strong> del primogénito se sustituye por la <strong>propiedad plena</strong>, y las tierras pueden <strong>dividirse y venderse</strong>."},
+
+  {t:"causa", ti:"Desvinculación", q:"¿Por qué la desvinculación atrajo a la nobleza hacia el liberalismo?",
+   a:"Porque <strong>no cambió el dueño</strong> de las tierras: los nobles se convirtieron en <strong>propietarios libres</strong>, con titularidad plena sobre sus bienes. Ganaban con la reforma → <strong>adhesión de la antigua nobleza a la política liberal</strong>."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Qué eran los <em>bienes amortizados</em>?",
+   a:"Bienes de titularidad <strong>comunal</strong>: las posesiones del <strong>clero</strong> y de los <strong>municipios</strong>."},
+
+  {t:"institucion", ti:"Desamortización", q:"¿En qué consistió el proceso desamortizador?",
+   a:"El <strong>Estado expropiaba</strong> los bienes amortizados, que pasaban a ser <strong>bienes nacionales</strong>, y después los <strong>vendía en pública subasta</strong>. El beneficiario era el <strong>Estado</strong>."},
+
+  {t:"fecha", ti:"Desamortización", q:"¿Cuándo se hicieron las dos grandes desamortizaciones y bajo qué gobiernos?",
+   a:"Ambas bajo <strong>gobiernos progresistas</strong>:<br><strong>Mendizábal</strong>, ministro de Hacienda, durante la <strong>Regencia de M.ª Cristina</strong> (1836-1837).<br><strong>Madoz</strong>, durante el <strong>Bienio Progresista</strong> (<strong>1855</strong>)."},
+
+  {t:"causa", ti:"Mendizábal", q:"¿Cuál fue el objetivo principal de la desamortización de Mendizábal?",
+   a:"<strong>Financiero</strong>: conseguir ingresos para <strong>pagar la deuda pública</strong> y fondos para la <strong>Primera Guerra Carlista</strong> (iniciada en <strong>1833</strong>)."},
+
+  {t:"causa", ti:"Mendizábal", q:"¿Qué otros objetivos tenía la desamortización de Mendizábal?",
+   a:"<strong>Político</strong>: ampliar la <strong>base social del liberalismo</strong> con los compradores.<br><strong>Castigo</strong> al <strong>clero regular</strong>, que apoyaba a los carlistas.<br><strong>Social</strong>, muy tímido: crear una <strong>clase media agraria</strong> de campesinos propietarios."},
+
+  {t:"causa", ti:"Mendizábal", q:"¿Quiénes compraron las tierras y qué grupo social surgió?",
+   a:"Sobre todo <strong>nobles y burgueses urbanos adinerados</strong>. La burguesía acumuló tierras y se convirtió en <strong>burguesía terrateniente</strong>, la principal valedora de <strong>Isabel II</strong>."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Qué fue la <em>nobleza romántica</em>?",
+   a:"Una <strong>burguesía aristocratizante</strong> que imitaba a la nobleza y obtuvo títulos por <strong>matrimonios mixtos</strong> o concesiones de la reina (<strong>Narváez, O'Donnell, Serrano, Ros de Olano, Salamanca</strong>). Era <strong>muy conservadora</strong> y apoyó claramente al liberalismo."},
+
+  {t:"institucion", ti:"Nobleza romántica", q:"¿Qué poder tenía esta nueva élite y desde qué institución lo ejercía?",
+   a:"Desde el <strong>Senado</strong>, como <strong>puente y freno</strong> entre el Congreso y la Monarquía. Sin estatuto jurídico propio, tenía gran poder económico e influencia política: en <strong>1868</strong> era el <strong>48 %</strong> del Senado."},
+
+  {t:"causa", ti:"Mendizábal", q:"¿Cómo afectó la desamortización a los campesinos pobres?",
+   a:"<strong>No pudieron pujar</strong> en las subastas. Los nuevos propietarios <strong>subieron los alquileres</strong> y perdieron los <strong>bienes comunales</strong> → aparición del <strong>proletario agrario jornalero</strong>."},
+
+  {t:"causa", ti:"Consecuencias", q:"¿Qué <em>dos grupos</em> populares surgieron de esta España dual?",
+   a:"El <strong>proletariado jornalero</strong>, vinculado a la <strong>izquierda</strong> ↔ campesinos del <strong>País Vasco, Cataluña y el Maestrazgo</strong> que, perjudicados por las reformas, se hicieron <strong>antiliberales (carlistas)</strong>."},
+
+  {t:"fecha", ti:"Iglesia", q:"¿Qué consecuencias tuvo la desamortización para la Iglesia?",
+   a:"Perdió las <strong>bases económicas de su poder</strong>. A cambio, el Estado se comprometió a mantener al clero: en el <strong>Concordato de 1851</strong> prometió <strong>no hacer más desamortizaciones</strong> y sostenerlo económicamente."},
+
+  {t:"concepto", ti:"Balance", q:"¿Cumplió la desamortización de Mendizábal su objetivo principal?",
+   a:"No: <strong>no solucionó el problema de la deuda pública</strong>, ni sirvió para reducir la <strong>desigualdad social</strong>."},
+
+  {t:"fecha", ti:"Madoz", q:"¿Qué fue la <em>Ley de Desamortización General</em> de Madoz?",
+   a:"Ley de <strong>1855</strong>, en el <strong>Bienio Progresista</strong>, que puso en venta <strong>todos los bienes de propiedad colectiva</strong>: los <strong>municipales</strong> de uso comunal y los eclesiásticos que quedaban. Fue la <strong>liquidación definitiva</strong> de la propiedad amortizada."},
+
+  {t:"causa", ti:"Madoz", q:"¿Qué objetivo tenía la desamortización de Madoz?",
+   a:"Financiar la <strong>industrialización</strong> del país y la <strong>expansión del ferrocarril</strong> (<strong>Ley de Ferrocarriles</strong>)."},
+
+  {t:"causa", ti:"Madoz", q:"¿Qué consecuencias tuvo la desamortización de Madoz?",
+   a:"La <strong>ruina de los ayuntamientos</strong>, que entre otras cosas pagaban la <strong>instrucción pública</strong>. Tampoco resolvió la <strong>deuda</strong> y perjudicó a los <strong>vecinos más pobres</strong>, que perdieron el uso libre de las tierras comunales."},
+
+  {t:"concepto", ti:"Comparación", q:"Compara las desamortizaciones de Mendizábal y Madoz.",
+   a:"<strong>Mendizábal</strong> (1836-1837): bienes del <strong>clero</strong> → deuda y guerra carlista.<br><strong>Madoz</strong> (<strong>1855</strong>): bienes de los <strong>municipios</strong> y el resto de los eclesiásticos → industrialización y ferrocarril.<br>Ninguna resolvió la deuda; ambas perjudicaron al campesinado pobre."},
+
+  {t:"fecha", ti:"España rural", q:"¿Qué datos muestran el peso de la agricultura a finales del XIX?",
+   a:"Ocupaba a <strong>dos tercios</strong> de la población activa, suponía <strong>más del 50 %</strong> de la renta nacional y la <strong>mayor parte de las exportaciones</strong>."},
+
+  {t:"concepto", ti:"Agricultura", q:"¿En qué cultivos se basaba la agricultura?",
+   a:"En los <strong>cereales</strong> (sobre todo trigo), <strong>vid</strong> y <strong>olivo</strong>. Ocupaban el <strong>90 %</strong> de la tierra cultivable y el <strong>80 %</strong> del valor de la producción."},
+
+  {t:"causa", ti:"Agricultura", q:"¿Por qué la producción agrícola creció tan poco pese a cultivarse más tierra?",
+   a:"Porque los <strong>rendimientos</strong> seguían muy por debajo de la media europea. El trigo apenas creció más que la población → frecuentes <strong>crisis de subsistencia</strong>. No hubo <strong>revolución agrícola</strong>."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Qué es la <em>protección arancelaria</em> y cómo afectó al trigo?",
+   a:"Medida del Estado que grava con <strong>aranceles</strong> (impuestos) los productos importados para proteger la producción propia. Con el trigo protegió un sector <strong>arcaico y estancado</strong>, rentable sin competencia pese a sus <strong>bajos rendimientos</strong>."},
+
+  {t:"concepto", ti:"Industrialización", q:"¿Hubo Revolución Industrial en la España del XIX?",
+   a:"<strong>No en sentido estricto</strong>: fue una <strong>industrialización tardía</strong> limitada a <strong>Cataluña, País Vasco y Asturias</strong>. España siguió siendo agraria hasta el <strong>desarrollismo</strong> de los años sesenta del siglo XX."},
+
+  {t:"causa", ti:"Industrialización", q:"¿Por qué el estancamiento agrario frenó la industrialización?",
+   a:"<strong>1)</strong> Los <strong>excedentes</strong> no bastaban para un fuerte crecimiento de la población.<br><strong>2)</strong> La <strong>demanda campesina</strong> de bienes industriales era muy reducida.<br><strong>3)</strong> Apenas hubo <strong>trasvase de mano de obra</strong> del campo a la industria."},
+
+  {t:"concepto", ti:"Vocabulario", q:"¿Cuáles son los rasgos del <em>sistema capitalista</em> que buscaba la Revolución Industrial?",
+   a:"<strong>Industria y comercio</strong> como principales fuentes de riqueza; <strong>innovaciones tecnológicas</strong> (máquina de vapor) en producción y transportes; <strong>libertad de producción, comercio y precios</strong>, sin gremios ni intervención del Estado (<strong>ley de la oferta y la demanda</strong>)."},
+
+  {t:"fecha", ti:"Textil catalán", q:"¿Cuáles fueron los orígenes de la industria algodonera catalana?",
+   a:"Las manufacturas de <strong><em>indianas</em></strong> (tejidos de algodón estampados) a mediados del XVIII; hacia <strong>1780</strong>, máquinas inglesas como la <strong><em>spinning jenny</em></strong>; en <strong>1802</strong>, la <strong>prohibición de importar algodón hilado</strong> impulsó el sector, frenado luego por la Guerra de la Independencia."},
+
+  {t:"causa", ti:"Textil catalán", q:"¿Por qué prosperó la industria algodonera catalana?",
+   a:"<strong>1)</strong> Su <strong>ventaja de partida</strong> desde las reformas borbónicas del XVIII.<br><strong>2)</strong> La <strong>iniciativa empresarial</strong> de la burguesía catalana.<br><strong>3)</strong> La <strong>protección arancelaria</strong>, que le permitió volcarse en el <strong>mercado nacional</strong> tras perder el americano."},
+
+  {t:"causa", ti:"Textil catalán", q:"¿Qué interrumpió el crecimiento textil y por qué no arrastró al resto de España?",
+   a:"La <strong>Guerra de Secesión de EE. UU.</strong> (<strong>1861-1865</strong>) cortó el suministro de algodón. Desde <strong>1874</strong> hubo una nueva expansión, pero el sector fue <strong>insuficiente para arrastrar</strong> al conjunto de la economía."},
+
+  {t:"causa", ti:"Siderurgia", q:"¿Por qué la siderurgia española tuvo dificultades?",
+   a:"Requiere <strong>mineral de calidad</strong> y mucho <strong>carbón</strong>. En España <strong>no había buen carbón</strong> ni <strong>demanda suficiente</strong>, por lo que su localización fue cambiando a lo largo del siglo."},
+
+  {t:"concepto", ti:"Siderurgia", q:"¿Cuáles fueron las <em>tres etapas</em> de la siderurgia?",
+   a:"<strong>1) Andaluza</strong> (<strong>Málaga</strong>, hasta los años 70): fracasa por usar <strong>carbón vegetal</strong>, caro.<br><strong>2) Asturiana</strong> (<strong>Mieres y Langreo</strong>, años 70-80): carbón de poco poder calorífico.<br><strong>3) Vizcaína</strong>: la definitiva."},
+
+  {t:"fecha", ti:"Siderurgia", q:"¿Por qué triunfó la siderurgia vizcaína?",
+   a:"Vizcaya tenía <strong>minas de hierro</strong> y lo exportaba a <strong>Inglaterra</strong>; desde <strong>1876</strong>, a cambio, llegaba a Bilbao <strong>carbón galés</strong> más barato. La fusión de empresas dio lugar a <strong>Altos Hornos de Vizcaya (1902)</strong>."},
+
+  {t:"causa", ti:"Balance industrial", q:"¿Qué factores explican el fracaso de la Revolución Industrial en España?",
+   a:"<strong>1)</strong> Escasa capacidad de las <strong>manufacturas tradicionales</strong>.<br><strong>2)</strong> Falta de un <strong>mercado nacional unificado</strong> y de buenas comunicaciones.<br><strong>3)</strong> <strong>Escasez de capitales</strong>, invertidos en tierras desamortizadas → <strong>predominio del capital extranjero</strong> (salvo en Cataluña)."},
+
+  {t:"fecha", ti:"Aranceles", q:"¿Cómo evolucionó la política arancelaria hasta 1849?",
+   a:"<strong>Arancel de 1826</strong>: fuerte proteccionismo, prohibía importar <strong>más de 600 artículos</strong>.<br><strong>Aranceles de 1841 y 1849</strong>: redujeron los prohibidos a <strong>84</strong> y <strong>13</strong>."},
+
+  {t:"fecha", ti:"Aranceles", q:"¿Qué fue el <em>Arancel Figuerola</em>?",
+   a:"Arancel de <strong>1869</strong>, tras la Gloriosa, de política <strong>relativamente librecambista</strong>: eliminó la <strong>prohibición de importar</strong> y proyectó una <strong>rebaja gradual</strong> de los aranceles entre 1875 y 1881."},
+
+  {t:"fecha", ti:"Aranceles", q:"¿Cuándo volvió el proteccionismo?",
+   a:"Con la <strong>Restauración</strong> (<strong>1875</strong>). Culminó con el <strong>Arancel de 1891</strong>, que abrió una etapa de fuerte proteccionismo <strong>hasta 1960</strong>."},
+
+  {t:"concepto", ti:"Transportes", q:"¿Qué red de transportes impulsaron los gobiernos isabelinos y para qué?",
+   a:"Una <strong>red radial con centro en Madrid</strong> de <strong>carreteras</strong> y <strong>telégrafo</strong>, y se liberalizó el transporte en diligencia. El fin: un <strong>Estado centralizado</strong> y un <strong>mercado nacional</strong>."},
+
+  {t:"fecha", ti:"Ferrocarril", q:"¿Cuándo empezó el ferrocarril en España?",
+   a:"En <strong>1848</strong>, con la línea <strong>Barcelona-Mataró</strong>, con casi <strong>treinta años de retraso</strong> respecto a la Europa industrializada."},
+
+  {t:"causa", ti:"Ferrocarril", q:"¿Por qué el ferrocarril no impulsó la siderurgia española?",
+   a:"Por falta de capitales y técnicos lo construyeron <strong>compañías extranjeras</strong>, sobre todo <strong>francesas</strong>. La <strong>Ley de Ferrocarriles de 1855</strong> les dio <strong>subvenciones</strong> y <strong>libre importación de hierro</strong> → no hubo efecto de arrastre."},
+
+  {t:"fecha", ti:"Moneda", q:"¿Qué fue la <em>peseta</em> y cuándo se implantó?",
+   a:"La <strong>unidad monetaria única</strong> basada en el <strong>sistema decimal</strong>, que sustituyó a la mezcla de monedas de distintas épocas y regiones. Se implantó en <strong>1868</strong>."},
+
+  {t:"fecha", ti:"Banca", q:"¿Cómo nació el <em>Banco de España</em>?",
+   a:"<strong>Banco de San Carlos (1782)</strong> → quiebra → <strong>Banco Español de San Fernando (1829)</strong>. Su rivalidad con el <strong>Banco de Isabel II (1844)</strong> llevó a fusionarlos en <strong>1847</strong>; en <strong>1856</strong> la entidad pasó a llamarse <strong>Banco de España</strong>."},
+
+  {t:"fecha", ti:"Banca", q:"¿Qué pasó con la banca entre 1856 y 1900?",
+   a:"Las <strong>leyes bancarias de 1856</strong> crearon numerosos bancos y sociedades de crédito, muchos hundidos en la <strong>crisis de 1866</strong>. Tras <strong>1898</strong>, la <strong>repatriación de capitales</strong> coloniales trajo bancos como el <strong>Hispano Americano (1900)</strong>."},
+
+  {t:"concepto", ti:"Visión de conjunto", q:"Ordena cronológicamente: Arancel Figuerola, Ley Madoz, Barcelona-Mataró, Altos Hornos de Vizcaya, Arancel de 1826, Banco de España.",
+   a:"<strong>Arancel de 1826</strong> → <strong>Barcelona-Mataró</strong> (1848) → <strong>Ley Madoz</strong> (1855) → <strong>Banco de España</strong> (1856) → <strong>Arancel Figuerola</strong> (1869) → <strong>Altos Hornos de Vizcaya</strong> (1902)."}
+];
+
+let order = CARDS.map((_,i)=>i);
+let pos = 0;
+const status = {}; // idx -> 'known' | 'unknown'
+
+const card = document.getElementById('card');
+const qEl = document.getElementById('question');
+const aEl = document.getElementById('answer');
+const counter = document.getElementById('counter');
+const typeTag = document.getElementById('typeTag');
+const cornerF = document.getElementById('cornerFront');
+const cornerB = document.getElementById('cornerBack');
+const dotsEl = document.getElementById('dots');
+const judge = document.getElementById('judge');
+const summary = document.getElementById('summary');
+const stage = document.querySelector('.stage');
+const onlyFailsBtn = document.getElementById('onlyFails');
+
+function render(){
+  const idx = order[pos];
+  const c = CARDS[idx];
+  card.classList.remove('flipped');
+  judge.classList.remove('show');
+  qEl.innerHTML = c.q;
+  aEl.innerHTML = c.a;
+  counter.textContent = `Tarjeta ${pos+1} / ${order.length}`;
+  typeTag.textContent = c.ti;
+  typeTag.className = 'tag '+c.t;
+  cornerF.textContent = cornerB.textContent = (idx+1);
+  document.getElementById('prev').disabled = pos===0;
+  document.getElementById('next').textContent = pos===order.length-1 ? 'Terminar ›' : 'Siguiente ›';
+  buildDots();
+}
+
+function buildDots(){
+  dotsEl.innerHTML='';
+  order.forEach((idx,i)=>{
+    const d=document.createElement('div');
+    d.className='dot';
+    if(i===pos) d.classList.add('active');
+    if(status[idx]==='known') d.classList.add('known');
+    if(status[idx]==='unknown') d.classList.add('unknown');
+    dotsEl.appendChild(d);
+  });
+}
+
+card.addEventListener('click',()=>{
+  card.classList.toggle('flipped');
+  if(card.classList.contains('flipped')) judge.classList.add('show');
+});
+
+document.getElementById('know').addEventListener('click',e=>{e.stopPropagation();mark('known');});
+document.getElementById('dont').addEventListener('click',e=>{e.stopPropagation();mark('unknown');});
+
+function mark(val){
+  status[order[pos]]=val;
+  buildDots();
+  refreshFailsBtn();
+  if(pos<order.length-1){ pos++; render(); }
+  else finish();
+}
+
+function refreshFailsBtn(){
+  const fails = Object.values(status).filter(v=>v==='unknown').length;
+  onlyFailsBtn.disabled = fails===0;
+}
+
+document.getElementById('next').addEventListener('click',()=>{
+  if(pos<order.length-1){pos++;render();} else finish();
+});
+document.getElementById('prev').addEventListener('click',()=>{
+  if(pos>0){pos--;render();}
+});
+
+document.getElementById('shuffle').addEventListener('click',()=>{
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  pos=0;showStage();render();
+});
+
+function fullReset(){
+  order=CARDS.map((_,i)=>i);
+  for(const k in status) delete status[k];
+  pos=0;showStage();render();refreshFailsBtn();
+}
+document.getElementById('restart').addEventListener('click',fullReset);
+document.getElementById('restart2').addEventListener('click',fullReset);
+
+function reviewFails(){
+  const fails = order.filter(idx=>status[idx]==='unknown');
+  if(!fails.length) return;
+  order = fails;
+  for(const idx of fails) delete status[idx];
+  pos=0;showStage();render();refreshFailsBtn();
+}
+onlyFailsBtn.addEventListener('click',reviewFails);
+document.getElementById('reviewFails').addEventListener('click',reviewFails);
+
+function showStage(){
+  stage.style.display='';
+  judge.classList.remove('show');
+  document.querySelector('.nav').style.display='flex';
+  document.querySelector('.meta').style.display='flex';
+  summary.style.display='none';
+}
+
+function finish(){
+  const ok = Object.values(status).filter(v=>v==='known').length;
+  const ko = Object.values(status).filter(v=>v==='unknown').length;
+  document.getElementById('okN').textContent=ok;
+  document.getElementById('koN').textContent=ko;
+  let msg;
+  if(ko===0 && ok>0) msg="Dominas las desamortizaciones y la economía del XIX. Listo para el examen.";
+  else if(ok>=ko) msg="Buen nivel. Repasa las marcadas y afianza las desamortizaciones y las causas del atraso industrial.";
+  else msg="Conviene un segundo repaso: céntrate en las tarjetas a repasar.";
+  document.getElementById('verdict').textContent=msg;
+  document.getElementById('reviewFails').style.display = ko>0?'':'none';
+  stage.style.display='none';
+  judge.classList.remove('show');
+  document.querySelector('.nav').style.display='none';
+  document.querySelector('.meta').style.display='none';
+  summary.style.display='block';
+}
+
+document.addEventListener('keydown',e=>{
+  if(summary.style.display==='block') return;
+  if(e.key==='ArrowRight'){document.getElementById('next').click();}
+  if(e.key==='ArrowLeft'){document.getElementById('prev').click();}
+  if(e.key===' '){e.preventDefault();card.click();}
+});
+
+render();
+refreshFailsBtn();
+</script>
+</body>
+</html>

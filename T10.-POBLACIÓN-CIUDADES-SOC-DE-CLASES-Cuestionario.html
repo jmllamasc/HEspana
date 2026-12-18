@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T10. La evolución de la población y de las ciudades. De la sociedad estamental a la sociedad de clases — Cuestionario</title>
+<meta name="claude:search" content="Cuestionario autocorregible de Historia de España de 2.º de Bachillerato sobre la evolución de la población y de las ciudades en el siglo XIX y el paso de la sociedad estamental a la sociedad de clases. El alumno responde 30 preguntas tipo test en cinco bloques con corrección inmediata, barra de progreso y resumen final de qué repasar. Diseño en gris pizarra y rojo ladrillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1B1A17;
+  --ink-soft:#57544E;
+  --ink-faint:#94908A;
+  --paper:#F7F7F5;
+  --white:#FFFFFF;
+  --rule:#E3E1DB;
+
+  --oliva:#3A4651;         /* gris pizarra de la ciudad industrial */
+  --oliva-2:#56636F;
+  --teja:#A8452F;          /* rojo ladrillo de las fábricas */
+  --teja-claro:#FBEDE8;
+  --ok:#2D6A4F;
+  --ok-claro:#E9F4EE;
+  --mal:#9B2226;
+  --mal-claro:#FBECEC;
+
+  --sans:'IBM Plex Sans',-apple-system,'Segoe UI',Arial,sans-serif;
+  --serif:'Playfair Display',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2.5px solid var(--teja);outline-offset:2px}
+
+/* ── CABECERA ── */
+.head{background:linear-gradient(140deg,#1E252C 0%,#46525E 55%,#1E252C 100%);color:#fff;padding:34px 28px 30px;border-bottom:3px solid var(--teja)}
+.head-in{max-width:880px;margin:0 auto}
+.head .curso{font-family:var(--mono);font-size:11px;letter-spacing:1.6px;color:rgba(255,255,255,.5)}
+.head h1{font-family:var(--serif);font-weight:700;font-size:clamp(25px,4.4vw,38px);line-height:1.12;margin:10px 0 8px}
+.head p{color:rgba(255,255,255,.68);font-size:14.5px;max-width:62ch}
+.head .datos{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:11.5px;color:rgba(255,255,255,.55)}
+.head .datos strong{color:#E59A80;font-size:13px;font-weight:500}
+
+/* ── BARRA FIJA ── */
+.barra{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+.barra-in{max-width:880px;margin:0 auto;padding:11px 28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1;min-width:150px;height:7px;background:var(--rule);border-radius:4px;overflow:hidden}
+.relleno{height:100%;width:0;background:linear-gradient(90deg,var(--oliva),var(--teja));transition:width .35s ease}
+.marcador{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.marcador b{font-weight:500}
+.reinicio{font-family:var(--mono);font-size:11px;color:var(--ink-faint);background:none;border:1px solid var(--rule);border-radius:5px;padding:5px 11px;cursor:pointer}
+.reinicio:hover{color:var(--ink);border-color:var(--ink-soft)}
+
+/* ── PESTAÑAS DE BLOQUE ── */
+.pestanas{max-width:880px;margin:0 auto;padding:0 28px 11px;display:flex;gap:7px;overflow-x:auto}
+.pest{flex:1;min-width:58px;background:none;border:1px solid var(--rule);border-radius:7px;padding:7px 6px 8px;cursor:pointer;font-family:var(--sans);text-align:center;color:var(--ink-faint);transition:border-color .2s,color .2s}
+.pest b{display:block;font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.3}
+.pest span{display:block;font-size:10px;letter-spacing:.3px}
+.pest:hover{border-color:var(--ink-soft);color:var(--ink-soft)}
+.pest[aria-selected="true"]{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.pest[aria-selected="true"] span{color:rgba(255,255,255,.65)}
+.pest.hecho:not([aria-selected="true"]){border-color:var(--ok);color:var(--ok)}
+
+/* ── CUERPO ── */
+main{max-width:880px;margin:0 auto;padding:30px 28px 70px}
+.bloque[hidden]{display:none}
+.bloque-cab{border-left:3px solid var(--teja);padding-left:15px;margin-bottom:26px}
+.bloque-cab .n{font-family:var(--mono);font-size:11px;letter-spacing:1.4px;color:var(--teja)}
+.bloque-cab h2{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;margin-top:5px}
+
+.p{background:var(--white);border:1px solid var(--rule);border-radius:11px;padding:21px 22px;margin-bottom:17px}
+.p-cab{display:flex;gap:11px;align-items:baseline;margin-bottom:13px}
+.p-num{font-family:var(--mono);font-size:12px;color:var(--ink-faint);padding-top:2px}
+.enun{font-size:16.5px;line-height:1.5;font-weight:500}
+.aviso{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:1.1px;color:var(--oliva);background:#E8EBEE;border-radius:4px;padding:3px 8px;margin-bottom:11px}
+.ops{display:flex;flex-direction:column;gap:8px}
+.op{display:flex;gap:11px;align-items:flex-start;border:1px solid var(--rule);border-radius:8px;padding:11px 13px;cursor:pointer;background:var(--white);text-align:left;font:inherit;color:inherit;line-height:1.45;transition:border-color .18s,background .18s}
+.op:hover:not(.bloqueada){border-color:var(--oliva-2)}
+.op .letra{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:2px;min-width:14px}
+.op.marcada{border-color:var(--oliva);background:#EEF0F2}
+.op.marcada .letra{color:var(--oliva)}
+.op.ok{border-color:var(--ok);background:var(--ok-claro)}
+.op.ok .letra{color:var(--ok)}
+.op.mal{border-color:var(--mal);background:var(--mal-claro)}
+.op.mal .letra{color:var(--mal)}
+.op.bloqueada{cursor:default}
+.comprobar{margin-top:11px;font-family:var(--sans);font-size:13.5px;font-weight:500;color:#fff;background:var(--oliva);border:0;border-radius:7px;padding:9px 17px;cursor:pointer}
+.comprobar:hover{background:var(--oliva-2)}
+.comprobar:disabled{background:var(--rule);color:var(--ink-faint);cursor:default}
+.retro{margin-top:13px;padding:12px 14px;border-radius:8px;font-size:14.5px;line-height:1.5}
+.retro b{font-weight:600;display:block;margin-bottom:3px}
+.retro.ok{background:var(--ok-claro);color:#1E4B37;border-left:3px solid var(--ok)}
+.retro.mal{background:var(--mal-claro);color:#6E1519;border-left:3px solid var(--mal)}
+
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.nav button{font-family:var(--sans);font-size:14px;font-weight:500;border-radius:8px;padding:11px 20px;cursor:pointer;border:1px solid var(--oliva);background:var(--white);color:var(--oliva)}
+.nav button:hover{background:#EEF0F2}
+.nav .avanzar{background:var(--oliva);color:#fff}
+.nav .avanzar:hover{background:var(--oliva-2)}
+.nav button[hidden]{display:none}
+
+/* ── RESUMEN ── */
+#resumen{display:none;background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--teja);border-radius:11px;padding:30px 26px;margin-top:8px}
+#resumen.visible{display:block}
+#resumen h2{font-family:var(--serif);font-size:26px;font-weight:600}
+.nota{font-family:var(--mono);font-size:40px;font-weight:500;margin:14px 0 4px;color:var(--oliva)}
+.nota span{font-size:19px;color:var(--ink-faint)}
+.veredicto{font-size:16px;color:var(--ink-soft);max-width:60ch}
+.repasar{margin-top:22px;background:var(--teja-claro);border-left:3px solid var(--teja);border-radius:0 8px 8px 0;padding:16px 18px}
+.repasar h3{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:9px}
+.repasar ul{margin:0;padding-left:19px;font-size:14.5px;line-height:1.75;color:var(--ink-soft)}
+.pie{max-width:880px;margin:0 auto;padding:0 28px 46px;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+@media(max-width:620px){
+  .head{padding:26px 20px 24px}
+  .barra-in,.pestanas,main,.pie{padding-left:18px;padding-right:18px}
+  .pest span{display:none}
+  .p{padding:18px 16px}
+}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="head-in">
+    <p class="curso">2.º Bachillerato · Historia de España · Bloque B4</p>
+    <h1>Población, ciudades<br>y sociedad de clases</h1>
+    <p>Comprueba lo que has entendido del tema. Elige una opción y recibirás la corrección al instante, con la respuesta correcta y el porqué.</p>
+    <div class="datos">
+      <span><strong>30</strong> preguntas</span>
+      <span><strong>5</strong> bloques</span>
+      <span><strong>1787-1900</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="respondidas">0</b>/30 respondidas · <b id="aciertos">0</b> aciertos</p>
+    <button class="reinicio" id="reinicio">Empezar de nuevo</button>
+  </div>
+  <div class="pestanas" role="tablist" id="pestanas"></div>
+</div>
+
+<main>
+  <div id="bloques"></div>
+  <section id="resumen" aria-live="polite">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <span>de 30</span></p>
+    <p class="veredicto" id="veredicto"></p>
+    <div class="repasar" id="repasar"></div>
+    <div class="nav" style="justify-content:flex-start">
+      <button id="otraVez">Repetir el cuestionario</button>
+    </div>
+  </section>
+</main>
+
+<p class="pie">Elaborado a partir del tema T10 del Bloque B4. Colegio El Valle.</p>
+
+<script>
+const BLOQUES = [
+  {t:"El crecimiento de la población española", r:"Población"},
+  {t:"Las causas de la alta mortalidad", r:"Mortalidad"},
+  {t:"Los movimientos migratorios interiores", r:"Migraciones"},
+  {t:"Urbanización y transición demográfica", r:"Ciudades"},
+  {t:"De la sociedad estamental a la sociedad de clases", r:"Sociedad"}
+];
+
+const PREGUNTAS = [
+/* BLOQUE 1 */
+{b:0,e:"¿Cómo evolucionó la cifra de población española entre finales del siglo XVIII y 1900?",
+ o:["Pasó de unos 18,5 millones a algo más de 30 millones de habitantes",
+    "Pasó de algo más de 10 millones a 18,5 millones de habitantes",
+    "Se mantuvo estancada en torno a los 10 millones durante todo el siglo",
+    "Se duplicó, de 10 a 20 millones, igual que en los países europeos más industrializados"],
+ ok:[1], x:"Fue un crecimiento real, pero a un ritmo lento si se compara con el de otros países europeos.",
+ tema:"las cifras de población (10 → 18,5 millones)"},
+
+{b:0,e:"¿Qué cifra resume el crecimiento español del siglo XIX frente al de los países europeos de mayor crecimiento económico?",
+ o:["España creció un 150 %, más que la media europea",
+    "España y Europa crecieron por igual, en torno al 50 %",
+    "Mientras esos países duplicaron su población, España apenas creció un 77 %",
+    "España perdió población mientras Europa la duplicaba"],
+ ok:[2], x:"Duplicar significa crecer un 100 %; el 77 % español muestra un crecimiento lento en términos comparados.",
+ tema:"el crecimiento del 77 % frente a Europa"},
+
+{b:0,e:"¿Qué conclusión extrae el tema de esa comparación con Europa?",
+ o:["Que existe una relación evidente entre crecimiento demográfico y modernización económica, es decir, industrialización",
+    "Que la emigración a América fue la única causa del lento crecimiento español",
+    "Que el crecimiento de la población dependía solo de las guerras del siglo",
+    "Que el clima mediterráneo impedía un crecimiento rápido de la población"],
+ ok:[0], x:"Los países que se industrializaron antes crecieron más: población y economía avanzan juntas.",
+ tema:"la relación entre población e industrialización"},
+
+{b:0,e:"¿A qué modelo pertenecía el régimen demográfico español a finales del siglo XIX?",
+ o:["Al modelo moderno: baja natalidad y baja mortalidad",
+    "Al modelo de transición: natalidad alta y mortalidad ya muy baja",
+    "A un modelo propio, con natalidad baja y mortalidad muy alta",
+    "Al modelo antiguo: alta natalidad (34 ‰), de las más altas de Europa, y alta mortalidad (29 ‰)"],
+ ok:[3], x:"La escasa diferencia entre ambas tasas impedía el fuerte crecimiento que sí se daba en el resto de Europa.",
+ tema:"el régimen demográfico antiguo (34 ‰ y 29 ‰)"},
+
+{b:0,e:"Según el gráfico «Natalidad y mortalidad en Europa» del tema, ¿qué rasgo destaca en España?",
+ o:["Tiene la natalidad más baja de todos los países representados",
+    "Tiene la tasa de mortalidad más alta de todos los países representados",
+    "Sus tasas de natalidad y mortalidad son prácticamente idénticas a las de Gran Bretaña",
+    "Es el único país cuya mortalidad supera a su natalidad"],
+ ok:[1], x:"Con una natalidad también alta, el resultado es un crecimiento natural reducido: el rasgo del régimen antiguo.",
+ tema:"el gráfico de natalidad y mortalidad en Europa"},
+
+{b:0,e:"¿Qué muestra el gráfico «Producción de trigo y aumento de la población» (1800-1899)?",
+ o:["Que la población creció mientras la producción de trigo caía a la mitad",
+    "Que la producción de trigo se mantuvo estable durante todo el siglo",
+    "Que población y producción de trigo crecieron de forma paralela a lo largo del siglo",
+    "Que España importó todo su trigo a partir de 1850"],
+ ok:[2], x:"El crecimiento de la población dependía de la producción de alimentos: cuando escaseaba el trigo, aumentaba la mortalidad.",
+ tema:"el gráfico de trigo y población"},
+
+/* BLOQUE 2 */
+{b:1,e:"¿Cuáles fueron las tres causas fundamentales de la alta mortalidad?",
+ o:["Las guerras carlistas, la emigración y las epidemias",
+    "Las crisis de subsistencia, las epidemias y las enfermedades endémicas",
+    "La industrialización, el éxodo rural y las enfermedades endémicas",
+    "Las crisis de subsistencia, las guerras coloniales y el hacinamiento urbano"],
+ ok:[1], x:"Las tres se reforzaban entre sí en una población mal alimentada y con condiciones de vida propias del subdesarrollo.",
+ tema:"las tres causas de la alta mortalidad"},
+
+{b:1,e:"¿Qué demuestran las al menos 12 crisis de subsistencia constatadas a lo largo del siglo XIX?",
+ o:["Que la mortalidad dependía sobre todo de las guerras",
+    "Que las epidemias solo afectaban a las ciudades",
+    "Que la escasez de trigo no influía en la mortalidad",
+    "La coincidencia geográfica y cronológica entre la escasez de trigo y el aumento de la mortalidad"],
+ ok:[3], x:"Donde y cuando faltaba el trigo, subía la mortalidad: la alimentación condicionaba la supervivencia.",
+ tema:"las crisis de subsistencia"},
+
+{b:1,doble:true,e:"Las crisis de subsistencia podían tener causas coyunturales o permanentes. Señala las dos causas permanentes.",
+ o:["El atraso técnico de la agricultura, que repercutía en la producción",
+    "Las malas condiciones climáticas de un año concreto",
+    "Un sistema deficiente de transportes y comunicaciones que impedía llevar alimentos de las zonas excedentarias a las deficitarias",
+    "Las epidemias de cólera que vaciaban los campos"],
+ ok:[0,2], x:"El mal clima es una causa coyuntural: afecta a un año concreto. El atraso agrícola y los malos transportes son estructurales.",
+ tema:"causas coyunturales ↔ permanentes de las crisis"},
+
+{b:1,e:"¿Cuál fue la segunda gran causa de mortalidad y qué enfermedades la representan?",
+ o:["Las epidemias: cólera, tifus o fiebre amarilla",
+    "Las enfermedades endémicas: viruela y sarampión",
+    "Los accidentes laborales en las fábricas",
+    "Las epidemias: tuberculosis y difteria"],
+ ok:[0], x:"La tuberculosis y la difteria no aparecen como epidemias, sino entre las enfermedades endémicas.",
+ tema:"las epidemias"},
+
+{b:1,e:"¿Qué es una enfermedad endémica?",
+ o:["La que llega de forma repentina desde otro país y desaparece en pocos meses",
+    "La que solo afecta a los soldados en campaña",
+    "La que está presente de forma permanente en una población",
+    "La que se debe exclusivamente a la falta de alimentos"],
+ ok:[2], x:"Ejemplos del tema: viruela, sarampión, tuberculosis, escarlatina o difteria.",
+ tema:"concepto de enfermedad endémica"},
+
+{b:1,e:"¿Por qué las enfermedades endémicas eran especialmente virulentas?",
+ o:["Porque no existía ninguna vacuna en toda Europa",
+    "Porque solo se daban en las grandes ciudades industriales",
+    "Porque llegaban con los soldados repatriados de las colonias",
+    "Porque afectaban a una población ya debilitada por la falta de alimentación y por condiciones propias del subdesarrollo: mala higiene, malas viviendas, escasa o nula atención sanitaria"],
+ ok:[3], x:"Hambre y enfermedad se reforzaban mutuamente: por eso la mortalidad seguía tan alta.",
+ tema:"la virulencia de las enfermedades endémicas"},
+
+/* BLOQUE 3 */
+{b:2,doble:true,e:"Los movimientos migratorios continuaron dos tendencias iniciadas a finales de la Edad Media. Señálalas.",
+ o:["El desplazamiento de la población del norte hacia el sur",
+    "El traslado masivo de la costa hacia la meseta central",
+    "El abandono de la meseta central, salvo Madrid, para concentrarse en la costa mediterránea y atlántica meridional",
+    "La emigración del sur hacia el norte industrial"],
+ ok:[0,2], x:"La meseta perdía peso y la periferia lo ganaba, con la excepción de Madrid.",
+ tema:"las dos tendencias migratorias"},
+
+{b:2,e:"¿Qué ventaja agraria explicaba el atractivo de las zonas costeras y de los grandes valles?",
+ o:["Eran tierras de secano, más fáciles de trabajar",
+    "Sus tierras eran más fértiles (valle del Guadalquivir, huerta levantina, valle del Ebro) que las de secano del interior",
+    "En ellas no se pagaban impuestos sobre la tierra",
+    "Estaban libres de crisis de subsistencia y de epidemias"],
+ ok:[1], x:"La fertilidad del regadío y de los valles contrastaba con el secano de la meseta.",
+ tema:"la fertilidad de la periferia"},
+
+{b:2,e:"¿Qué otra ventaja ofrecía la periferia en materia de comunicaciones?",
+ o:["Una red de ferrocarriles completa desde comienzos de siglo",
+    "Carreteras modernas que no existían en el interior",
+    "Los transportes por mar eran más rápidos y seguros que los terrestres por la difícil orografía interior",
+    "Ríos navegables que unían la costa con la meseta"],
+ ok:[2], x:"El relieve del interior encarecía y frenaba el transporte; el mar lo facilitaba.",
+ tema:"el transporte marítimo frente a la orografía"},
+
+{b:2,e:"¿Qué ciudad del interior escapa a la tendencia de abandono de la meseta central?",
+ o:["Valladolid",
+    "Toledo",
+    "Zaragoza",
+    "Madrid"],
+ ok:[3], x:"Madrid es la excepción: crece mientras el resto de la meseta pierde peso.",
+ tema:"Madrid, excepción en la meseta"},
+
+{b:2,e:"¿Cómo cambió el peso de la población levantina y meridional entre 1787 y 1900?",
+ o:["Se duplicó, y pasó del 39,5 % al 44,9 % de la población total",
+    "Se redujo a la mitad, del 60,5 % al 30 %",
+    "Pasó del 44,9 % al 39,5 % por la emigración a América",
+    "Se mantuvo igual mientras crecía el norte"],
+ ok:[0], x:"La periferia sur y levantina ganó peso relativo a costa del norte y del centro.",
+ tema:"el peso del sur y Levante (39,5 % → 44,9 %)"},
+
+{b:2,e:"¿Y qué ocurrió con la población del norte y del centro en ese mismo periodo?",
+ o:["Pasó del 44,9 % al 60,5 % de la población total",
+    "Descendió del 60,5 % al 55,1 % de la población total",
+    "Se mantuvo estable en el 60 % gracias a la industrialización vasca",
+    "Desapareció prácticamente por el éxodo rural"],
+ ok:[1], x:"Las dos cifras se complementan: 44,9 % + 55,1 % = 100 % en 1900.",
+ tema:"el descenso del norte y del centro (60,5 % → 55,1 %)"},
+
+/* BLOQUE 4 */
+{b:3,e:"En la Europa industrializada, ¿a qué iba asociado el movimiento migratorio del campo a la ciudad?",
+ o:["A la desamortización de los bienes de la Iglesia",
+    "A las guerras napoleónicas",
+    "A la revolución agrícola e industrial: la mano de obra sobrante del campo era absorbida por las industrias en expansión",
+    "A la llegada de inmigrantes desde las colonias"],
+ ok:[2], x:"La revolución agrícola liberaba brazos y la industria los empleaba en las ciudades.",
+ tema:"la urbanización ligada a la revolución agrícola e industrial"},
+
+{b:3,e:"¿Por qué el éxodo rural se aplazó en España hasta finales del siglo XIX y, sobre todo, el siglo XX?",
+ o:["Porque la ley prohibía a los campesinos abandonar sus pueblos",
+    "Porque España apenas modernizó su agricultura e inició una industrialización lenta, escasa y tardía",
+    "Porque las ciudades españolas ya estaban superpobladas",
+    "Porque la emigración a América absorbió a toda la población rural"],
+ ok:[1], x:"Sin campo que liberara mano de obra ni industria que la absorbiera, la población siguió en el medio rural.",
+ tema:"el aplazamiento del éxodo rural"},
+
+{b:3,e:"¿Qué datos muestran el escaso desarrollo urbano español en 1900?",
+ o:["El 91 % de la población vivía en localidades de menos de 100.000 habitantes, y solo Madrid y Barcelona rondaban el medio millón, cuando en Europa más de 20 ciudades superaban esa cifra y siete el millón",
+    "Madrid y Barcelona superaban ya el millón de habitantes, como Londres y París",
+    "El 50 % de la población vivía en ciudades de más de 100.000 habitantes",
+    "España tenía más ciudades de medio millón de habitantes que Francia"],
+ ok:[0], x:"La población urbana apenas representaba el 9 % del total.",
+ tema:"el 91 % y las ciudades de 1900"},
+
+{b:3,e:"¿Qué es la transición demográfica?",
+ o:["El paso de una sociedad estamental a una sociedad de clases",
+    "La emigración masiva del campo a América",
+    "El crecimiento de la población rural a costa de la urbana",
+    "El paso de un régimen demográfico antiguo a otro moderno, que se dio en casi toda Europa a lo largo del siglo XIX en correspondencia con la Revolución Industrial"],
+ ok:[3], x:"Se asocia al crecimiento de la población urbana por el trasvase de mano de obra del campo a la industria.",
+ tema:"concepto de transición demográfica"},
+
+{b:3,doble:true,e:"La población urbana tenía comportamientos demográficos distintos a los de la rural, signo de modernidad. Señala dos de ellos.",
+ o:["Una mortalidad menor",
+    "Una natalidad mayor",
+    "Una nupcialidad y una natalidad menores",
+    "Más matrimonios y a edades más tempranas"],
+ ok:[0,2], x:"Mortalidad, nupcialidad y natalidad son menores en la ciudad: es el comportamiento del régimen demográfico moderno.",
+ tema:"los comportamientos demográficos urbanos"},
+
+{b:3,e:"¿Por qué pervivió en España el régimen demográfico antiguo?",
+ o:["Porque el Estado prohibió el control de la natalidad",
+    "Porque la población urbana superaba ya el 50 % del total",
+    "Porque la población urbana apenas era el 9 % y predominaban los comportamientos tradicionales de la población rural; la transición no llegó hasta el siglo XX",
+    "Porque la mortalidad bajó antes en España que en el resto de Europa"],
+ ok:[2], x:"Altas natalidad y mortalidad con un crecimiento lento: España llegó a la transición con evidente retraso respecto a Europa.",
+ tema:"la pervivencia del régimen antiguo y el retraso de la transición"},
+
+/* BLOQUE 5 */
+{b:4,e:"¿Qué supuso el establecimiento del régimen liberal?",
+ o:["Una simple reforma política que dejó intacta la sociedad del Antiguo Régimen",
+    "El fin del sistema político, social, económico y jurídico del Antiguo Régimen",
+    "La recuperación de los privilegios de la nobleza y el clero",
+    "La desaparición de la monarquía en España"],
+ ok:[1], x:"No fue solo un cambio de gobierno: transformó todas las bases del Antiguo Régimen.",
+ tema:"el fin del Antiguo Régimen"},
+
+{b:4,doble:true,e:"Señala dos rasgos con los que el tema define la sociedad estamental.",
+ o:["Abierta",
+    "Rígida y privilegiada",
+    "Basada en la igualdad jurídica",
+    "Improductiva"],
+ ok:[1,3], x:"Frente a ella, la sociedad de clases es abierta y con un sistema jurídico igual para todos.",
+ tema:"sociedad estamental ↔ sociedad de clases"},
+
+{b:4,e:"¿Qué cambia en el sistema jurídico de la nueva sociedad de clases?",
+ o:["Ya no diferencia a los individuos según el grupo social en el que han nacido",
+    "Mantiene tribunales distintos para nobles y plebeyos",
+    "Reserva los cargos públicos al clero",
+    "Establece leyes distintas para cada región"],
+ ok:[0], x:"La posición social ya no la fija el nacimiento: la sociedad es abierta.",
+ tema:"la igualdad jurídica"},
+
+{b:4,e:"¿Por qué el Ejército adquirió una influencia extraordinaria en la nueva sociedad?",
+ o:["Porque la Constitución le entregó el poder legislativo",
+    "Por su victoria en la guerra contra Estados Unidos",
+    "Porque la nobleza le cedió sus tierras",
+    "Por la victoria en la Primera Guerra Carlista: sus jefes interpretaron que gracias a ellos existía la monarquía liberal"],
+ ok:[3], x:"Hasta entonces los jefes militares habían carecido de esa influencia política.",
+ tema:"el Ejército tras la Primera Guerra Carlista"},
+
+{b:4,e:"¿Quiénes fueron los «espadones»?",
+ o:["Los jefes de las partidas carlistas",
+    "Los oficiales que se negaron a intervenir en política",
+    "Generales que se erigieron en garantes y custodios del sistema liberal, como Espartero, Narváez, O'Donnell, Prim y Serrano",
+    "Los diputados militares de las Cortes de Cádiz"],
+ ok:[2], x:"Su protagonismo duró hasta 1868.",
+ tema:"los espadones"},
+
+{b:4,e:"¿Qué fue la Era de los Pronunciamientos y cómo terminó?",
+ o:["Los numerosos golpes de Estado militares que cambiaron sucesivos gobiernos durante el reinado de Isabel II y que propiciaron su caída a través del Pacto de Ostende y la Gloriosa",
+    "Una serie de elecciones libres convocadas por los generales",
+    "Los discursos de los generales en las Cortes durante la Restauración",
+    "Las sublevaciones carlistas que derrocaron a Amadeo de Saboya"],
+ ok:[0], x:"La intervención militar fue la vía habitual de cambio político hasta 1868.",
+ tema:"la Era de los Pronunciamientos"}
+];
+
+const LETRAS = ['a','b','c','d'];
+const estado = PREGUNTAS.map(() => ({resuelta:false, acierto:false, marcadas:[]}));
+
+const elPest = document.getElementById('pestanas');
+const elBloques = document.getElementById('bloques');
+
+/* ── Construcción ── */
+BLOQUES.forEach((bl, i) => {
+  const t = document.createElement('button');
+  t.className = 'pest'; t.type = 'button'; t.setAttribute('role','tab');
+  t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+  t.innerHTML = '<b>' + (i+1) + '</b><span>' + bl.r + '</span>';
+  t.addEventListener('click', () => irA(i));
+  elPest.appendChild(t);
+
+  const sec = document.createElement('section');
+  sec.className = 'bloque'; sec.hidden = i !== 0;
+  sec.innerHTML = '<div class="bloque-cab"><p class="n">Bloque ' + (i+1) + ' de 5</p><h2>' + bl.t + '</h2></div>';
+  elBloques.appendChild(sec);
+});
+
+PREGUNTAS.forEach((p, idx) => {
+  const sec = elBloques.children[p.b];
+  const card = document.createElement('article');
+  card.className = 'p'; card.id = 'p' + idx;
+
+  const cab = document.createElement('div');
+  cab.className = 'p-cab';
+  cab.innerHTML = '<span class="p-num">' + (idx+1) + '</span><p class="enun">' + p.e + '</p>';
+  card.appendChild(cab);
+
+  if (p.doble) {
+    const av = document.createElement('p');
+    av.className = 'aviso'; av.textContent = 'Doble respuesta: marca las dos opciones';
+    card.appendChild(av);
+  }
+
+  const ops = document.createElement('div');
+  ops.className = 'ops';
+  p.o.forEach((texto, j) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'op';
+    b.innerHTML = '<span class="letra">' + LETRAS[j] + '</span><span>' + texto + '</span>';
+    b.addEventListener('click', () => elegir(idx, j));
+    ops.appendChild(b);
+  });
+  card.appendChild(ops);
+
+  if (p.doble) {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'comprobar'; btn.textContent = 'Comprobar respuesta';
+    btn.disabled = true;
+    btn.addEventListener('click', () => corregir(idx));
+    card.appendChild(btn);
+  }
+
+  const r = document.createElement('div');
+  r.className = 'retro'; r.hidden = true;
+  card.appendChild(r);
+  sec.appendChild(card);
+});
+
+BLOQUES.forEach((bl, i) => {
+  const sec = elBloques.children[i];
+  const nav = document.createElement('div');
+  nav.className = 'nav';
+  const atras = document.createElement('button');
+  atras.type = 'button'; atras.textContent = 'Bloque anterior';
+  atras.hidden = i === 0;
+  atras.addEventListener('click', () => irA(i-1));
+  const alante = document.createElement('button');
+  alante.type = 'button'; alante.className = 'avanzar';
+  alante.textContent = i === BLOQUES.length - 1 ? 'Ver resultado' : 'Siguiente bloque';
+  alante.addEventListener('click', () => i === BLOQUES.length - 1 ? verResultado() : irA(i+1));
+  nav.appendChild(atras); nav.appendChild(alante);
+  sec.appendChild(nav);
+});
+
+/* ── Interacción ── */
+function elegir(idx, j) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  if (!p.doble) {
+    e.marcadas = [j];
+    corregir(idx);
+    return;
+  }
+  const pos = e.marcadas.indexOf(j);
+  if (pos >= 0) e.marcadas.splice(pos, 1);
+  else if (e.marcadas.length < 2) e.marcadas.push(j);
+  botones.forEach((b, k) => b.classList.toggle('marcada', e.marcadas.indexOf(k) >= 0));
+  card.querySelector('.comprobar').disabled = e.marcadas.length !== 2;
+}
+
+function corregir(idx) {
+  const e = estado[idx];
+  if (e.resuelta) return;
+  const p = PREGUNTAS[idx];
+  const card = document.getElementById('p' + idx);
+  const botones = card.querySelectorAll('.op');
+
+  const acierto = e.marcadas.length === p.ok.length && p.ok.every(k => e.marcadas.indexOf(k) >= 0);
+  e.resuelta = true; e.acierto = acierto;
+
+  botones.forEach((b, k) => {
+    b.classList.remove('marcada');
+    b.classList.add('bloqueada');
+    b.disabled = true;
+    if (p.ok.indexOf(k) >= 0) b.classList.add('ok');
+    else if (e.marcadas.indexOf(k) >= 0) b.classList.add('mal');
+  });
+  if (p.doble) card.querySelector('.comprobar').remove();
+
+  const r = card.querySelector('.retro');
+  const correctas = p.ok.map(k => LETRAS[k]).join(' y ');
+  r.hidden = false;
+  r.className = 'retro ' + (acierto ? 'ok' : 'mal');
+  r.innerHTML = '<b>' + (acierto ? 'Correcto.' : 'No es la respuesta.') + '</b>' +
+                (acierto ? '' : 'La ' + (p.ok.length > 1 ? 'respuesta correcta son las opciones ' : 'respuesta correcta es la opción ') + correctas + '. ') + p.x;
+
+  actualizar();
+}
+
+function actualizar() {
+  const hechas = estado.filter(e => e.resuelta).length;
+  const bien = estado.filter(e => e.acierto).length;
+  document.getElementById('respondidas').textContent = hechas;
+  document.getElementById('aciertos').textContent = bien;
+  document.getElementById('relleno').style.width = (hechas / PREGUNTAS.length * 100) + '%';
+  BLOQUES.forEach((bl, i) => {
+    const total = PREGUNTAS.filter(p => p.b === i).length;
+    const listas = PREGUNTAS.filter((p, k) => p.b === i && estado[k].resuelta).length;
+    elPest.children[i].classList.toggle('hecho', listas === total);
+  });
+}
+
+function irA(i) {
+  Array.from(elBloques.children).forEach((s, k) => { s.hidden = k !== i; });
+  Array.from(elPest.children).forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
+  document.getElementById('resumen').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function verResultado() {
+  const bien = estado.filter(e => e.acierto).length;
+  const sin = estado.filter(e => !e.resuelta).length;
+  document.getElementById('nAciertos').textContent = bien;
+
+  let msg;
+  if (bien >= 28) msg = 'Dominas el tema. Estás en condiciones de desarrollarlo por escrito en el examen.';
+  else if (bien >= 23) msg = 'Muy buen nivel. Solo te faltan matices de detalle.';
+  else if (bien >= 19) msg = 'Comprensión sólida, pero conviene repasar los puntos fallados antes de redactar el tema.';
+  else if (bien >= 13) msg = 'Base aceptable: necesitas una segunda lectura del tema, sobre todo de las causas de la alta mortalidad y del retraso de la urbanización.';
+  else msg = 'Vuelve al tema con calma antes de repetir el cuestionario: falta asentar los hechos básicos.';
+  if (sin > 0) msg += ' Te quedan ' + sin + ' preguntas sin responder.';
+  document.getElementById('veredicto').textContent = msg;
+
+  const fallos = PREGUNTAS.filter((p, i) => estado[i].resuelta && !estado[i].acierto).map(p => p.tema);
+  const caja = document.getElementById('repasar');
+  if (fallos.length === 0 && sin === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">No has fallado ninguna pregunta: el tema está asentado.</p>';
+  } else if (fallos.length === 0) {
+    caja.innerHTML = '<h3>Qué repasar</h3><p style="font-size:14.5px;color:var(--ink-soft)">De momento no has fallado nada. Termina las preguntas pendientes para tener el resultado completo.</p>';
+  } else {
+    caja.innerHTML = '<h3>Conviene repasar</h3><ul>' + fallos.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  }
+
+  Array.from(elBloques.children).forEach(s => { s.hidden = true; });
+  document.getElementById('resumen').classList.add('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('otraVez').addEventListener('click', reiniciar);
+document.getElementById('reinicio').addEventListener('click', reiniciar);
+
+function reiniciar() {
+  location.reload();
+}
+
+actualizar();
+</script>
+</body>
+</html>

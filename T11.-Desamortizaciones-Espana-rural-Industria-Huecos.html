@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T11. Desamortizaciones, España rural e industria · Practica con huecos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#1a1612;
+  --panel:#241e18;
+  --panel2:#2d251d;
+  --tinta:#f2ece3;
+  --suave:#bdb09d;
+  --oro:#e6c15a;
+  --acento:#c9773f;
+  --ok:#7bb36a;
+  --mal:#e0675c;
+  --linea:rgba(189,176,157,.22);
+  --sombra:0 10px 30px rgba(0,0,0,.38);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:150px}
+body{
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(201,119,63,.20), transparent 60%),
+    radial-gradient(700px 420px at 96% 4%, rgba(230,193,90,.12), transparent 60%),
+    var(--fondo);
+  color:var(--tinta);
+  font-family:'Inter',system-ui,sans-serif;
+  line-height:1.6;
+  padding-bottom:80px;
+}
+header{max-width:900px;margin:0 auto;padding:48px 22px 26px}
+.cejilla{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--oro);margin-bottom:12px;
+}
+h1{
+  font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;
+  font-size:clamp(1.8rem,4.4vw,2.7rem);letter-spacing:-.01em;
+}
+h1 em{font-style:italic;color:var(--oro)}
+.entradilla{color:var(--suave);margin-top:14px;max-width:62ch;font-size:1.02rem}
+.datos{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.datos span{
+  font-family:'JetBrains Mono',monospace;font-size:.76rem;color:var(--suave);
+  border:1px solid var(--linea);border-radius:999px;padding:5px 12px;
+}
+.datos b{color:var(--tinta)}
+
+.barra{position:sticky;top:0;z-index:30;background:rgba(26,22,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.barra-in{max-width:900px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pista{flex:1 1 200px;height:7px;background:rgba(189,176,157,.16);border-radius:999px;overflow:hidden;min-width:140px}
+.relleno{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--acento),var(--oro));transition:width .35s ease}
+.marcador{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--suave);white-space:nowrap}
+.marcador b{color:var(--tinta)}
+.botones{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  font-family:'Inter',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;
+  border-radius:8px;padding:8px 14px;border:1px solid var(--linea);
+  background:transparent;color:var(--tinta);transition:all .18s ease;
+}
+button:hover{border-color:var(--acento);color:#fff}
+#comprobar{background:var(--acento);border-color:var(--acento);color:#1f140b}
+#comprobar:hover{background:#db9160}
+#soluciones:hover{border-color:var(--oro);color:var(--oro)}
+
+main{max-width:900px;margin:0 auto;padding:30px 22px 0}
+.apartado{
+  background:linear-gradient(180deg,var(--panel),rgba(36,30,24,.6));
+  border:1px solid var(--linea);border-radius:14px;
+  padding:24px 26px;margin-bottom:22px;box-shadow:var(--sombra);
+}
+.apartado h2{
+  font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:1.3rem;
+  display:flex;align-items:center;gap:12px;margin-bottom:6px;letter-spacing:-.01em;
+}
+.letra{
+  font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:600;
+  width:30px;height:30px;flex:0 0 30px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(230,193,90,.16);color:var(--oro);border:1px solid rgba(230,193,90,.35);
+}
+.crono{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--suave);margin:0 0 16px 42px}
+.esquema ul{list-style:none;margin:0;padding:0}
+.esquema > ul > li{
+  border-left:2px solid rgba(201,119,63,.45);padding-left:16px;margin:14px 0 14px 8px;
+}
+.esquema li{margin:7px 0}
+.esquema li ul{padding-left:18px;border-left:1px dashed rgba(189,176,157,.2);margin-top:6px}
+.esquema li ul li{color:var(--suave);font-size:.95rem}
+.esquema li ul li ul li{font-size:.9rem}
+.esquema b{color:var(--tinta);font-weight:600}
+.esquema i{color:var(--oro);font-style:italic}
+.flecha{font-family:'JetBrains Mono',monospace;color:var(--acento);padding:0 2px}
+.cierre{
+  margin-top:4px;border:1px dashed rgba(230,193,90,.35);border-radius:10px;
+  padding:16px 18px;background:rgba(230,193,90,.05);
+}
+.cierre h3{font-family:'Fraunces',serif;font-size:.98rem;color:var(--oro);margin-bottom:8px}
+.cierre ul{list-style:none}
+.cierre li{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--suave);margin:4px 0}
+.cierre b{color:var(--tinta)}
+
+.hueco{display:inline-flex;align-items:baseline;gap:6px;white-space:nowrap}
+input.h{
+  font-family:'JetBrains Mono',monospace;font-size:.86rem;color:var(--tinta);
+  background:rgba(201,119,63,.12);border:none;border-bottom:2px dotted var(--acento);
+  padding:2px 6px;border-radius:4px 4px 0 0;outline:none;min-width:70px;
+  transition:all .18s ease;
+}
+input.h::placeholder{color:rgba(189,176,157,.6);font-style:italic;font-size:.78rem}
+input.h:focus{background:rgba(201,119,63,.22);border-bottom-color:var(--oro)}
+input.h.bien{color:var(--ok);border-bottom:2px solid var(--ok);background:rgba(123,179,106,.14)}
+input.h.mal{color:var(--mal);border-bottom:2px solid var(--mal);background:rgba(224,103,92,.12)}
+input.h.revelado{color:var(--oro);border-bottom:2px solid var(--oro);background:rgba(230,193,90,.14)}
+.sol{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--mal);display:none}
+.sol.ver{display:inline}
+
+#resultado{display:none;max-width:900px;margin:10px auto 0;padding:0 22px}
+#resultado.ver{display:block}
+.tarjeta{
+  background:linear-gradient(180deg,var(--panel2),var(--panel));
+  border:1px solid rgba(230,193,90,.35);border-radius:14px;padding:28px;text-align:center;
+  box-shadow:var(--sombra);
+}
+.tarjeta h2{font-family:'Fraunces',serif;font-size:1.2rem;margin-bottom:10px}
+.nota{font-family:'JetBrains Mono',monospace;font-size:2.4rem;font-weight:600;color:var(--oro);line-height:1.1}
+.nota small{font-size:1rem;color:var(--suave);font-weight:400}
+.veredicto{color:var(--tinta);margin:12px auto 0;max-width:56ch}
+.lema{
+  margin-top:18px;padding-top:16px;border-top:1px solid var(--linea);
+  font-family:'Fraunces',serif;font-style:italic;color:var(--oro);font-size:1rem;
+}
+.pie{
+  max-width:900px;margin:34px auto 0;padding:0 22px;
+  font-family:'JetBrains Mono',monospace;font-size:.74rem;color:rgba(189,176,157,.65);text-align:center;
+}
+@media(max-width:620px){
+  header{padding-top:32px}
+  .apartado{padding:20px 16px}
+  .esquema li ul{padding-left:12px}
+  .barra-in{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <p class="cejilla">Bloque B4 · Transformaciones económicas y sociales del siglo XIX</p>
+  <h1>T11. Desamortizaciones, la España <em>rural</em> del siglo XIX, industria y comunicaciones</h1>
+  <p class="entradilla">El esquema completo del tema, con los datos clave en blanco. Escribe en cada hueco y pulsa <b>Comprobar</b>: verde si aciertas, rojo con la solución si fallas. Se toleran tildes y mayúsculas. Es largo: mejor por apartados. Desamortizaciones (A-C), campo e industria (D-G) y transportes y banca (H-I) funcionan como tres sesiones.</p>
+  <div class="datos">
+    <span><b id="chipHuecos">0</b> huecos</span>
+    <span><b>9</b> apartados</span>
+    <span><b>1826-1902</b></span>
+  </div>
+</header>
+
+<div class="barra">
+  <div class="barra-in">
+    <div class="pista"><div class="relleno" id="relleno"></div></div>
+    <p class="marcador"><b id="rellenados">0</b>/<span id="total">0</span> rellenados · <b id="aciertos">0</b> aciertos</p>
+    <div class="botones">
+      <button id="comprobar">Comprobar</button>
+      <button id="soluciones">Ver soluciones</button>
+      <button id="reiniciar">Reiniciar</button>
+    </div>
+  </div>
+</div>
+
+<main>
+<div id="esquema">
+
+  <section class="apartado">
+    <h2><span class="letra">A</span> La herencia del Antiguo Régimen</h2>
+    <p class="crono">La liberalización del mercado de la tierra</p>
+    <div class="esquema">
+      <ul>
+        <li>Eliminar las <b>trabas legales</b> del Antiguo Régimen era condición imprescindible para la <b>liberalización del mercado de la tierra</b></li>
+        <li><b>Reforma agrícola</b> basada en tres medidas:
+          <ul>
+            <li>Abolición del <b>régimen {{señorial;senorial|¿régimen?}}</b></li>
+            <li>Supresión del {{mayorazgo|¿institución?}}</li>
+            <li><b>Desamortizaciones</b> de <b>{{Mendizábal;Mendizabal|¿ministro?}}</b> (1837) y <b>{{Madoz|¿ministro?}}</b> (1855)</li>
+          </ul>
+        </li>
+        <li><b>Significado</b> <span class="flecha">→</span> la tierra pasa a <b>manos {{privadas|¿manos?}}</b> <span class="flecha">⟶</span> se eliminan los frenos a una <b>agricultura {{capitalista|¿tipo de agricultura?}}</b> dirigida al mercado</li>
+        <li><b>Bienes en manos {{muertas|¿manos?}}</b> <span class="flecha">→</span> los vinculados y los amortizados, llamados así por su <b>{{improductividad|¿por qué?}}</b>
+          <ul>
+            <li><b>1. Bienes vinculados</b> <span class="flecha">→</span> los de la <b>{{nobleza|¿estamento?}}</b>
+              <ul>
+                <li>Suprimir el mayorazgo elimina el <b>{{usufructo|¿derecho?}}</b> del primogénito <span class="flecha">→</span> lo sustituye la <b>propiedad plena</b>: permite partir y vender las tierras</li>
+                <li>Proceso llamado <b>{{desvinculación;desvinculacion|¿proceso?}}</b> <span class="flecha">→</span> <b>no hay cambio de dueño</b>, sino conversión en propietarios libres</li>
+                <li><span class="flecha">⟶</span> supuso la <b>adhesión de la antigua nobleza a la política liberal</b></li>
+              </ul>
+            </li>
+            <li><b>2. Bienes amortizados</b> <span class="flecha">→</span> de titularidad comunal: del <b>{{clero|¿quién?}}</b> y de los <b>{{municipios|¿quién?}}</b>
+              <ul>
+                <li>Reformados mediante la <b>desamortización</b> en dos gobiernos <b>progresistas</b></li>
+                <li><b>Significado</b> <span class="flecha">→</span> <b>expropiación {{estatal|¿por quién?}}</b>: pasan a ser <b>bienes nacionales</b></li>
+                <li>Venta en <b>pública {{subasta|¿cómo se venden?}}</b> <span class="flecha">→</span> el beneficiario es el <b>{{Estado|¿quién?}}</b></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">B</span> La desamortización de Mendizábal</h2>
+    <p class="crono">Regencia de María Cristina · 1837</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Objetivos</b>
+          <ul>
+            <li><b>1. {{Financiero|¿tipo de objetivo?}}</b>, el principal <span class="flecha">→</span> pagar la <b>deuda {{pública;publica|¿qué deuda?}}</b> y obtener fondos para la <b>Primera Guerra {{Carlista|¿guerra?}}</b> ({{1833|¿año de inicio?}})</li>
+            <li><b>2. Político</b> <span class="flecha">→</span> ampliar la <b>base social del {{liberalismo|¿ideología?}}</b> con los compradores y castigar a la Iglesia, porque el <b>clero {{regular|¿qué clero?}}</b> apoyaba a los carlistas</li>
+            <li><b>3. Social</b>, muy tímido <span class="flecha">→</span> crear una <b>clase {{media|¿clase?}} agraria</b> de campesinos propietarios</li>
+          </ul>
+        </li>
+        <li><b>Consecuencias</b> <span class="flecha">→</span> <b>no solucionó</b> el problema de la deuda
+          <ul>
+            <li><b>1.</b> Compraron <b>nobles y burgueses urbanos adinerados</b> <span class="flecha">→</span> nace la <b>burguesía {{terrateniente|¿burguesía?}}</b>
+              <ul>
+                <li>Burguesía <i>{{aristocratizante|¿cómo se llama?}}</i> <span class="flecha">→</span> imita a la nobleza; busca el rango por <b>matrimonios mixtos</b> o concesiones de la reina (Narváez, O'Donnell, Serrano, Salamanca…)</li>
+                <li><span class="flecha">⟶</span> nace la <b>nobleza {{romántica;romantica|¿nobleza?}}</b>, muy conservadora, principal valedora de <b>Isabel II</b></li>
+              </ul>
+            </li>
+            <li><b>2.</b> Este grupo actúa a través del <b>{{Senado|¿cámara?}}</b> como puente y freno entre Congreso y Monarquía <span class="flecha">→</span> en 1868 era el <b>{{48;48 %;48%|¿porcentaje?}} %</b> de la cámara</li>
+            <li><b>3.</b> Los <b>campesinos pobres no pudieron {{pujar|¿qué no pudieron hacer?}}</b>; los nuevos dueños subieron los <b>alquileres</b> y perdieron los bienes comunales
+              <ul>
+                <li><span class="flecha">⟶</span> aparece el <b>proletario agrario {{jornalero|¿proletario?}}</b></li>
+              </ul>
+            </li>
+            <li><b>4.</b> España <b>económicamente {{dual|¿cómo?}}</b> <span class="flecha">→</span> dos grupos populares:
+              <ul>
+                <li>Jornaleros <span class="flecha">→</span> vinculados a la <b>izquierda</b></li>
+                <li>Campesinos antiliberales o <b>{{carlistas|¿movimiento?}}</b> <span class="flecha">→</span> País Vasco, Cataluña y {{Maestrazgo|¿región?}}</li>
+              </ul>
+            </li>
+            <li><b>5.</b> La <b>Iglesia</b> pierde la base económica de su poder <span class="flecha">→</span> el Estado se compromete a <b>subvencionar al clero</b>
+              <ul>
+                <li><b>Concordato</b> con Roma ({{1851|¿año?}}) <span class="flecha">→</span> no más desamortizaciones y <b>manutención</b> del clero</li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">C</span> La desamortización de Madoz</h2>
+    <p class="crono">Bienio Progresista · 1855</p>
+    <div class="esquema">
+      <ul>
+        <li>Se inicia en el <b>Bienio {{Progresista|¿bienio?}}</b> con la <b>Ley de Desamortización {{General|¿ley?}}</b></li>
+        <li>Supone la <b>liquidación {{definitiva|¿qué liquidación?}}</b> de la propiedad amortizada
+          <ul>
+            <li>Bienes eclesiásticos no afectados por la de Mendizábal</li>
+            <li>Afectó esencialmente a las tierras de los <b>{{municipios;ayuntamientos|¿de quién?}}</b>, de uso comunal por los vecinos</li>
+          </ul>
+        </li>
+        <li><b>Objetivo</b> <span class="flecha">→</span> la <b>{{industrialización;industrializacion|¿objetivo?}}</b> del país y la expansión del <b>{{ferrocarril|¿medio de transporte?}}</b> (Ley de Ferrocarriles)</li>
+        <li><b>Consecuencias</b>
+          <ul>
+            <li><b>Ruina de los {{ayuntamientos|¿quién se arruina?}}</b>, a cargo de la <b>instrucción {{pública;publica|¿qué servicio?}}</b></li>
+            <li>No se soluciona la deuda y se perjudica a los <b>vecinos más pobres</b>, privados de las tierras <b>{{comunales|¿tierras?}}</b></li>
+          </ul>
+        </li>
+        <li><b>Fin del Antiguo Régimen como sistema</b>
+          <ul>
+            <li>De la <b>sociedad {{estamental|¿sociedad?}}</b> a la <b>sociedad de {{clases|¿sociedad?}}</b>, basada en la economía</li>
+            <li>El <b>Ejército</b>, garante del sistema liberal <span class="flecha">→</span> generales o <i>"{{espadones|¿apodo?}}"</i>: Espartero, Narváez, O'Donnell, Prim y Serrano</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">D</span> La España rural del siglo XIX</h2>
+    <p class="crono">Un país eminentemente agrario</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Supremacía de la agricultura</b> a finales de siglo:
+          <ul>
+            <li><b>Dos {{tercios|¿qué parte?}}</b> de la población activa</li>
+            <li>Más del <b>{{50;50 %;50%|¿porcentaje?}} %</b> de la renta nacional y la mayor parte de las <b>{{exportaciones|¿qué?}}</b></li>
+          </ul>
+        </li>
+        <li>Basada en la tríada <b>{{cereales;cereal|¿cultivo?}}</b> (sobre todo trigo), <b>{{vid|¿cultivo?}}</b> y <b>{{olivo|¿cultivo?}}</b> <span class="flecha">⟶</span> el <b>90 %</b> de la tierra cultivable y el <b>80 %</b> del valor</li>
+        <li>Las desamortizaciones pusieron en cultivo grandes extensiones, pero:
+          <ul>
+            <li>Los <b>{{rendimientos|¿qué seguía bajo?}}</b> seguían muy por debajo de la media europea</li>
+            <li>El trigo apenas superó el crecimiento de la <b>{{población;poblacion|¿qué?}}</b> <span class="flecha">⟶</span> frecuentes <b>crisis de {{subsistencia;subsistencias|¿crisis?}}</b></li>
+          </ul>
+        </li>
+        <li><b>Problemas</b>
+          <ul>
+            <li><b>No hubo una verdadera revolución {{agrícola;agricola|¿revolución?}}</b></li>
+            <li>Estancamiento por la <b>protección {{arancelaria|¿protección?}}</b> del trigo <span class="flecha">→</span> un sector cerealista arcaico, rentable pese a sus bajos rendimientos</li>
+            <li>Excedentes insuficientes y <b>demanda {{campesina|¿demanda de quién?}}</b> de productos industriales muy reducida</li>
+            <li>Apenas hubo <b>transferencia de población</b> del campo a la {{industria|¿a dónde?}}</li>
+          </ul>
+        </li>
+        <li><span class="flecha">⟶</span> El <b>estancamiento agrario</b> es una causa del <b>{{atraso|¿qué?}} económico</b> y de la escasa industrialización</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">E</span> La revolución industrial y la industria del algodón</h2>
+    <p class="crono">Del Antiguo Régimen al capitalismo</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Objetivo</b> <span class="flecha">→</span> pasar del sistema del Antiguo Régimen a un sistema <b>{{capitalista|¿sistema?}}</b>
+          <ul>
+            <li>Industria y comercio como principal fuente de riqueza</li>
+            <li>Innovaciones técnicas <span class="flecha">→</span> la <b>máquina de {{vapor|¿máquina?}}</b></li>
+            <li>Libertad de producción, comercio y precios, eliminando el <b>sistema {{gremial|¿sistema?}}</b> <span class="flecha">→</span> ley de la <b>oferta y la {{demanda|¿ley?}}</b></li>
+          </ul>
+        </li>
+        <li>En España <b>no hubo revolución industrial en sentido estricto</b> <span class="flecha">→</span> industrialización <b>{{tardía;tardia|¿cómo?}}</b>, limitada a Cataluña, País Vasco y {{Asturias|¿región?}}
+          <ul>
+            <li>País agrario hasta los años sesenta del siglo XX, con el <b>{{desarrollismo|¿etapa?}}</b> franquista</li>
+          </ul>
+        </li>
+        <li><b>La industria del algodón</b> <span class="flecha">→</span> en <b>{{Cataluña;Cataluna|¿región?}}</b>, con capital autóctono y empresa de tamaño medio
+          <ul>
+            <li>Siglo XVIII <span class="flecha">→</span> manufactura de <b>{{indianas|¿tejidos?}}</b>; hacia 1780, la <i>{{spinning jenny|¿máquina?}}</i> inglesa</li>
+            <li><b>{{1802|¿año?}}</b> <span class="flecha">→</span> se prohíbe la entrada de algodón hilado; la frena la <b>Guerra de la Independencia</b></li>
+            <li><b>Tres razones de su prosperidad</b>: ventaja de partida por las reformas de los <b>{{Borbones|¿dinastía?}}</b>, iniciativa de la burguesía catalana y protección arancelaria hacia el mercado nacional</li>
+            <li>Crisis por la <b>Guerra de {{Secesión;Secesion|¿guerra?}}</b> de EE. UU. (1861-1865), que corta el algodón americano</li>
+            <li>Desde 1874, mecanización del <b>{{tejido|¿qué fase?}}</b> <span class="flecha">⟶</span> insuficiente para arrastrar al resto del país</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">F</span> La siderurgia</h2>
+    <p class="crono">Málaga · Asturias · Vizcaya</p>
+    <div class="esquema">
+      <ul>
+        <li>El sector que estimuló la industrialización, <b>relevando al {{algodonero|¿sector?}}</b></li>
+        <li>Altos hornos y convertidores exigen <b>mineral de calidad</b> y mucho <b>{{carbón;carbon|¿combustible?}}</b> <span class="flecha">→</span> su escasez explica el desarrollo tardío y los cambios de localización</li>
+        <li><b>1. Etapa andaluza</b> <span class="flecha">→</span> <b>{{Málaga;Malaga|¿ciudad?}}</b>, hasta los años 70
+          <ul>
+            <li>Fracasa por usar <b>carbón {{vegetal;vegetales|¿qué carbón?}}</b>, mucho más caro</li>
+            <li>Surgió por las <b>guerras {{carlistas|¿guerras?}}</b>, que impedían explotar la minería del norte</li>
+          </ul>
+        </li>
+        <li><b>2. Etapa asturiana</b> <span class="flecha">→</span> <b>{{Mieres|¿localidad?}}</b> y Langreo, años 70 y 80 <span class="flecha">→</span> carbón de poco poder calorífico</li>
+        <li><b>3. Etapa vizcaína</b>, de los años 70 en adelante
+          <ul>
+            <li>Minas de <b>{{hierro|¿mineral?}}</b> <span class="flecha">→</span> exporta sobre todo a <b>{{Inglaterra;Gran Bretaña;Gran Bretana|¿país?}}</b></li>
+            <li>Desde <b>1876</b>, de vuelta, el <b>carbón {{galés;gales|¿qué carbón?}}</b>, más barato y de calidad</li>
+            <li><b>{{1902|¿año?}}</b> <span class="flecha">→</span> se fundan los <b>Altos Hornos de {{Vizcaya|¿provincia?}}</b></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">G</span> Características de la industrialización y política arancelaria</h2>
+    <p class="crono">1826-1891</p>
+    <div class="esquema">
+      <ul>
+        <li><b>Tres rasgos del proceso</b>
+          <ul>
+            <li><b>1.</b> Escasa capacidad productiva <span class="flecha">→</span> mercados <b>{{locales|¿mercados?}}</b> de bajo consumo</li>
+            <li><b>2.</b> No hay un <b>mercado nacional {{unificado|¿cómo?}}</b>, por falta de comunicaciones</li>
+            <li><b>3.</b> Escasez de capitales: se compraron <b>tierras {{desamortizadas|¿qué se compró?}}</b> <span class="flecha">⟶</span> predominio de <b>capital {{extranjero|¿qué capital?}}</b>, salvo en Cataluña</li>
+          </ul>
+        </li>
+        <li><b>Resultado</b> <span class="flecha">→</span> focos periféricos (textil catalán y siderurgia vasca) poco competitivos <span class="flecha">⟶</span> política <b>{{proteccionista|¿política?}}</b></li>
+        <li><b>Etapas de la política arancelaria</b>
+          <ul>
+            <li><b>1. Proteccionismo acusado</b> <span class="flecha">→</span> arancel de <b>{{1826|¿año?}}</b>: más de <b>{{600|¿cuántos?}}</b> artículos prohibidos</li>
+            <li><b>2. Reducción paulatina</b> <span class="flecha">→</span> 1841 (<b>{{84|¿cuántos?}}</b> prohibidos) y {{1849|¿año?}} (13 prohibidos)</li>
+            <li><b>3. {{Librecambismo;Librecambista;Política librecambista|¿política?}}</b> <span class="flecha">→</span> <b>Arancel de {{Figuerola|¿ministro?}}</b> ({{1869|¿año?}}), tras <i>La Gloriosa</i>: fin de las prohibiciones de importar</li>
+            <li><b>4. Vuelta al proteccionismo</b> desde 1875, con la <b>{{Restauración;Restauracion|¿régimen?}}</b> <span class="flecha">→</span> culmina con el arancel de <b>{{1891|¿año?}}</b> <span class="flecha">⟶</span> fuerte proteccionismo hasta <b>{{1960|¿año?}}</b></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">H</span> Los transportes</h2>
+    <p class="crono">El ferrocarril de la etapa isabelina</p>
+    <div class="esquema">
+      <ul>
+        <li>Estado centralizado y mercado nacional exigían una red <b>{{radial|¿forma de la red?}}</b> con centro en <b>{{Madrid|¿ciudad?}}</b>: carreteras y telegrafía</li>
+        <li>La gran novedad: el <b>{{ferrocarril|¿medio?}}</b>
+          <ul>
+            <li>Llega con casi <b>{{treinta;30|¿cuántos?}} años de retraso</b> respecto a Europa</li>
+            <li><b>{{1848|¿año?}}</b> <span class="flecha">→</span> primera línea: <b>Barcelona-{{Mataró;Mataro|¿ciudad?}}</b></li>
+          </ul>
+        </li>
+        <li>Sin capitales ni técnicos, lo construyen compañías <b>extranjeras</b>, sobre todo <b>{{francesas;franceses|¿nacionalidad?}}</b>
+          <ul>
+            <li><b>Ley de Ferrocarriles</b> de <b>{{1855|¿año?}}</b> <span class="flecha">→</span> subvenciones estatales y <b>libre introducción de {{hierros;hierro|¿qué material?}}</b></li>
+            <li><span class="flecha">⟶</span> el ferrocarril <b>no fue un factor de {{arrastre|¿factor de qué?}}</b> para la siderurgia</li>
+          </ul>
+        </li>
+        <li>Aun así, la mejora de los transportes y la supresión de las <b>aduanas {{interiores|¿aduanas?}}</b> favorecieron el comercio interior</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="apartado">
+    <h2><span class="letra">I</span> La actividad bancaria</h2>
+    <p class="crono">1782-1900</p>
+    <div class="esquema">
+      <ul>
+        <li>Hasta los años 30 circulaban monedas diversas, sin <b>sistema {{decimal|¿sistema?}}</b> <span class="flecha">→</span> obstáculo para el comercio</li>
+        <li><b>{{1868|¿año?}}</b> <span class="flecha">→</span> se implanta <b>la {{peseta|¿moneda?}}</b> como unidad monetaria única</li>
+        <li><b>Hacia un sistema bancario moderno</b>
+          <ul>
+            <li><b>1782</b> <span class="flecha">→</span> <b>Banco Nacional de San {{Carlos|¿nombre?}}</b>, para administrar la deuda pública</li>
+            <li><b>1829</b> <span class="flecha">→</span> <b>Banco Español de San {{Fernando|¿nombre?}}</b>, para prestar dinero al Estado</li>
+            <li><b>1844</b> <span class="flecha">→</span> <b>Banco de {{Isabel II;Isabel Segunda|¿nombre?}}</b>, en Madrid, y Banco de Barcelona</li>
+            <li><b>1847</b> <span class="flecha">→</span> la rivalidad entre ambos lleva al gobierno a <b>{{fusionarlos;fusionar|¿qué hace?}}</b></li>
+            <li><b>{{1856|¿año?}}</b> <span class="flecha">→</span> la entidad pasa a llamarse <b>Banco de {{España;Espana|¿nombre?}}</b></li>
+          </ul>
+        </li>
+        <li>Desde 1856, leyes bancarias ligadas a la Ley de Ferrocarriles <span class="flecha">→</span> muchos bancos se hunden en la <b>crisis de {{1866|¿año?}}</b></li>
+        <li>Tras <b>1898</b>, la <b>{{repatriación;repatriacion|¿qué?}}</b> de capitales de las colonias <span class="flecha">⟶</span> <b>Banco {{Hispano Americano;Hispanoamericano|¿banco?}}</b> (1900)</li>
+      </ul>
+      <div class="cierre">
+        <h3>Cronología esencial (para autocomprobarte)</h3>
+        <ul>
+          <li><b>1826</b> → arancel proteccionista · <b>1837</b> → desamortización de Mendizábal</li>
+          <li><b>1848</b> → Barcelona-Mataró · <b>1851</b> → Concordato con Roma</li>
+          <li><b>1855</b> → desamortización de Madoz y Ley de Ferrocarriles · <b>1856</b> → Banco de España</li>
+          <li><b>1868</b> → la peseta · <b>1869</b> → Arancel de Figuerola</li>
+          <li><b>1876</b> → carbón galés a Bilbao · <b>1891</b> → arancel proteccionista</li>
+          <li><b>1900</b> → Banco Hispano Americano · <b>1902</b> → Altos Hornos de Vizcaya</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+</main>
+
+<div id="resultado">
+  <div class="tarjeta">
+    <h2>Resultado</h2>
+    <p class="nota"><span id="nAciertos">0</span> <small>de <span id="nTotal">0</span></small></p>
+    <p class="veredicto" id="veredicto"></p>
+    <p class="lema">Desvincular no es desamortizar: la tierra cambió de manos, pero el campo no cambió. De ahí el atraso.</p>
+  </div>
+</div>
+
+<p class="pie">Elaborado a partir del mapa mental del T11 · Bloque B4 · Historia de España, 2.º de Bachillerato</p>
+
+<script>
+(function(){
+  const cont = document.getElementById('esquema');
+  const SOL = [];
+  let i = 0;
+
+  cont.innerHTML = cont.innerHTML.replace(/\{\{([^{}]+?)\}\}/g, function(m, cuerpo){
+    const partes = cuerpo.split('|');
+    const alts = partes[0].split(';').map(function(s){ return s.trim(); }).filter(Boolean);
+    const pista = (partes[1] || '…').trim();
+    SOL.push(alts);
+    const ancho = Math.max(7, Math.min(24, alts[0].length + 1));
+    const idx = i++;
+    return '<span class="hueco"><input class="h" data-i="' + idx + '" size="' + ancho +
+           '" autocomplete="off" spellcheck="false" placeholder="' + pista +
+           '" aria-label="' + pista + '"><span class="sol" id="sol-' + idx + '"></span></span>';
+  });
+
+  const campos = Array.prototype.slice.call(document.querySelectorAll('input.h'));
+  const total = campos.length;
+  document.getElementById('total').textContent = total;
+  document.getElementById('nTotal').textContent = total;
+  document.getElementById('chipHuecos').textContent = total;
+
+  function normaliza(s){
+    return (s || '')
+      .toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9 ]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function esCorrecto(idx, valor){
+    const v = normaliza(valor);
+    if (!v) return false;
+    return SOL[idx].some(function(a){ return normaliza(a) === v; });
+  }
+
+  function actualizaProgreso(){
+    const llenos = campos.filter(function(c){ return c.value.trim() !== ''; }).length;
+    document.getElementById('rellenados').textContent = llenos;
+    document.getElementById('relleno').style.width = (llenos / total * 100) + '%';
+  }
+
+  function comprobar(){
+    let bien = 0;
+    campos.forEach(function(c){
+      const idx = +c.dataset.i;
+      const sol = document.getElementById('sol-' + idx);
+      c.classList.remove('bien', 'mal', 'revelado');
+      sol.classList.remove('ver');
+      if (esCorrecto(idx, c.value)) {
+        c.classList.add('bien');
+        bien++;
+      } else {
+        c.classList.add('mal');
+        sol.textContent = '→ ' + SOL[idx][0];
+        sol.classList.add('ver');
+      }
+    });
+    document.getElementById('aciertos').textContent = bien;
+    muestraResultado(bien);
+  }
+
+  function muestraResultado(bien){
+    const pct = Math.round(bien / total * 100);
+    let txt;
+    if (pct === 100)      txt = 'Perfecto. Tienes las desamortizaciones, el campo, la industria, los aranceles y la banca. Listo para desarrollar el tema.';
+    else if (pct >= 85)   txt = 'Muy bien. Dominas el tema; repasa solo los huecos en rojo y lo tienes cerrado.';
+    else if (pct >= 70)   txt = 'Buen nivel. Vigila las fechas (1837, 1851, 1855, 1856, 1868, 1869, 1891): son las que más se confunden.';
+    else if (pct >= 50)   txt = 'Vas por el camino. Fija primero la diferencia entre desvincular y desamortizar y los objetivos de Mendizábal, y repite.';
+    else                  txt = 'Toca estudiar antes de practicar. Empieza por Mendizábal y Madoz: quién compró, quién perdió y por qué.';
+    document.getElementById('nAciertos').textContent = bien;
+    document.getElementById('veredicto').textContent = txt;
+    const caja = document.getElementById('resultado');
+    caja.classList.add('ver');
+    if (caja.scrollIntoView) caja.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function verSoluciones(){
+    campos.forEach(function(c){
+      const idx = +c.dataset.i;
+      c.value = SOL[idx][0];
+      c.classList.remove('bien', 'mal');
+      c.classList.add('revelado');
+      document.getElementById('sol-' + idx).classList.remove('ver');
+    });
+    actualizaProgreso();
+    document.getElementById('resultado').classList.remove('ver');
+  }
+
+  function reiniciar(){
+    campos.forEach(function(c){
+      c.value = '';
+      c.classList.remove('bien', 'mal', 'revelado');
+      document.getElementById('sol-' + (+c.dataset.i)).classList.remove('ver');
+    });
+    document.getElementById('aciertos').textContent = '0';
+    actualizaProgreso();
+    document.getElementById('resultado').classList.remove('ver');
+    if (window.scrollTo) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){} }
+  }
+
+  campos.forEach(function(c){
+    c.addEventListener('input', function(){
+      c.classList.remove('bien', 'mal', 'revelado');
+      document.getElementById('sol-' + (+c.dataset.i)).classList.remove('ver');
+      actualizaProgreso();
+    });
+    c.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); comprobar(); }
+    });
+  });
+
+  document.getElementById('comprobar').addEventListener('click', comprobar);
+  document.getElementById('soluciones').addEventListener('click', verSoluciones);
+  document.getElementById('reiniciar').addEventListener('click', reiniciar);
+})();
+</script>
+</body>
+</html>
